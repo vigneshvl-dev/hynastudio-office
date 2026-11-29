@@ -799,42 +799,69 @@
     </section>
 
     <section class="form">
-      <div class="inner">
+      <div class="inner" id="loginFormContainer">
         <img class="mark" src="assets/hyna_logo.jpg" alt="HynaStudio">
-        <h1>Welcome Back</h1>
-        <p class="sub">Sign in to continue your journey</p>
+        <h1 id="formTitle">Welcome Back</h1>
+        <p class="sub" id="formSubtitle">Sign in to continue your journey</p>
 
-        <div class="field">
-          <label for="email">Corporate Email Address</label>
-          <input id="email" type="email" value="" autocomplete="email">
-          <p class="error-msg" id="emailError">Please enter a valid email address</p>
-        </div>
-        <div class="field" style="display:none">
-          <label for="role">Select Role</label>
-          <select id="role">
-            <option value="ceo">CEO</option>
-            <option value="manager">Manager</option>
-            <option value="hr">HR</option>
-            <option value="employee" selected>Employee</option>
-          </select>
-        </div>
-        <div class="field">
-          <label for="pw">Password Lock 🔒</label>
-          <input id="pw" type="password" value="" autocomplete="current-password">
-          <button class="eye" id="eye" type="button" aria-label="Show password" style="top:calc(50% + 3px)">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-              stroke-linejoin="round">
-              <path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z" />
-              <circle cx="12" cy="12" r="3" />
-            </svg>
+        <!-- Standard Login Fields -->
+        <div id="loginFieldsWrapper">
+          <div class="field">
+            <label for="email">Corporate Email Address</label>
+            <input id="email" type="email" value="" autocomplete="email">
+            <p class="error-msg" id="emailError">Please enter a valid email address</p>
+          </div>
+          <div class="field" style="display:none">
+            <label for="role">Select Role</label>
+            <select id="role">
+              <option value="ceo">CEO</option>
+              <option value="manager">Manager</option>
+              <option value="hr">HR</option>
+              <option value="employee" selected>Employee</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="pw">Password Lock 🔒</label>
+            <input id="pw" type="password" value="" autocomplete="current-password">
+            <button class="eye" id="eye" type="button" aria-label="Show password" style="top:calc(50% + 3px)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round">
+                <path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z" />
+                <circle cx="12" cy="12" r="3" />
+              </svg>
+            </button>
+            <p class="error-msg" id="pwError">Password must be at least 6 characters</p>
+          </div>
+
+          <button class="cta" type="button" id="ctaBtn">
+            <span class="btn-text">Sign In Credentials</span>
+            <span class="spinner"></span>
           </button>
-          <p class="error-msg" id="pwError">Password must be at least 6 characters</p>
         </div>
 
-        <button class="cta" type="button" id="ctaBtn">
-          <span class="btn-text">Sign In Credentials</span>
-          <span class="spinner"></span>
-        </button>
+        <!-- Create New Permanent Password Flow (First Time Login with Temp Password) -->
+        <div id="createPasswordWrapper" style="display:none">
+          <div style="background:#eff6ff;border:1px solid #bfdbfe;border-radius:12px;padding:12px 14px;margin-bottom:14px;font-size:12px;color:#1e40af">
+            👋 <b>First Time Setup:</b> You signed in with a temporary password. Please create your personal password to secure your account.
+          </div>
+
+          <div class="field">
+            <label for="newPw">Create New Password</label>
+            <input id="newPw" type="password" placeholder="At least 6 characters" autocomplete="new-password">
+            <p class="error-msg" id="newPwError">Password must be at least 6 characters</p>
+          </div>
+
+          <div class="field">
+            <label for="confirmPw">Confirm New Password</label>
+            <input id="confirmPw" type="password" placeholder="Re-enter your password" autocomplete="new-password">
+            <p class="error-msg" id="confirmPwError">Passwords do not match</p>
+          </div>
+
+          <button class="cta" type="button" id="saveNewPwBtn">
+            <span class="btn-text">Save Password &amp; Open Dashboard</span>
+            <span class="spinner"></span>
+          </button>
+        </div>
       </div>
     </section>
   </main>
@@ -848,6 +875,18 @@
       var pwError = document.getElementById('pwError');
 
       var roleSelect = document.getElementById('role');
+
+      var saveNewPwBtn = document.getElementById('saveNewPwBtn');
+      var newPwInput = document.getElementById('newPw');
+      var confirmPwInput = document.getElementById('confirmPw');
+      var newPwError = document.getElementById('newPwError');
+      var confirmPwError = document.getElementById('confirmPwError');
+      var loginFieldsWrapper = document.getElementById('loginFieldsWrapper');
+      var createPasswordWrapper = document.getElementById('createPasswordWrapper');
+      var formTitle = document.getElementById('formTitle');
+      var formSubtitle = document.getElementById('formSubtitle');
+
+      var pendingResetEmployee = null;
 
       // Demo credentials per role
       var demoCreds = {
@@ -890,20 +929,21 @@
         'employee@hynastudio.com': 'employee'
       };
 
-      function getDirectoryEmployees() {
+      function getDirectoryDb() {
         try {
           var raw = localStorage.getItem('hyna_office_db_v1');
-          if (!raw) return [];
+          if (!raw) return { employees: [] };
           var parsed = JSON.parse(raw);
-          return Array.isArray(parsed.employees) ? parsed.employees : [];
+          return parsed && Array.isArray(parsed.employees) ? parsed : { employees: [] };
         } catch (err) {
-          return [];
+          return { employees: [] };
         }
       }
 
       function findEmployeeByEmail(email) {
         var norm = (email || '').trim().toLowerCase();
-        var list = getDirectoryEmployees();
+        var db = getDirectoryDb();
+        var list = db.employees || [];
         for (var i = 0; i < list.length; i++) {
           if ((list[i].email || '').trim().toLowerCase() === norm) {
             return list[i];
@@ -915,10 +955,15 @@
       emailInput.addEventListener('input', function () {
         var norm = emailInput.value.trim().toLowerCase();
         var detected = emailRoleMap[norm];
+        var matched = findEmployeeByEmail(norm);
         if (detected) {
           roleSelect.value = detected;
-        } else if (findEmployeeByEmail(norm)) {
+        } else if (matched) {
           roleSelect.value = 'employee';
+          if (matched.temp_password) {
+            pw.value = '';
+            pw.placeholder = 'Enter temporary password from invitation email';
+          }
         }
         emailInput.classList.remove('input-error');
         emailError.classList.remove('show');
@@ -932,26 +977,47 @@
       cta.addEventListener('click', function () {
         var valid = true;
         var cleanEmail = emailInput.value.trim().toLowerCase();
+        var enteredPass = pw.value.trim();
 
         if (!cleanEmail || !isValidEmail(cleanEmail)) {
           emailInput.classList.add('input-error');
           emailError.classList.add('show');
           valid = false;
         }
-        if (!pw.value.trim() || pw.value.trim().length < 6) {
+        if (!enteredPass || enteredPass.length < 6) {
           pw.classList.add('input-error');
+          pwError.textContent = "Password must be at least 6 characters";
           pwError.classList.add('show');
           valid = false;
         }
 
         if (!valid) return;
 
+        var matchedEmp = findEmployeeByEmail(cleanEmail);
+
+        // Check if employee has a temporary password or specific password set
+        if (matchedEmp) {
+          if (matchedEmp.temp_password && enteredPass === matchedEmp.temp_password) {
+            // Valid temporary password: prompt create new password
+            cta.classList.add('loading');
+            setTimeout(function () {
+              cta.classList.remove('loading');
+              switchToCreatePasswordView(matchedEmp);
+            }, 600);
+            return;
+          } else if (matchedEmp.password && enteredPass !== matchedEmp.password) {
+            pw.classList.add('input-error');
+            pwError.textContent = "Incorrect password for this corporate account";
+            pwError.classList.add('show');
+            return;
+          }
+        }
+
         // Show loading state
         cta.classList.add('loading');
 
         // Resolve user identity from demo role map or persisted employee directory
         setTimeout(function () {
-          var matchedEmp = findEmployeeByEmail(cleanEmail);
           var role = emailRoleMap[cleanEmail] || (matchedEmp ? 'employee' : document.getElementById('role').value);
           sessionStorage.setItem('hyna_role', role);
           sessionStorage.setItem('hyna_user_email', cleanEmail);
@@ -966,9 +1032,79 @@
         }, 800);
       });
 
+      function switchToCreatePasswordView(emp) {
+        pendingResetEmployee = emp;
+        loginFieldsWrapper.style.display = 'none';
+        createPasswordWrapper.style.display = 'block';
+        formTitle.textContent = 'Create New Password';
+        formSubtitle.textContent = 'Set up your permanent account password for ' + emp.name;
+        newPwInput.value = '';
+        confirmPwInput.value = '';
+        newPwInput.focus();
+      }
+
+      saveNewPwBtn.addEventListener('click', function () {
+        if (!pendingResetEmployee) return;
+
+        var p1 = newPwInput.value.trim();
+        var p2 = confirmPwInput.value.trim();
+        var valid = true;
+
+        newPwInput.classList.remove('input-error');
+        newPwError.classList.remove('show');
+        confirmPwInput.classList.remove('input-error');
+        confirmPwError.classList.remove('show');
+
+        if (!p1 || p1.length < 6) {
+          newPwInput.classList.add('input-error');
+          newPwError.classList.add('show');
+          valid = false;
+        }
+
+        if (p1 !== p2) {
+          confirmPwInput.classList.add('input-error');
+          confirmPwError.classList.add('show');
+          valid = false;
+        }
+
+        if (!valid) return;
+
+        saveNewPwBtn.classList.add('loading');
+
+        setTimeout(function () {
+          var db = getDirectoryDb();
+          var emp = (db.employees || []).find(function (e) {
+            return e.id === pendingResetEmployee.id || (e.email || '').toLowerCase() === pendingResetEmployee.email.toLowerCase();
+          });
+
+          if (emp) {
+            emp.password = p1;
+            emp.temp_password = null;
+            emp.has_temporary_password = false;
+            emp.must_change_password = false;
+            emp.password_updated_at = new Date().toISOString();
+            localStorage.setItem('hyna_office_db_v1', JSON.stringify(db));
+          }
+
+          // Sign in directly to employee workspace
+          sessionStorage.setItem('hyna_role', 'employee');
+          sessionStorage.setItem('hyna_user_email', pendingResetEmployee.email.toLowerCase());
+          sessionStorage.setItem('hyna_user_id', pendingResetEmployee.id);
+          sessionStorage.setItem('hyna_user_name', pendingResetEmployee.name);
+
+          window.location.href = 'dashboard.html';
+        }, 700);
+      });
+
       // Allow Enter key to submit
       document.addEventListener('keydown', function (e) {
-        if (e.key === 'Enter') cta.click();
+        if (e.key === 'Enter') {
+          if (createPasswordWrapper.style.display === 'block') {
+            saveNewPwBtn.click();
+          } else {
+            cta.click();
+          }
+        }
       });
     })();
   </script>

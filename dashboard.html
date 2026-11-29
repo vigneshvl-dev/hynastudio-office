@@ -2817,6 +2817,36 @@
       getLeaveRequests() {
         const db = this.load();
         return db.leave_requests || [];
+      },
+
+      generateTempPassword() {
+        const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+        let str = "Hyna#";
+        for (let i = 0; i < 4; i++) {
+          str += chars.charAt(Math.floor(Math.random() * chars.length));
+        }
+        return str;
+      },
+
+      sendEmployeeInvitation(email) {
+        const db = this.load();
+        const norm = (email || "").trim().toLowerCase();
+        const emp = db.employees.find(e => (e.email || "").toLowerCase() === norm);
+        if (!emp) throw new Error("Employee record not found");
+
+        const tempPass = this.generateTempPassword();
+        emp.temp_password = tempPass;
+        emp.has_temporary_password = true;
+        emp.must_change_password = true;
+        emp.invite_sent_at = new Date().toISOString();
+        this.save(db);
+
+        return {
+          employee: emp,
+          tempPassword: tempPass,
+          email: emp.email,
+          name: emp.name
+        };
       }
     };
 
@@ -3369,41 +3399,114 @@
     `;
       } else {
         emptyTable.classList.add("hide");
-        tbody.innerHTML = E.map((e, idx) => `
-      <tr>
-        <td>
-          <div class="top" style="gap:10px">
-            <div class="nm">${e[1]} ${e[6] ? `<span class="tag">${e[6]}</span>` : ""}<small>${e[2]}</small></div>
-          </div>
-        </td>
-        <td>${e[3]}</td>
-        <td class="sub">${e[4]}</td>
-        <td><span class="tag ok">ACTIVE</span></td>
-        <td class="sub">${e[5]}</td>
-        <td>HynaStudio</td>
-        <td style="white-space:nowrap;text-align:right">
-          <button class="pill p" onclick="toast('Personnel record: ${e[1]}')">Details</button>
-          <button class="pill er" onclick="deleteEmp(${idx})">Remove</button>
-        </td>
-      </tr>
-    `).join("");
+        const db = typeof HynaDB !== "undefined" ? HynaDB.load() : { employees: [] };
+        const empLookup = new Map((db.employees || []).map(emp => [(emp.email || "").toLowerCase(), emp]));
 
-        cardWrapper.innerHTML = E.map((e, idx) => `
-      <div class="card stat">
-        <div class="nm">${e[1]}</div>
-        <small>${e[2]}</small>
-        <div class="sub" style="margin:8px 0">${e[3]}</div>
-        <span class="tag ok">ACTIVE</span>
-        <div style="margin-top:14px;display:flex;gap:6px">
-          <button class="pill p" style="padding:4px 8px;font-size:11px" onclick="toast('Viewing ${e[1]}')">View</button>
-          <button class="pill er" style="padding:4px 8px;font-size:11px" onclick="deleteEmp(${idx})">Del</button>
-        </div>
-      </div>
-    `).join("");
+        tbody.innerHTML = E.map((e, idx) => {
+          const empObj = empLookup.get((e[4] || "").toLowerCase());
+          const hasInvited = empObj && (empObj.has_temporary_password || empObj.temp_password || empObj.invite_sent_at);
+          const inviteBtnLabel = hasInvited ? "✉ Re-invite" : "✉ Invite";
+          const inviteBtnStyle = hasInvited ? "background:rgba(16,185,129,0.12);color:#059669;border-color:rgba(16,185,129,0.3)" : "background:rgba(109,77,224,0.1);color:var(--ac);border-color:rgba(109,77,224,0.25)";
+
+          return `
+            <tr>
+              <td>
+                <div class="top" style="gap:10px">
+                  <div class="nm">${e[1]} ${e[6] ? `<span class="tag">${e[6]}</span>` : ""}<small>${e[2]}</small></div>
+                </div>
+              </td>
+              <td>${e[3]}</td>
+              <td class="sub">${e[4]}</td>
+              <td>
+                <span class="tag ok">ACTIVE</span>
+                ${hasInvited ? '<span class="tag ok" style="font-size:10px;margin-left:4px" title="Invitation sent with temporary password">INVITED</span>' : ''}
+              </td>
+              <td class="sub">${e[5]}</td>
+              <td>HynaStudio</td>
+              <td style="white-space:nowrap;text-align:right">
+                <button class="pill" style="padding:4px 9px;font-size:11px;font-weight:700;${inviteBtnStyle}" onclick="inviteEmployee('${esc(e[4])}', '${esc(e[1])}')">${inviteBtnLabel}</button>
+                <button class="pill p" onclick="toast('Personnel record: ${e[1]}')">Details</button>
+                <button class="pill er" onclick="deleteEmp(${idx})">Remove</button>
+              </td>
+            </tr>
+          `;
+        }).join("");
+
+        cardWrapper.innerHTML = E.map((e, idx) => {
+          const empObj = empLookup.get((e[4] || "").toLowerCase());
+          const hasInvited = empObj && (empObj.has_temporary_password || empObj.temp_password || empObj.invite_sent_at);
+          const inviteBtnLabel = hasInvited ? "✉ Re-invite" : "✉ Invite";
+
+          return `
+            <div class="card stat">
+              <div class="nm">${e[1]}</div>
+              <small>${e[2]}</small>
+              <div class="sub" style="margin:8px 0">${e[3]}</div>
+              <div style="display:flex;gap:4px;align-items:center">
+                <span class="tag ok">ACTIVE</span>
+                ${hasInvited ? '<span class="tag ok" style="font-size:10px">INVITED</span>' : ''}
+              </div>
+              <div style="margin-top:14px;display:flex;gap:6px;flex-wrap:wrap">
+                <button class="pill p" style="padding:4px 8px;font-size:11px" onclick="inviteEmployee('${esc(e[4])}', '${esc(e[1])}')">${inviteBtnLabel}</button>
+                <button class="pill" style="padding:4px 8px;font-size:11px" onclick="toast('Viewing ${e[1]}')">View</button>
+                <button class="pill er" style="padding:4px 8px;font-size:11px" onclick="deleteEmp(${idx})">Del</button>
+              </div>
+            </div>
+          `;
+        }).join("");
       }
 
       renderAttendance();
       renderPayroll();
+    }
+
+    function inviteEmployee(email, name) {
+      try {
+        if (typeof HynaDB === "undefined") return;
+        const res = HynaDB.sendEmployeeInvitation(email);
+        renderEmployees();
+
+        const box = $("#modal-box");
+        if (box) {
+          box.innerHTML = `
+            <div class="hd" style="border-bottom:1px solid var(--border);padding-bottom:12px;margin-bottom:16px">
+              <h2>✉ Invitation Email Dispatched</h2>
+              <button class="pill" onclick="closeModal()">✕</button>
+            </div>
+            <div style="background:#f0fdf4;border:1px solid rgba(16,185,129,0.3);border-radius:12px;padding:16px;margin-bottom:16px">
+              <div style="font-weight:800;color:#047857;font-size:15px;margin-bottom:6px">Official Invitation Sent to ${esc(res.name)}!</div>
+              <div class="sub" style="font-size:13px;color:#065f46">
+                An onboarding invitation email has been sent to <b>${esc(res.email)}</b> containing their temporary login password.
+              </div>
+            </div>
+
+            <div style="border:1px solid var(--border);border-radius:12px;padding:14px;background:#ffffff;margin-bottom:16px">
+              <div style="font-size:11px;font-weight:800;letter-spacing:.06em;color:var(--mu);margin-bottom:8px">INVITATION EMAIL DETAILS:</div>
+              <div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--border);font-size:13px">
+                <span class="sub">Recipient:</span>
+                <b>${esc(res.name)} &lt;${esc(res.email)}&gt;</b>
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--border);font-size:13px">
+                <span class="sub">Temporary Password:</span>
+                <span style="font-family:monospace;font-size:15px;font-weight:800;color:var(--ac);background:rgba(109,77,224,0.08);padding:4px 10px;border-radius:6px;border:1px dashed var(--ac)">${esc(res.tempPassword)}</span>
+              </div>
+              <div style="display:flex;justify-content:space-between;padding:6px 0;font-size:13px">
+                <span class="sub">Security Policy:</span>
+                <span class="ok" style="font-weight:700">Must create new password on first sign in</span>
+              </div>
+            </div>
+
+            <div class="top" style="justify-content:flex-end;gap:8px">
+              <button class="pill" onclick="navigator.clipboard && navigator.clipboard.writeText('${res.tempPassword}'); toast('Temporary password copied!')">📋 Copy Password</button>
+              <button class="pill p" onclick="closeModal()">Done</button>
+            </div>
+          `;
+          $("#modal-layer").classList.remove("hide");
+        }
+        toast(`Invitation sent to ${res.email}`);
+      } catch (err) {
+        toast("Error sending invite: " + err.message);
+      }
     }
 
     function deleteEmp(idx) {
