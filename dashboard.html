@@ -5535,27 +5535,39 @@ Chief Executive Officer | HynaStudio`;
         if (backlogPriorityFilter !== "all") {
           displayTasks = displayTasks.filter(t => (t.priority || "Medium").toLowerCase() === backlogPriorityFilter.toLowerCase());
         }
+        displayTasks = [...displayTasks].sort((a, b) => b.id.localeCompare(a.id, undefined, { numeric: true }));
 
         tabContentHtml = `
           <!-- Quick Issue Creator Card -->
           <div class="card" style="padding:18px 22px;border-radius:16px;margin-bottom:18px">
             <div style="font-size:11px;font-weight:800;letter-spacing:.06em;color:var(--mu);margin-bottom:10px">QUICK ISSUE CREATOR</div>
-            <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
-              <input id="ws-new-task-title" placeholder="What needs to be done? e.g. Build compliance cert vault key..." style="flex:2;min-width:240px;padding:9px 14px;border:1px solid var(--border);border-radius:10px;font-size:13px">
-              <select id="ws-new-task-type" style="padding:9px 12px;border:1px solid var(--border);border-radius:10px;font-size:12px">
-                <option value="Task">Task</option>
-                <option value="Bug">Bug</option>
-                <option value="Feature">Feature</option>
-              </select>
-              <select id="ws-new-task-priority" style="padding:9px 12px;border:1px solid var(--border);border-radius:10px;font-size:12px">
-                <option value="Medium">Medium</option>
-                <option value="High">High</option>
-                <option value="Low">Low</option>
-              </select>
-              <select id="ws-new-task-assignee" style="padding:9px 12px;border:1px solid var(--border);border-radius:10px;font-size:12px">
-                <option value="Unassigned">Unassigned</option>
-                ${displayTeam.map(e => `<option value="${esc(e.name)} (${esc(e.designation)})">${esc(e.name)}</option>`).join("")}
-              </select>
+            <div style="display:flex;gap:12px;align-items:flex-end;flex-wrap:wrap">
+              <div style="flex:2;min-width:240px">
+                <input id="ws-new-task-title" placeholder="What needs to be done? e.g. Build compliance cert vault key..." style="width:100%;padding:9px 14px;border:1px solid var(--border);border-radius:10px;font-size:13px">
+              </div>
+              <div style="display:flex;flex-direction:column;gap:4px">
+                <label style="font-size:10px;font-weight:700;color:var(--mu)">TYPE</label>
+                <select id="ws-new-task-type" style="padding:9px 12px;border:1px solid var(--border);border-radius:10px;font-size:12px">
+                  <option value="Task">Task</option>
+                  <option value="Bug">Bug</option>
+                  <option value="Feature">Feature</option>
+                </select>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:4px">
+                <label style="font-size:10px;font-weight:700;color:var(--mu)">PRIORITY</label>
+                <select id="ws-new-task-priority" style="padding:9px 12px;border:1px solid var(--border);border-radius:10px;font-size:12px">
+                  <option value="Medium">Medium</option>
+                  <option value="High">High</option>
+                  <option value="Low">Low</option>
+                </select>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:4px">
+                <label style="font-size:10px;font-weight:700;color:var(--mu)">ASSIGN</label>
+                <select id="ws-new-task-assignee" style="padding:9px 12px;border:1px solid var(--border);border-radius:10px;font-size:12px">
+                  <option value="Unassigned">Unassigned</option>
+                  ${displayTeam.map(e => `<option value="${esc(e.name)}">${esc(e.name)}</option>`).join("")}
+                </select>
+              </div>
               <button class="pill p" style="background:#7c3aed;color:#fff;border:none;padding:9px 18px;font-weight:700" onclick="quickCreateBacklogIssue('${p.id}')">+ Create Issue</button>
             </div>
           </div>
@@ -5594,7 +5606,6 @@ Chief Executive Officer | HynaStudio`;
                   <th style="padding:12px 16px;text-align:left;font-size:11px;font-weight:700;color:var(--mu);letter-spacing:.06em">TYPE</th>
                   <th style="padding:12px 16px;text-align:left;font-size:11px;font-weight:700;color:var(--mu);letter-spacing:.06em">PRIORITY</th>
                   <th style="padding:12px 16px;text-align:left;font-size:11px;font-weight:700;color:var(--mu);letter-spacing:.06em">ASSIGNEE</th>
-                  <th style="padding:12px 16px;text-align:left;font-size:11px;font-weight:700;color:var(--mu);letter-spacing:.06em">STATUS</th>
                 </tr>
               </thead>
               <tbody>
@@ -5604,20 +5615,11 @@ Chief Executive Officer | HynaStudio`;
                   return `
                     <tr style="border-bottom:1px solid var(--border);transition:background .12s" onmouseover="this.style.background='#f9fafb'" onmouseout="this.style.background='#fff'">
                       <td style="padding:12px 16px;text-align:center"><input type="checkbox"></td>
-                      <td style="padding:12px 16px;font-weight:800;color:#7c3aed;font-size:12px">${esc(t.id)}</td>
+                      <td style="padding:12px 16px;font-weight:800;color:#7c3aed;font-size:12px;cursor:pointer" onclick="openProjectWorkspace('${p.id}'); switchWorkspaceTab('board');">${esc(t.id)}</td>
                       <td style="padding:12px 16px;font-weight:700;font-size:13px;color:var(--tx)">${esc(t.summary)}</td>
-                      <td style="padding:12px 16px"><span class="tag">${esc(t.type || "Task")}</span></td>
+                      <td style="padding:12px 16px;font-size:12px;color:var(--tx)">${esc(t.type || "Task")}</td>
                       <td style="padding:12px 16px"><span style="font-size:11px;font-weight:700;padding:3px 8px;border-radius:6px;background:${priBg};color:${priColor}">${esc(t.priority || "Medium")}</span></td>
                       <td style="padding:12px 16px;font-size:12px;font-weight:600;color:var(--tx)">${esc(t.assignee || "Unassigned")}</td>
-                      <td style="padding:12px 16px">
-                        <select onchange="onKanbanStatusChange('${p.id}', '${t.id}', this.value)" style="border:1px solid var(--border);border-radius:8px;padding:4px 8px;font-size:11px;font-weight:700;color:var(--tx);background:#fff">
-                          <option value="To Do" ${t.status === 'To Do' ? 'selected' : ''}>To Do</option>
-                          <option value="In Progress" ${t.status === 'In Progress' ? 'selected' : ''}>In Progress</option>
-                          <option value="In Review" ${t.status === 'In Review' ? 'selected' : ''}>In Review</option>
-                          <option value="Testing" ${t.status === 'Testing' ? 'selected' : ''}>Testing</option>
-                          <option value="Completed" ${t.status === 'Completed' ? 'selected' : ''}>Completed</option>
-                        </select>
-                      </td>
                     </tr>
                   `;
                 }).join("")}
@@ -5769,9 +5771,9 @@ Chief Executive Officer | HynaStudio`;
 
             <!-- Legend & Overload Note -->
             <div style="margin-top:16px;text-align:center">
-              <div style="display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:700;color:var(--tx);margin-bottom:6px">
-                <span style="width:10px;height:10px;background:#ea580c;border-radius:2px"></span>
-                <span>Allocation</span>
+              <div style="display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:var(--tx);margin-bottom:6px">
+                <span style="display:inline-block;width:10px;height:10px;background:#0ea5e9;border-radius:2px"></span>
+                <span style="font-size:11px;color:var(--mu);font-weight:700">Allocation</span>
               </div>
               <div class="sub" style="font-size:11px">
                 Allocations above 100% represent overloaded team members across multiple simultaneous enterprise project pipelines.
@@ -5782,27 +5784,31 @@ Chief Executive Officer | HynaStudio`;
           <!-- Capacity Cards Grid -->
           <div class="alloc-card-grid">
             ${displayTeam.map(emp => `
-              <div class="card" style="padding:16px;border-radius:14px">
+              <div class="card" style="padding:16px;border-radius:14px;background:#fff;border:1px solid var(--border)">
                 <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px">
                   <div style="display:flex;align-items:center;gap:10px">
-                    <div style="width:34px;height:34px;border-radius:50%;background:${emp.avatarBg};color:${emp.avatarColor};font-weight:800;font-size:12px;display:grid;place-items:center">
-                      ${esc(emp.initials)}
+                    <div style="width:34px;height:34px;border-radius:50%;background:${emp.avatarBg || 'rgba(124, 58, 237, 0.12)'};color:${emp.avatarColor || '#7c3aed'};font-weight:800;font-size:12px;display:grid;place-items:center">
+                      ${esc(emp.initials || (emp.name ? emp.name[0] : 'U'))}
                     </div>
                     <div>
                       <div style="font-weight:800;font-size:13px;color:var(--tx)">${esc(emp.name)}</div>
-                      <div class="sub" style="font-size:11px">${esc(emp.designation)}</div>
+                      <div class="sub" style="font-size:11px">${esc(emp.designation || (emp.roleBadge === 'Lead' ? 'Lead' : 'Intern'))}</div>
                     </div>
                   </div>
-                  <span class="tag ${emp.roleBadge === 'Lead' ? 'ok' : ''}">${esc(emp.roleBadge || 'Member')}</span>
+                  ${emp.roleBadge === 'INTERN' || emp.roleBadge === 'Intern' ? `
+                    <span style="font-size:10px;font-weight:800;background:#7c3aed;color:#ffffff;padding:2px 8px;border-radius:6px;letter-spacing:0.04em">INTERN</span>
+                  ` : (emp.roleBadge && emp.roleBadge !== 'Member' && emp.roleBadge !== 'Lead' ? `
+                    <span class="tag ${emp.roleBadge === 'Lead' ? 'ok' : ''}">${esc(emp.roleBadge)}</span>
+                  ` : '')}
                 </div>
 
                 <div style="display:flex;align-items:center;justify-content:space-between;padding-top:10px;border-top:1px solid var(--border);font-size:11px">
                   <div>
-                    <span class="sub">CAPACITY</span>
+                    <span class="sub" style="font-size:10px;font-weight:700">CAPACITY</span>
                     <div style="font-weight:700;color:var(--tx);margin-top:2px">${esc(emp.capacity || "40 hrs/wk")}</div>
                   </div>
                   <div style="text-align:right">
-                    <span class="sub">AVAILABILITY</span>
+                    <span class="sub" style="font-size:10px;font-weight:700">AVAILABILITY</span>
                     <div style="font-weight:700;color:var(--ok);margin-top:2px">${esc(emp.availability || "100%")}</div>
                   </div>
                 </div>
