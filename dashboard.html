@@ -1871,9 +1871,82 @@
       <!-- Content Area (Scrolls independently within viewport) -->
       <div class="content-area">
 
-        <!-- SECTION: Dashboard -->
+        <!-- SECTION: Dashboard (Version 1 Command Center) -->
         <section id="v-dashboard">
-          <!-- Dynamically populated via initDashboardView() -->
+          <div class="hd">
+            <div>
+              <h1>Command Center <span class="badge" id="dash-mode-badge">EXECUTIVE MODE</span></h1>
+              <div class="sub" id="live-time">Operating System • Core Operational</div>
+            </div>
+            <div class="top" id="dash-top-actions">
+              <button class="pill p" onclick="openVerifyAttendanceSwipe()">◷ Attendance</button>
+              <button class="pill" onclick="openLeaveModal()">▤ Apply Leave</button>
+              <button class="pill p" id="dash-broadcast-btn" onclick="openBroadcastModal()">+ Broadcast</button>
+            </div>
+          </div>
+
+          <div class="grid g5">
+            <div class="card stat"><span class="ic">👥</span><small>HEADCOUNT</small><b id="stat-headcount">0</b><span
+                class="sub" id="stat-div">0 Divisions</span></div>
+            <div class="card stat"><span class="ic ok">◷</span><small>PRESENT</small><b id="stat-present">0</b><span
+                class="ok sub" id="stat-present-rate">0.0% rate</span></div>
+            <div class="card stat"><span class="ic wr">▤</span><small>ON LEAVE</small><b id="stat-leave">0</b><span
+                class="sub">Active Leaves</span></div>
+            <div class="card stat"><span class="ic">✓</span><small>APPROVALS</small><b id="stat-approvals">0</b><span class="sub">0
+                Pending</span></div>
+            <div class="card stat"><span class="ic er">◎</span><small>HELPDESK</small><b id="stat-helpdesk">0</b><span class="sub">0 High
+                Pri</span></div>
+          </div>
+
+          <div class="grid g2" style="margin-top:20px">
+            <div class="grid">
+              <div class="card">
+                <div class="hd">
+                  <div>
+                    <h2>Action Required</h2>
+                    <div class="sub">Pending items awaiting review and executive sign-off</div>
+                  </div>
+                  <span class="tag" id="action-req-tag">0 TOTAL</span>
+                </div>
+                <div class="empty" id="action-req-body">
+                  <b class="ok">✓ All queues cleared</b>
+                  No pending requests or operational blocks found.
+                </div>
+              </div>
+
+              <div class="card">
+                <div class="hd">
+                  <div>
+                    <h2>Bulletins &amp; Directives</h2>
+                    <div class="sub">Official releases, corporate protocols, and guidelines</div>
+                  </div>
+                  <button class="pill p" id="dash-new-bulletin-btn" onclick="openBroadcastModal()">+ New Bulletin</button>
+                </div>
+                <div id="bulletin-list">
+                  <div class="empty" id="bulletin-empty">
+                    <b>No active bulletins</b>
+                    Publish directives and announcements to the entire team.
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="grid" style="align-content:start">
+              <div class="card">
+                <div class="hd">
+                  <h2>Live Pulse</h2>
+                  <button class="pill p" onclick="toast('Pulse log refreshed')">Refresh</button>
+                </div>
+                <div class="empty">All services and systems operational</div>
+              </div>
+              <div class="card">
+                <div class="hd">
+                  <h2>Celebrations &amp; Milestones</h2>
+                </div>
+                <div class="empty">No scheduled events for this cycle</div>
+              </div>
+            </div>
+          </div>
         </section>
 
         <!-- SECTION: Projects (CEO View vs Employee Assigned Workflows View) -->
@@ -3514,198 +3587,110 @@
     syncEFromDB();
 
         // Render appropriate dashboard content based on role
-    function initDashboardView() {
+        function initDashboardView() {
       const vDash = document.getElementById("v-dashboard");
       if (!vDash) return;
 
       const actor = typeof HynaDB !== "undefined" ? HynaDB.resolveCurrentUser() : { role: userRole, name: "User", email: "" };
-      const db = typeof HynaDB !== "undefined" ? HynaDB.load() : { employees: [], projects: [], project_modules: [], module_assignments: [], xp_transactions: [] };
-      const isCeo = actor.role === "ceo";
-      const totalStaff = db.employees.length;
-      const projects = typeof HynaDB !== "undefined" ? HynaDB.getVisibleProjects(actor) : [];
-      const totalProjects = projects.length;
-      const completedProjects = projects.filter(p => p.status === "Completed").length;
+      const db = typeof HynaDB !== "undefined" ? HynaDB.load() : { employees: [], attendance: [], leave_requests: [] };
+      const isCeo = HynaDB.isAdmin(actor);
 
-      if (isCeo) {
-        vDash.innerHTML = `
-          <div class="hd">
-            <div>
-              <h1>CEO Executive Suite <span class="badge" style="background:#6d4de0;color:#fff;border:none">OFFICE OF THE CEO</span></h1>
-              <div class="sub" id="live-time">Enterprise Strategic Operations &amp; High-Level Governance</div>
-            </div>
+      // Version 1 Command Center for both CEO and Employee
+      const badgeText = isCeo ? "EXECUTIVE MODE" : "OPERATIONAL MODE";
+      const totalStaff = (db.employees && db.employees.length) ? db.employees.length : (Array.isArray(E) ? E.length : 0);
+      const depts = new Set((db.employees && db.employees.length ? db.employees : E).map(e => e.department || e[3] || "Engineering"));
+      const deptsCount = depts.size || (totalStaff > 0 ? 1 : 0);
+
+      const todayStr = new Date().toISOString().slice(0, 10);
+      const todayLogs = (db.attendance || []).filter(a => a.date === todayStr);
+      const presentCount = todayLogs.length;
+      const presentRate = totalStaff > 0 ? ((presentCount / totalStaff) * 100).toFixed(1) : "0.0";
+
+      const onLeaveCount = (db.leave_requests || []).filter(l => l.status === "Approved").length;
+      const pendingApprovals = (db.leave_requests || []).filter(l => l.status === "Pending").length;
+
+      vDash.innerHTML = `
+        <div class="hd">
+          <div>
+            <h1>Command Center <span class="badge" id="dash-mode-badge">${badgeText}</span></h1>
+            <div class="sub" id="live-time">Operating System • Core Operational</div>
           </div>
-
-          <!-- CEO Primary KPI Metrics -->
-          <div class="grid g5">
-            <div class="card stat">
-              <span class="ic ok">📈</span>
-              <small>TOTAL VALUATION / ARR</small>
-              <b style="color:var(--ac)">₹0</b>
-              <span class="sub">Financial Overview</span>
-            </div>
-            <div class="card stat">
-              <span class="ic ok">💰</span>
-              <small>MONTHLY RUNWAY / CASH</small>
-              <b>₹0</b>
-              <span class="sub">Cash Flow</span>
-            </div>
-            <div class="card stat">
-              <span class="ic">👥</span>
-              <small>TOTAL ORG HEADCOUNT</small>
-              <b id="stat-headcount">${totalStaff}</b>
-              <span class="sub" id="stat-div">${totalStaff} Staff Registered</span>
-            </div>
-            <div class="card stat">
-              <span class="ic ok">▣</span>
-              <small>STRATEGIC PROJECTS</small>
-              <b>${totalProjects} Active</b>
-              <span class="ok sub">${completedProjects} Completed</span>
-            </div>
-            <div class="card stat">
-              <span class="ic wr">⚡</span>
-              <small>EXECUTIVE PENDING</small>
-              <b style="color:var(--wr)">0 Items</b>
-              <span class="sub">All clear</span>
-            </div>
+          <div class="top" id="dash-top-actions">
+            <button class="pill p" onclick="openVerifyAttendanceSwipe()">◷ Attendance</button>
+            <button class="pill" onclick="openLeaveModal()">▤ Apply Leave</button>
+            ${isCeo ? '<button class="pill p" id="dash-broadcast-btn" onclick="openBroadcastModal()">+ Broadcast</button>' : ''}
           </div>
-        `;
-      } else {
-        // Employee Dashboard: Personal Work Overview, Attendance Check-in, CEO Directives, Leave Balance
-        const myModules = [];
-        if (typeof HynaDB !== "undefined") {
-          projects.forEach(p => {
-            const mods = db.project_modules.filter(m => m.project_id === p.id);
-            mods.forEach(m => {
-              const assign = db.module_assignments.find(a => a.module_id === m.id && a.employee_id === actor.id);
-              if (assign) {
-                myModules.push({ ...m, projectName: p.name, is_completed: assign.is_completed });
-              }
-            });
-          });
-        }
-        const pendingModules = myModules.filter(m => !m.is_completed);
+        </div>
 
-        vDash.innerHTML = `
-          <div class="hd">
-            <div>
-              <h1>Employee Workspace <span class="badge" style="background:rgba(16,185,129,0.12);color:#059669;border-color:rgba(16,185,129,0.3)">ACTIVE MEMBER</span></h1>
-              <div class="sub">Assigned Tasks, Shifts, Attendance &amp; Corporate Announcements</div>
-            </div>
-            <div class="top">
-              <button class="pill p" onclick="openVerifyAttendanceSwipe()">◷ Check In Shift</button>
-              <button class="pill" onclick="openLeaveModal()">▤ Apply Leave</button>
-            </div>
-          </div>
+        <div class="grid g5">
+          <div class="card stat"><span class="ic">👥</span><small>HEADCOUNT</small><b id="stat-headcount">${totalStaff}</b><span
+              class="sub" id="stat-div">${deptsCount} Division${deptsCount === 1 ? '' : 's'}</span></div>
+          <div class="card stat"><span class="ic ok">◷</span><small>PRESENT</small><b id="stat-present">${presentCount}</b><span
+              class="ok sub" id="stat-present-rate">${presentRate}% rate</span></div>
+          <div class="card stat"><span class="ic wr">▤</span><small>ON LEAVE</small><b id="stat-leave">${onLeaveCount}</b><span
+              class="sub">Active Leaves</span></div>
+          <div class="card stat"><span class="ic">✓</span><small>APPROVALS</small><b id="stat-approvals">${pendingApprovals}</b><span class="sub">${pendingApprovals} Pending</span></div>
+          <div class="card stat"><span class="ic er">◎</span><small>HELPDESK</small><b id="stat-helpdesk">0</b><span class="sub">0 High Pri</span></div>
+        </div>
 
-          <!-- Employee KPI Stats -->
-          <div class="grid g5">
-            <div class="card stat">
-              <span class="ic ok">✓</span>
-              <small>ASSIGNED PROJECTS</small>
-              <b style="color:var(--ac)">${totalProjects} Projects</b>
-              <span class="ok sub">${completedProjects} Completed</span>
-            </div>
-            <div class="card stat">
-              <span class="ic ok">🧩</span>
-              <small>PENDING MODULES</small>
-              <b class="ok">${pendingModules.length} Modules</b>
-              <span class="sub">To complete</span>
-            </div>
-            <div class="card stat">
-              <span class="ic wr">▤</span>
-              <small>AVAILABLE LEAVES</small>
-              <b>18 Days</b>
-              <span class="sub">Standard Policy</span>
-            </div>
-            <div class="card stat">
-              <span class="ic">📂</span>
-              <small>TOTAL DELIVERABLES</small>
-              <b>${myModules.length} Items</b>
-              <span class="sub">Sprint backlog</span>
-            </div>
-            <div class="card stat">
-              <span class="ic ok">📢</span>
-              <small>CEO DIRECTIVES</small>
-              <b style="color:var(--ac)">0 New</b>
-              <span class="ok sub">Up to date</span>
-            </div>
-          </div>
-
-          <div class="grid g2" style="margin-top:20px">
-            <div class="grid">
-              <!-- Today Assigned Tasks & Deliverables -->
-              <div class="card">
-                <div class="hd">
-                  <div>
-                    <h2>Today's Deliverables &amp; Tasks</h2>
-                    <div class="sub">Tasks committed for your current sprint cycle</div>
-                  </div>
-                  <button class="pill p" onclick="go('projects', 'Projects')">Open Projects →</button>
+        <div class="grid g2" style="margin-top:20px">
+          <div class="grid">
+            <div class="card">
+              <div class="hd">
+                <div>
+                  <h2>Action Required</h2>
+                  <div class="sub">Pending items awaiting review and executive sign-off</div>
                 </div>
-                <div style="display:flex;flex-direction:column;gap:10px;margin-top:12px">
-                  ${pendingModules.length > 0 ? pendingModules.slice(0, 5).map(m => `
-                    <div class="row" style="margin-top:0;justify-content:space-between">
-                      <div class="gr">
-                        <div style="font-weight:700">${esc(m.title)}</div>
-                        <div class="sub">Project: ${esc(m.projectName)} • Due: ${esc(m.deadline || "Ongoing")}</div>
-                      </div>
-                      <span class="tag wr">PENDING</span>
-                    </div>
-                  `).join("") : `
-                    <div class="empty"><b>No pending deliverables</b>You have completed all assigned tasks or none are assigned yet.</div>
-                  `}
-                </div>
+                <span class="tag" id="action-req-tag">${pendingApprovals} TOTAL</span>
               </div>
-
-              <!-- Bulletins & Directives -->
-              <div class="card">
-                <div class="hd">
-                  <div>
-                    <h2>Corporate Announcements &amp; Directives</h2>
-                    <div class="sub">Official announcements published by Office of the CEO</div>
-                  </div>
-                </div>
-                <div id="bulletin-list">
-                  <div class="empty"><b>No active bulletins</b>All company announcements from the executive suite will appear here.</div>
-                </div>
+              <div class="empty" id="action-req-body">
+                ${pendingApprovals > 0 ? `<b>${pendingApprovals} pending approval requests</b>Review in Leaves / Attendance.` : '<b class="ok">✓ All queues cleared</b>No pending requests or operational blocks found.'}
               </div>
             </div>
 
-            <div class="grid" style="align-content:start">
-              <!-- Shift & Attendance Quick Panel -->
-              <div class="card">
-                <div class="hd">
-                  <h2>Today's Shift Status</h2>
-                  <span class="tag ok">ACTIVE</span>
+            <div class="card">
+              <div class="hd">
+                <div>
+                  <h2>Bulletins &amp; Directives</h2>
+                  <div class="sub">Official releases, corporate protocols, and guidelines</div>
                 </div>
-                <div style="padding:14px 0 8px">
-                  <div style="display:flex;justify-content:space-between;margin-bottom:8px;font-size:13px">
-                    <span class="sub">Policy Shift:</span>
-                    <span style="font-weight:700">09:00 AM - 06:00 PM</span>
-                  </div>
-                  <div style="display:flex;justify-content:space-between;margin-bottom:8px;font-size:13px">
-                    <span class="sub">Status:</span>
-                    <span style="font-weight:700" class="ok">Registered</span>
-                  </div>
-                  <button class="pill p" style="width:100%;justify-content:center;margin-top:10px" onclick="openVerifyAttendanceSwipe()">◷ Verify Shift Check-in</button>
-                </div>
+                ${isCeo ? '<button class="pill p" id="dash-new-bulletin-btn" onclick="openBroadcastModal()">+ New Bulletin</button>' : ''}
               </div>
-
-              <!-- Quick Links -->
-              <div class="card">
-                <div class="hd">
-                  <h2>Quick Shortcuts</h2>
-                </div>
-                <div style="display:flex;flex-direction:column;gap:8px;margin-top:6px">
-                  <button class="pill" style="justify-content:flex-start;width:100%" onclick="go('projects', 'Projects')">▣ My Projects &amp; Checklist</button>
-                  <button class="pill" style="justify-content:flex-start;width:100%" onclick="openLeaveModal()">▤ Submit Leave Application</button>
-                  <button class="pill" style="justify-content:flex-start;width:100%" onclick="go('attendance', 'Attendance')">◷ View Attendance Logs</button>
-                </div>
+              <div id="bulletin-list">
+                ${(db.broadcasts && db.broadcasts.length) ? db.broadcasts.map(b => `
+                  <div class="row" style="border-radius:20px;display:block;margin-bottom:8px">
+                    <span class="tag">${esc(b.tag || 'OPERATIONS')}</span>
+                    <span class="sub" style="float:right">${esc(b.date || '')}</span>
+                    <div class="nm" style="margin-top:8px">${esc(b.title)}<small>By ${esc(b.author || 'Office of the CEO')}</small></div>
+                    ${b.message ? `<div class="sub" style="margin-top:4px">${esc(b.message)}</div>` : ''}
+                  </div>
+                `).join('') : `
+                  <div class="empty" id="bulletin-empty">
+                    <b>No active bulletins</b>
+                    ${isCeo ? 'Publish directives and announcements to the entire team.' : 'Official executive announcements will appear here.'}
+                  </div>
+                `}
               </div>
             </div>
           </div>
-        `;
-      }
+
+          <div class="grid" style="align-content:start">
+            <div class="card">
+              <div class="hd">
+                <h2>Live Pulse</h2>
+                <button class="pill p" onclick="toast('Pulse log refreshed')">Refresh</button>
+              </div>
+              <div class="empty">All services and systems operational</div>
+            </div>
+            <div class="card">
+              <div class="hd">
+                <h2>Celebrations &amp; Milestones</h2>
+              </div>
+              <div class="empty">No scheduled events for this cycle</div>
+            </div>
+          </div>
+        </div>
+      `;
     }
 
     const known = ["dashboard", "projects", "employees", "attendance", "leaves", "payroll"];
@@ -3831,27 +3816,27 @@
     }
 
     function postBroadcast() {
-      const title = $("#b-title").value.trim();
-      const tag = $("#b-tag").value.trim() || "OPERATIONS";
+      const title = ($("#b-title").value || "").trim();
+      const tag = ($("#b-tag").value || "").trim() || "OPERATIONS";
+      const message = ($("#b-msg").value || "").trim();
       if (!title) { toast("Please provide a bulletin title"); return; }
 
-      const empty = $("#bulletin-empty");
-      if (empty) empty.classList.add("hide");
-
-      const row = document.createElement("div");
-      row.className = "row";
-      row.style.borderRadius = "20px";
-      row.style.display = "block";
+      const db = HynaDB.load();
+      db.broadcasts = db.broadcasts || [];
       const now = new Date().toISOString().split("T")[0];
-      row.innerHTML = `
-    <span class="tag">${tag}</span> <span class="tag ok">NEW</span>
-    <span class="sub" style="float:right">${now}</span>
-    <div class="nm" style="margin-top:8px">${title}<small>By HynaStudio Admin</small></div>
-  `;
-      const bl = $("#bulletin-list");
-      if (bl) bl.prepend(row);
+      db.broadcasts.unshift({
+        id: uid("bc"),
+        title,
+        tag,
+        message,
+        date: now,
+        author: "Office of the CEO"
+      });
+      HynaDB.save(db);
+
       closeModal();
       toast("Bulletin published");
+      initDashboardView();
     }
 
     let currentLeaveFilter = "all";
