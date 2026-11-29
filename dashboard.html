@@ -1624,8 +1624,6 @@
 
             <!-- Cards / Kanban / Calendar Alternate Views -->
             <div id="proj-view-alt" class="hide"></div>
-          <div id="projects-view-container">
-            <!-- Dynamically populated based on userRole: CEO Portfolio Table or Employee My Workflows -->
           </div>
 
           <!-- Project Workspace / Detail View (CEO Monitoring + Module Management OR Employee Checklist) -->
@@ -2941,9 +2939,6 @@
       if (id === "dashboard") {
         initDashboardView();
       }
-      if (id === "projects") {
-        initProjectsView();
-      }
       if (id === "other") $("#otn").textContent = l || k.toUpperCase();
       $$(".nav").forEach(b => b.classList.toggle("on", b.dataset.k === k));
       const container = $(".content-area");
@@ -3101,7 +3096,6 @@
       <tr>
         <td>
           <div class="top" style="gap:10px">
-            <span class="av" style="width:36px;height:36px;font-size:12px">${e[0]}</span>
             <div class="nm">${e[1]} ${e[6] ? `<span class="tag">${e[6]}</span>` : ""}<small>${e[2]}</small></div>
           </div>
         </td>
@@ -3119,7 +3113,6 @@
 
         cardWrapper.innerHTML = E.map((e, idx) => `
       <div class="card stat">
-        <span class="av" style="margin-bottom:8px">${e[0]}</span>
         <div class="nm">${e[1]}</div>
         <small>${e[2]}</small>
         <div class="sub" style="margin:8px 0">${e[3]}</div>
@@ -3238,7 +3231,6 @@
         empty.classList.add("hide");
         attDiv.innerHTML = E.map((e, i) => `
       <div class="row">
-        <span class="av" style="width:36px;height:36px;font-size:12px">${e[0]}</span>
         <div class="gr">
           <div>${e[1]} <span class="tag">ID-${1000 + i}</span></div>
           <div class="sub">${e[2]} • ${e[3]} (${e[4]})</div>
