@@ -2432,17 +2432,8 @@
         db.deleted_employee_ids = db.deleted_employee_ids || [];
         db.deleted_employee_emails = db.deleted_employee_emails || [];
 
-        DEFAULT_COMPANY_EMPLOYEES.forEach(seedEmp => {
-          const isDeleted = db.deleted_employee_ids.includes(seedEmp.id) ||
-                            db.deleted_employee_emails.includes((seedEmp.email || "").toLowerCase());
-          if (isDeleted) return;
-
-          const exists = db.employees.find(e => e.id === seedEmp.id || (e.email && e.email.toLowerCase() === seedEmp.email.toLowerCase()));
-          if (!exists) {
-            db.employees.push({ ...seedEmp });
-            changed = true;
-          }
-        });
+        // Employees are purely user-created in the directory (no hardcoded employees automatically injected)
+        // db.employees retains only actual directory records
 
         db.deleted_project_ids = db.deleted_project_ids || [];
         let agenta = db.projects.find(p => p.id === "proj_agenta" || p.key === "AGENTA");
@@ -5411,7 +5402,9 @@ Chief Executive Officer | HynaStudio`;
       const progressPct = totalCount > 0 ? Math.round((completedCount / totalCount) * 100) : 0;
       const key = p.key || "AGENTA";
       const leadName = p.lead_name || "Vignesh V.L (Software Engineering)";
-      const allocatedEmps = DEFAULT_COMPANY_EMPLOYEES;
+      const projectMemberIds = new Set((db.project_members || []).filter(pm => pm.project_id === p.id).map(pm => pm.employee_id));
+      const allocatedEmps = db.employees.filter(e => projectMemberIds.has(e.id) || (p.lead_id && e.id === p.lead_id));
+      const displayTeam = allocatedEmps.length ? allocatedEmps : db.employees;
 
       let tabContentHtml = "";
 
@@ -5571,7 +5564,7 @@ Chief Executive Officer | HynaStudio`;
               </select>
               <select id="ws-new-task-assignee" style="padding:9px 12px;border:1px solid var(--border);border-radius:10px;font-size:12px">
                 <option value="Unassigned">Unassigned</option>
-                ${allocatedEmps.map(e => `<option value="${esc(e.name)} (${esc(e.designation)})">${esc(e.name)}</option>`).join("")}
+                ${displayTeam.map(e => `<option value="${esc(e.name)} (${esc(e.designation)})">${esc(e.name)}</option>`).join("")}
               </select>
               <button class="pill p" style="background:#7c3aed;color:#fff;border:none;padding:9px 18px;font-weight:700" onclick="quickCreateBacklogIssue('${p.id}')">+ Create Issue</button>
             </div>
@@ -5774,7 +5767,7 @@ Chief Executive Officer | HynaStudio`;
               <!-- Bar Container -->
               <div style="flex:1">
                 <div class="alloc-bar-container">
-                  ${allocatedEmps.map(emp => `
+                  ${displayTeam.map(emp => `
                     <div class="alloc-bar-col">
                       <div class="alloc-bar-pillar" style="height:100%" title="${esc(emp.name)}: 100% allocation"></div>
                       <span style="font-size:11px;font-weight:700;color:var(--tx);margin-top:6px">${esc(emp.name.split(" ")[0])}</span>
@@ -5798,7 +5791,7 @@ Chief Executive Officer | HynaStudio`;
 
           <!-- Capacity Cards Grid -->
           <div class="alloc-card-grid">
-            ${allocatedEmps.map(emp => `
+            ${displayTeam.map(emp => `
               <div class="card" style="padding:16px;border-radius:14px">
                 <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px">
                   <div style="display:flex;align-items:center;gap:10px">
@@ -5882,38 +5875,46 @@ Chief Executive Officer | HynaStudio`;
       const db = HynaDB.load();
       const leadBox = $("#np-lead-picker");
       const membersBox = $("#np-members-picker");
-      const emps = db.employees.length ? db.employees : DEFAULT_COMPANY_EMPLOYEES;
+      const emps = Array.isArray(db.employees) ? db.employees : [];
 
       if (leadBox) {
-        leadBox.innerHTML = emps.map(emp => {
-          const isSelected = selectedLeadId === emp.id;
-          return `
-            <label class="proj-member-chip ${isSelected ? 'selected' : ''}" style="cursor:pointer">
-              <input type="radio" name="np-project-lead" value="${esc(emp.id)}" ${isSelected ? 'checked' : ''} onchange="onModalLeadRadioChange(this.value)" style="accent-color:var(--ac);margin:0">
-              <span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis">
-                <b>${esc(emp.name)}</b><br>
-                <small class="sub" style="font-size:10px">${esc(emp.designation)} · ${esc(emp.email)}</small>
-              </span>
-              <span class="proj-lead-badge ${isSelected ? 'show' : ''}" style="display:${isSelected ? 'inline-block' : 'none'}">LEAD</span>
-            </label>
-          `;
-        }).join("");
+        if (!emps.length) {
+          leadBox.innerHTML = `<div class="sub" style="font-size:12px;padding:8px 4px;color:var(--mu);grid-column:1/-1">No employees in directory yet. Add team members from the Employees section first.</div>`;
+        } else {
+          leadBox.innerHTML = emps.map(emp => {
+            const isSelected = selectedLeadId === emp.id;
+            return `
+              <label class="proj-member-chip ${isSelected ? 'selected' : ''}" style="cursor:pointer">
+                <input type="radio" name="np-project-lead" value="${esc(emp.id)}" ${isSelected ? 'checked' : ''} onchange="onModalLeadRadioChange(this.value)" style="accent-color:var(--ac);margin:0">
+                <span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis">
+                  <b>${esc(emp.name)}</b><br>
+                  <small class="sub" style="font-size:10px">${esc(emp.designation || 'Staff')} · ${esc(emp.email)}</small>
+                </span>
+                <span class="proj-lead-badge ${isSelected ? 'show' : ''}" style="display:${isSelected ? 'inline-block' : 'none'}">LEAD</span>
+              </label>
+            `;
+          }).join("");
+        }
       }
 
       if (membersBox) {
-        const memSet = new Set(Array.isArray(selectedMemberIds) && selectedMemberIds.length ? selectedMemberIds : emps.map(e => e.id));
-        membersBox.innerHTML = emps.map(emp => {
-          const isChecked = memSet.has(emp.id);
-          return `
-            <label class="proj-member-chip ${isChecked ? 'selected' : ''}" style="cursor:pointer">
-              <input type="checkbox" class="np-member-checkbox" value="${esc(emp.id)}" ${isChecked ? 'checked' : ''} onchange="this.closest('.proj-member-chip').classList.toggle('selected', this.checked)" style="accent-color:var(--ac);margin:0">
-              <span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis">
-                <b>${esc(emp.name)}</b><br>
-                <small class="sub" style="font-size:10px">${esc(emp.designation)}</small>
-              </span>
-            </label>
-          `;
-        }).join("");
+        if (!emps.length) {
+          membersBox.innerHTML = `<div class="sub" style="font-size:12px;padding:8px 4px;color:var(--mu);grid-column:1/-1">No employees in directory yet. Add team members from the Employees section first.</div>`;
+        } else {
+          const memSet = new Set(Array.isArray(selectedMemberIds) && selectedMemberIds.length ? selectedMemberIds : emps.map(e => e.id));
+          membersBox.innerHTML = emps.map(emp => {
+            const isChecked = memSet.has(emp.id);
+            return `
+              <label class="proj-member-chip ${isChecked ? 'selected' : ''}" style="cursor:pointer">
+                <input type="checkbox" class="np-member-checkbox" value="${esc(emp.id)}" ${isChecked ? 'checked' : ''} onchange="this.closest('.proj-member-chip').classList.toggle('selected', this.checked)" style="accent-color:var(--ac);margin:0">
+                <span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis">
+                  <b>${esc(emp.name)}</b><br>
+                  <small class="sub" style="font-size:10px">${esc(emp.designation || 'Staff')} · ${esc(emp.email)}</small>
+                </span>
+              </label>
+            `;
+          }).join("");
+        }
       }
     }
 
