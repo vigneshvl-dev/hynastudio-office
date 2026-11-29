@@ -1694,7 +1694,7 @@
         <section id="v-attendance" class="hide">
           <div class="hd">
             <div>
-              <h1>Attendance Registry</h1>
+              <h1 id="att-page-title">Attendance Registry</h1>
               <div class="sub" id="att-section-sub">Executive Shift Tracker: Audit presence, track employee shift adherence, and monitor on-time vs delayed logins.</div>
             </div>
             <div class="top" id="att-top-actions">
@@ -1709,28 +1709,28 @@
               <div class="sub">Check-ins on or before this time are logged On-Time; arrivals after are tagged Delayed.
               </div>
             </div>
-            <div class="top">
+            <div class="top" id="shift-policy-controls">
               <input class="search" id="shift-time-val" value="09:00 AM" style="flex:none;width:130px">
               <button class="pill p" onclick="updateShiftTime()">Update Shift</button>
             </div>
           </div>
 
-          <div class="grid g5" style="margin:20px 0">
-            <div class="card stat"><small>STAFF PRESENT</small><b class="ok" id="att-present-count">0</b><span
-                class="sub">clocked in today</span></div>
-            <div class="card stat"><small>STAFF ABSENT</small><b class="er" id="att-absent-count">0</b><span
-                class="er sub">pending clock-in</span></div>
-            <div class="card stat"><small>ON-TIME ARRIVALS</small><b id="att-ontime-count">0</b><span
-                class="ok sub">standard arrival</span></div>
-            <div class="card stat"><small>DELAYED ARRIVALS</small><b id="att-delayed-count">0</b><span
-                class="wr sub">after shift cutoff</span></div>
+          <div class="grid g5" style="margin:20px 0" id="att-kpi-grid">
+            <div class="card stat"><small id="att-kpi-lbl-1">STAFF PRESENT</small><b class="ok" id="att-present-count">0</b><span
+                class="sub" id="att-kpi-sub-1">clocked in today</span></div>
+            <div class="card stat"><small id="att-kpi-lbl-2">STAFF ABSENT</small><b class="er" id="att-absent-count">0</b><span
+                class="er sub" id="att-kpi-sub-2">pending clock-in</span></div>
+            <div class="card stat"><small id="att-kpi-lbl-3">ON-TIME ARRIVALS</small><b id="att-ontime-count">0</b><span
+                class="ok sub" id="att-kpi-sub-3">standard arrival</span></div>
+            <div class="card stat"><small id="att-kpi-lbl-4">DELAYED ARRIVALS</small><b id="att-delayed-count">0</b><span
+                class="wr sub" id="att-kpi-sub-4">after shift cutoff</span></div>
           </div>
 
           <div class="card">
             <div class="hd">
               <div>
-                <h2>Today's Shift Attendance Feed</h2>
-                <div class="sub">Real-time attendance record of active staff members.</div>
+                <h2 id="att-feed-title">Today's Shift Attendance Feed</h2>
+                <div class="sub" id="att-feed-sub">Real-time attendance record of active staff members.</div>
               </div>
             </div>
             <div id="att"></div>
@@ -1792,10 +1792,10 @@
         <section id="v-leaves" class="hide">
           <div class="hd">
             <div>
-              <h1>Leave Management</h1>
-              <div class="sub">Adjudicate leave applications, track departmental balances, and manage team schedules.</div>
+              <h1 id="lv-page-title">Leave Management</h1>
+              <div class="sub" id="lv-page-sub">Adjudicate leave applications, track departmental balances, and manage team schedules.</div>
             </div>
-            <button class="pill p" onclick="openLeaveModal()">+ Apply Leave</button>
+            <button class="pill p" id="btn-apply-leave" onclick="openLeaveModal()">+ Apply Leave</button>
           </div>
 
           <div class="grid g4" style="margin:20px 0" id="leave-kpis">
@@ -1808,8 +1808,8 @@
           <div class="card">
             <div class="hd">
               <div>
-                <h2>Leave Application Feed</h2>
-                <div class="sub">Submissions from team members across all divisions.</div>
+                <h2 id="lv-feed-title">Leave Application Feed</h2>
+                <div class="sub" id="lv-feed-sub">Submissions from team members across all divisions.</div>
               </div>
               <div style="display:flex;gap:6px" id="leave-filter-pills">
                 <button class="pill on" data-lv-filter="all" onclick="filterLeaveRequests('all', this)">All</button>
@@ -1892,8 +1892,8 @@
     const userRole = isCeoUser ? 'ceo' : (sessionStorage.getItem('hyna_role') || 'employee');
     const roleBadgeMap = { ceo: 'CEO', manager: 'MANAGER', hr: 'HR ADMIN', employee: 'EMPLOYEE' };
 
-    // Nav items visible to non-CEO roles
-    const limitedNav = ['dashboard', 'projects', 'employees', 'attendance', 'leaves', 'helpdesk', 'announcements'];
+    // Nav items visible to non-CEO roles (Employees tab removed for regular staff)
+    const limitedNav = ['dashboard', 'projects', 'attendance', 'leaves', 'helpdesk', 'announcements'];
 
     // Real navigation definitions
     const allNav = [
@@ -3105,6 +3105,11 @@
     }
 
     function go(k, l) {
+      if (k === "employees" && !isCeoUser) {
+        toast("Access restricted: Staff Directory is for CEO / Admin only.");
+        go("dashboard", "Dashboard");
+        return;
+      }
       $$("section").forEach(s => s.classList.add("hide"));
       const id = known.includes(k) ? k : "other";
       const el = $("#v-" + id);
@@ -3119,6 +3124,10 @@
 
       if (id === "projects" && typeof renderProjectsSection === "function") {
         renderProjectsSection();
+      }
+
+      if (id === "attendance" && typeof renderAttendance === "function") {
+        renderAttendance();
       }
 
       if (id === "leaves" && typeof renderLeavesSection === "function") {
@@ -3235,28 +3244,72 @@
       if (!listEl || !emptyEl) return;
 
       const actor = typeof HynaDB !== "undefined" ? HynaDB.resolveCurrentUser() : { role: userRole };
-      const isCeo = actor.role === "ceo";
+      const isCeo = HynaDB.isAdmin(actor);
       const allRequests = typeof HynaDB !== "undefined" ? HynaDB.getLeaveRequests() : [];
 
-      const pending = allRequests.filter(r => r.status === "Pending").length;
-      const approved = allRequests.filter(r => r.status === "Approved").length;
-      const rejected = allRequests.filter(r => r.status === "Rejected").length;
+      // For regular employees: STRICTLY filter to ONLY show their own leave requests!
+      const userRequests = isCeo
+        ? allRequests
+        : allRequests.filter(r =>
+            r.employee_id === actor.id ||
+            (r.employee_email && (r.employee_email || "").toLowerCase() === (actor.email || "").toLowerCase()) ||
+            (r.employee_name && (r.employee_name || "").toLowerCase() === (actor.name || "").toLowerCase())
+          );
 
-      const pendEl = $("#lv-pending-count"); if (pendEl) pendEl.textContent = pending;
-      const appEl = $("#lv-approved-count"); if (appEl) appEl.textContent = approved;
-      const rejEl = $("#lv-rejected-count"); if (rejEl) rejEl.textContent = rejected;
+      const pageTitle = $("#lv-page-title");
+      const pageSub = $("#lv-page-sub");
+      const feedTitle = $("#lv-feed-title");
+      const feedSub = $("#lv-feed-sub");
+
+      if (isCeo) {
+        if (pageTitle) pageTitle.textContent = "Leave Management";
+        if (pageSub) pageSub.textContent = "Adjudicate leave applications, track departmental balances, and manage team schedules.";
+        if (feedTitle) feedTitle.textContent = "Leave Application Feed";
+        if (feedSub) feedSub.textContent = "Submissions from team members across all divisions.";
+      } else {
+        if (pageTitle) pageTitle.textContent = "My Leave Requests";
+        if (pageSub) pageSub.textContent = `Submit leave requests and monitor your review status (${actor.name}).`;
+        if (feedTitle) feedTitle.textContent = "My Leave Application History";
+        if (feedSub) feedSub.textContent = `Showing leave submissions for ${actor.name} (${actor.email}).`;
+      }
+
+      const pending = userRequests.filter(r => r.status === "Pending").length;
+      const approved = userRequests.filter(r => r.status === "Approved").length;
+      const rejected = userRequests.filter(r => r.status === "Rejected").length;
+
+      // KPI card adaptation
+      const kpiGrid = $("#leave-kpis");
+      if (kpiGrid) {
+        if (isCeo) {
+          kpiGrid.innerHTML = `
+            <div class="card stat"><small>PENDING APPROVALS</small><b class="wr" id="lv-pending-count">${pending}</b><span class="sub">Awaiting executive sign-off</span></div>
+            <div class="card stat"><small>APPROVED REQUESTS</small><b class="ok" id="lv-approved-count">${approved}</b><span class="sub">Granted this cycle</span></div>
+            <div class="card stat"><small>REJECTED REQUESTS</small><b class="er" id="lv-rejected-count">${rejected}</b><span class="sub">Declined applications</span></div>
+            <div class="card stat"><small>LEAVE BALANCE QUOTA</small><b id="lv-balance-stat">18 Days</b><span class="sub">Annual statutory allowance</span></div>
+          `;
+        } else {
+          const approvedDays = userRequests.filter(r => r.status === "Approved").reduce((s, r) => s + (r.days || 1), 0);
+          const remainingBalance = Math.max(0, 18 - approvedDays);
+          kpiGrid.innerHTML = `
+            <div class="card stat"><small>MY PENDING REQUESTS</small><b class="wr" id="lv-pending-count">${pending}</b><span class="sub">Awaiting CEO approval</span></div>
+            <div class="card stat"><small>MY APPROVED LEAVES</small><b class="ok" id="lv-approved-count">${approved}</b><span class="sub">${approvedDays} day${approvedDays === 1 ? '' : 's'} approved</span></div>
+            <div class="card stat"><small>MY REJECTED LEAVES</small><b class="er" id="lv-rejected-count">${rejected}</b><span class="sub">Declined submissions</span></div>
+            <div class="card stat"><small>MY REMAINING QUOTA</small><b style="color:var(--ac)" id="lv-balance-stat">${remainingBalance} Days</b><span class="sub">Out of 18 annual days</span></div>
+          `;
+        }
+      }
 
       // Filter based on selected pill tab
       const filtered = currentLeaveFilter === "all"
-        ? allRequests
-        : allRequests.filter(r => r.status === currentLeaveFilter);
+        ? userRequests
+        : userRequests.filter(r => r.status === currentLeaveFilter);
 
       if (filtered.length === 0) {
         listEl.innerHTML = "";
         emptyEl.classList.remove("hide");
         emptyEl.innerHTML = `
           <b>No ${currentLeaveFilter === "all" ? "" : currentLeaveFilter.toLowerCase() + " "}leave requests found</b>
-          ${isCeo ? "Team member leave submissions will appear here for executive adjudication." : "Click '+ Apply Leave' above to submit a new leave request."}
+          ${isCeo ? "Team member leave submissions will appear here for executive adjudication." : "You have not submitted any leave applications in this view. Click '+ Apply Leave' above to submit a request."}
         `;
         return;
       }
@@ -3277,10 +3330,10 @@
               <div class="sub" style="font-size:12px;margin-bottom:6px">
                 <b>${req.days} Day${req.days === 1 ? '' : 's'}</b> (${esc(toDisplayDate(req.start_date))} ${req.end_date && req.end_date !== req.start_date ? 'to ' + esc(toDisplayDate(req.end_date)) : ''}) • ${esc(req.employee_email)}
               </div>
-              <div style="font-size:13px;color:var(--tx);background:#f9fafb;padding:8px 12px;border-radius:8px;border:1px solid var(--border)">
+              <div style="font-size:13px;color:var(--tx);background:var(--bg,#f9fafb);padding:8px 12px;border-radius:8px;border:1px solid var(--border)">
                 <b>Reason:</b> ${esc(req.reason)}
               </div>
-              ${req.decided_at ? `<div class="sub" style="font-size:11px;margin-top:6px">Reviewed by ${esc(req.decided_by || 'Executive')} at ${formatTimestamp(req.decided_at)}</div>` : ''}
+              ${req.decided_at ? `<div class="sub" style="font-size:11px;margin-top:6px">Reviewed by ${esc(req.decided_by || 'Executive')} on ${formatTimestamp(req.decided_at)}</div>` : ''}
             </div>
 
             ${isCeo && req.status === "Pending" ? `
@@ -3304,6 +3357,10 @@
     function decideLeaveRequest(leaveId, decision) {
       try {
         const actor = typeof HynaDB !== "undefined" ? HynaDB.resolveCurrentUser() : { role: "ceo" };
+        if (!HynaDB.isAdmin(actor)) {
+          toast("Access Denied: Only CEO / Admin can adjudicate leave requests.");
+          return;
+        }
         HynaDB.updateLeaveStatus(leaveId, decision, actor);
         renderLeavesSection();
         toast(`Leave request ${decision.toLowerCase()}!`);
@@ -3316,16 +3373,29 @@
       const db = typeof HynaDB !== "undefined" ? HynaDB.load() : { employees: [] };
       const employees = db.employees && db.employees.length ? db.employees : E.map((e, idx) => ({ id: "emp_" + idx, name: e[1], designation: e[2], email: e[4] }));
       const actor = typeof HynaDB !== "undefined" ? HynaDB.resolveCurrentUser() : { id: "emp_1" };
+      const isCeo = HynaDB.isAdmin(actor);
       const today = new Date().toISOString().slice(0, 10);
 
+      const applicantFieldHtml = isCeo
+        ? `
+          <div class="field">
+            <label style="display:block;font-size:11px;font-weight:700;color:var(--mu);margin-bottom:4px">SELECT EMPLOYEE</label>
+            <select id="lv-emp" style="width:100%;padding:9px 12px;border:1px solid var(--border);border-radius:10px">
+              ${employees.map(e => `<option value="${esc(e.id)}" ${e.id === actor.id ? 'selected' : ''}>${esc(e.name)} (${esc(e.designation || 'Staff')} · ${esc(e.email)})</option>`).join("") || '<option value="emp_demo">Employee Member</option>'}
+            </select>
+          </div>
+        `
+        : `
+          <div class="field">
+            <label style="display:block;font-size:11px;font-weight:700;color:var(--mu);margin-bottom:4px">APPLICANT</label>
+            <input value="${esc(actor.name)} (${esc(actor.email)})" readonly style="width:100%;padding:9px 12px;border:1px solid var(--border);border-radius:10px;background:var(--bg,#f3f4f6);color:var(--tx);font-weight:600">
+            <input type="hidden" id="lv-emp" value="${esc(actor.id)}">
+          </div>
+        `;
+
       $("#modal-box").innerHTML = `
-        <div class="hd"><h2>Apply for Leave</h2><button class="pill" onclick="closeModal()">✕</button></div>
-        <div class="field">
-          <label style="display:block;font-size:11px;font-weight:700;color:var(--mu);margin-bottom:4px">SELECT EMPLOYEE</label>
-          <select id="lv-emp" style="width:100%;padding:9px 12px;border:1px solid var(--border);border-radius:10px">
-            ${employees.map(e => `<option value="${esc(e.id)}" ${e.id === actor.id ? 'selected' : ''}>${esc(e.name)} (${esc(e.designation || 'Staff')} · ${esc(e.email)})</option>`).join("") || '<option value="emp_demo">Employee Member</option>'}
-          </select>
-        </div>
+        <div class="hd"><h2>${isCeo ? 'Submit Leave Application' : 'Apply for Leave'}</h2><button class="pill" onclick="closeModal()">✕</button></div>
+        ${applicantFieldHtml}
         <div class="field">
           <label style="display:block;font-size:11px;font-weight:700;color:var(--mu);margin-bottom:4px">LEAVE CATEGORY</label>
           <select id="lv-type" style="width:100%;padding:9px 12px;border:1px solid var(--border);border-radius:10px">
@@ -3351,7 +3421,7 @@
         </div>
         <div class="top" style="margin-top:18px;justify-content:flex-end">
           <button class="pill" onclick="closeModal()">Cancel</button>
-          <button class="pill p" onclick="submitLeaveApplication()">Submit Leave Application</button>
+          <button class="pill p" onclick="submitLeaveApplication()">Submit Request</button>
         </div>
       `;
       $("#modal-layer").classList.remove("hide");
@@ -3826,29 +3896,40 @@ Chief Executive Officer | HynaStudio`;
       const attDiv = $("#att");
       const empty = $("#att-empty");
       const actor = typeof HynaDB !== "undefined" ? HynaDB.resolveCurrentUser() : { role: userRole };
-      const isCeo = actor.role === "ceo";
+      const isCeo = HynaDB.isAdmin(actor);
       const db = typeof HynaDB !== "undefined" ? HynaDB.load() : { employees: [], attendance: [] };
 
       // Ensure shift policy input displays active policy
       const policyStr = typeof HynaDB !== "undefined" ? HynaDB.getShiftPolicy() : "09:00 AM";
       const shiftInput = $("#shift-time-val");
       const shiftPolicyTag = $("#shift-policy-tag");
+      const shiftControls = $("#shift-policy-controls");
       if (shiftInput && shiftInput !== document.activeElement) shiftInput.value = policyStr;
       if (shiftPolicyTag) shiftPolicyTag.textContent = "EXPECTED LOGIN: " + policyStr;
+      if (shiftControls) shiftControls.style.display = isCeo ? "" : "none";
 
-      // Header button adaptation: CEO tracks employee attendance, does not check in themselves
       const checkinBtn = $("#att-checkin-btn");
-      if (checkinBtn) checkinBtn.classList.toggle("hide", isCeo);
-
       const subEl = $("#att-section-sub");
-      if (subEl) {
-        subEl.textContent = isCeo
-          ? "Executive Shift Tracker: Audit staff presence, track employee shift adherence, and monitor on-time vs delayed logins."
-          : "Personal Attendance Log: Verify shift check-in and view organizational attendance.";
+      const pageTitleEl = $("#att-page-title");
+      const feedTitleEl = $("#att-feed-title");
+      const feedSubEl = $("#att-feed-sub");
+
+      if (isCeo) {
+        if (pageTitleEl) pageTitleEl.textContent = "Attendance Registry";
+        if (checkinBtn) checkinBtn.classList.add("hide");
+        if (subEl) subEl.textContent = "Executive Shift Tracker: Audit presence, track employee shift adherence, and monitor on-time vs delayed logins.";
+        if (feedTitleEl) feedTitleEl.textContent = "Today's Shift Attendance Feed";
+        if (feedSubEl) feedSubEl.textContent = "Real-time attendance record of all active staff members.";
+      } else {
+        if (pageTitleEl) pageTitleEl.textContent = "My Shift Attendance";
+        if (checkinBtn) checkinBtn.classList.remove("hide");
+        if (subEl) subEl.textContent = `Personal Attendance Log: Verify your shift check-in and adhere to company login cutoff (${policyStr}).`;
+        if (feedTitleEl) feedTitleEl.textContent = "My Attendance Record";
+        if (feedSubEl) feedSubEl.textContent = `Personal shift verification for ${esc(actor.name || 'Employee')} (${esc(actor.email)}).`;
       }
 
-      // Track all employees in directory (CEO is executive and not in attendance check-in list)
-      const empList = db.employees.length ? db.employees : E.map((e, idx) => ({
+      // Track all employees in directory (CEO sees all; Employee ONLY sees their own details)
+      const allEmps = db.employees.length ? db.employees : E.map((e, idx) => ({
         id: "emp_" + idx,
         name: e[1],
         designation: e[2],
@@ -3864,22 +3945,108 @@ Chief Executive Officer | HynaStudio`;
         logMap.set((log.employee_email || "").toLowerCase(), log);
       });
 
+      // Filter employees for feed: ONLY SHOW CURRENT EMPLOYEE IF NOT CEO!
+      let visibleEmployees = allEmps;
+      if (!isCeo) {
+        visibleEmployees = allEmps.filter(e =>
+          e.id === actor.id ||
+          (e.email && (e.email || "").toLowerCase() === (actor.email || "").toLowerCase()) ||
+          (e.name && (e.name || "").toLowerCase() === (actor.name || "").toLowerCase())
+        );
+        if (visibleEmployees.length === 0) {
+          visibleEmployees = [{
+            id: actor.id || "emp_me",
+            name: actor.name || "Employee",
+            designation: "Staff",
+            department: "Operations",
+            email: actor.email || ""
+          }];
+        }
+      }
+
       let presentCount = 0;
       let ontimeCount = 0;
       let delayedCount = 0;
 
-      const employeeRows = empList.map((emp, i) => {
+      allEmps.forEach(emp => {
         const log = logMap.get(emp.id) || logMap.get((emp.email || "").toLowerCase());
-        const hasClockedIn = !!log;
-        if (hasClockedIn) {
+        if (log) {
           presentCount++;
-          if (log.is_late) {
-            delayedCount++;
+          if (log.is_late) delayedCount++;
+          else ontimeCount++;
+        }
+      });
+
+      const totalEmployees = allEmps.length;
+      const absentCount = totalEmployees - presentCount;
+
+      // Update KPI counters based on role
+      const kpiLbl1 = $("#att-kpi-lbl-1");
+      const kpiLbl2 = $("#att-kpi-lbl-2");
+      const kpiLbl3 = $("#att-kpi-lbl-3");
+      const kpiLbl4 = $("#att-kpi-lbl-4");
+      const kpiSub1 = $("#att-kpi-sub-1");
+      const kpiSub2 = $("#att-kpi-sub-2");
+      const kpiSub3 = $("#att-kpi-sub-3");
+      const kpiSub4 = $("#att-kpi-sub-4");
+
+      if (isCeo) {
+        if (kpiLbl1) kpiLbl1.textContent = "STAFF PRESENT";
+        if (kpiSub1) kpiSub1.textContent = "clocked in today";
+        const pEl = $("#att-present-count"); if (pEl) { pEl.textContent = presentCount; pEl.className = "ok"; }
+
+        if (kpiLbl2) kpiLbl2.textContent = "STAFF ABSENT";
+        if (kpiSub2) kpiSub2.textContent = "pending clock-in";
+        const aEl = $("#att-absent-count"); if (aEl) { aEl.textContent = Math.max(0, absentCount); aEl.className = "er"; }
+
+        if (kpiLbl3) kpiLbl3.textContent = "ON-TIME ARRIVALS";
+        if (kpiSub3) kpiSub3.textContent = "standard arrival";
+        const oEl = $("#att-ontime-count"); if (oEl) { oEl.textContent = ontimeCount; oEl.className = "ok"; }
+
+        if (kpiLbl4) kpiLbl4.textContent = "DELAYED ARRIVALS";
+        if (kpiSub4) kpiSub4.textContent = "after shift cutoff";
+        const dEl = $("#att-delayed-count"); if (dEl) { dEl.textContent = delayedCount; dEl.className = "wr"; }
+      } else {
+        const myLog = logMap.get(actor.id) || logMap.get((actor.email || "").toLowerCase());
+        const hasClockedIn = !!myLog;
+
+        if (checkinBtn) {
+          if (hasClockedIn) {
+            checkinBtn.textContent = `✓ Clocked In (${myLog.time})`;
+            checkinBtn.style.background = "rgba(16, 185, 129, 0.15)";
+            checkinBtn.style.color = "#059669";
+            checkinBtn.style.borderColor = "rgba(16, 185, 129, 0.3)";
+            checkinBtn.onclick = () => toast(`Attendance recorded today at ${myLog.time} (${myLog.is_late ? 'Late Arrival' : 'On-Time'})`);
           } else {
-            ontimeCount++;
+            checkinBtn.textContent = "✓ Check In Shift";
+            checkinBtn.style.background = "";
+            checkinBtn.style.color = "";
+            checkinBtn.style.borderColor = "";
+            checkinBtn.onclick = () => openVerifyAttendanceSwipe();
           }
         }
 
+        if (kpiLbl1) kpiLbl1.textContent = "MY STATUS TODAY";
+        if (kpiSub1) kpiSub1.textContent = hasClockedIn ? "shift verified" : "pending check-in";
+        const pEl = $("#att-present-count"); if (pEl) { pEl.textContent = hasClockedIn ? "PRESENT" : "ABSENT"; pEl.className = hasClockedIn ? "ok" : "er"; }
+
+        if (kpiLbl2) kpiLbl2.textContent = "MY CHECK-IN TIME";
+        if (kpiSub2) kpiSub2.textContent = hasClockedIn ? "official timestamp" : "awaiting login";
+        const aEl = $("#att-absent-count"); if (aEl) { aEl.textContent = hasClockedIn ? myLog.time : "—"; aEl.className = hasClockedIn ? "" : "sub"; }
+
+        if (kpiLbl3) kpiLbl3.textContent = "SHIFT ADHERENCE";
+        if (kpiSub3) kpiSub3.textContent = hasClockedIn ? (myLog.is_late ? "logged after cutoff" : "on-time shift arrival") : "pending clock-in";
+        const oEl = $("#att-ontime-count"); if (oEl) { oEl.textContent = hasClockedIn ? (myLog.is_late ? "DELAYED" : "ON-TIME") : "PENDING"; oEl.className = hasClockedIn ? (myLog.is_late ? "wr" : "ok") : "sub"; }
+
+        if (kpiLbl4) kpiLbl4.textContent = "EXPECTED SHIFT";
+        if (kpiSub4) kpiSub4.textContent = "daily standard cutoff";
+        const dEl = $("#att-delayed-count"); if (dEl) { dEl.textContent = policyStr; dEl.className = ""; }
+      }
+
+      // Render rows (for CEO: all employees; for employee: ONLY THEIR PERSONAL ROW)
+      const employeeRows = visibleEmployees.map((emp, i) => {
+        const log = logMap.get(emp.id) || logMap.get((emp.email || "").toLowerCase());
+        const hasClockedIn = !!log;
         const isLate = log && log.is_late;
         const statusBadge = hasClockedIn
           ? (isLate
@@ -3892,13 +4059,15 @@ Chief Executive Officer | HynaStudio`;
                <div style="font-size:13px;font-weight:800;color:${isLate ? 'var(--wr)' : 'var(--ok)'}">Clocked in: ${log.time}</div>
                <div class="sub" style="font-size:11px">${isLate ? `After shift cutoff (${policyStr})` : `Adhered to shift (${policyStr})`}</div>
              </div>`
-          : `<span class="sub" style="font-size:12px"><i>Not Clocked In Today</i></span>`;
+          : (!isCeo
+              ? `<button class="pill p" style="padding:4px 12px;font-size:12px" onclick="openVerifyAttendanceSwipe()">◷ Clock In Now</button>`
+              : `<span class="sub" style="font-size:12px"><i>Not Clocked In Today</i></span>`);
 
         return `
           <div class="row" style="align-items:center;padding:12px 16px;border-radius:14px;transition:background .15s ease">
             <div class="gr" style="flex:1">
               <div style="font-weight:700;font-size:14px;color:var(--tx)">
-                ${esc(emp.name)} <span class="tag">ID-${1000 + i}</span>
+                ${esc(emp.name)} ${!isCeo ? '<span class="tag ok" style="font-size:10px">YOU</span>' : `<span class="tag">ID-${1000 + i}</span>`}
               </div>
               <div class="sub" style="font-size:12px">${esc(emp.designation || 'Staff')} • ${esc(emp.department || 'Operations')} (${esc(emp.email)})</div>
             </div>
@@ -3910,15 +4079,7 @@ Chief Executive Officer | HynaStudio`;
         `;
       });
 
-      const totalEmployees = empList.length;
-      const absentCount = totalEmployees - presentCount;
-
-      $("#att-present-count").textContent = presentCount;
-      $("#att-absent-count").textContent = Math.max(0, absentCount);
-      $("#att-ontime-count").textContent = ontimeCount;
-      $("#att-delayed-count").textContent = delayedCount;
-
-      if (totalEmployees === 0) {
+      if (visibleEmployees.length === 0) {
         attDiv.innerHTML = "";
         empty.classList.remove("hide");
       } else {
@@ -5457,7 +5618,12 @@ Chief Executive Officer | HynaStudio`;
     // 2. Verify Attendance Swipe Popup
     function openVerifyAttendanceSwipe(empIdx = 0) {
       const actor = typeof HynaDB !== "undefined" ? HynaDB.resolveCurrentUser() : null;
-      const emp = E[empIdx] || [actor && actor.initials ? actor.initials : "ME", actor && actor.name ? actor.name : "Employee", "Staff", "Engineering", actor && actor.email ? actor.email : "", "", "CORE", "—", "—", 0];
+      if (!actor) return;
+      if (HynaDB.isAdmin(actor)) {
+        toast("CEO / Super Admin is exempt from daily employee shift clock-in.");
+        return;
+      }
+      const policyStr = typeof HynaDB !== "undefined" ? HynaDB.getShiftPolicy() : "09:00 AM";
       const now = new Date();
       const timeStr = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
       const dateStr = now.toLocaleDateString([], { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' });
@@ -5465,17 +5631,17 @@ Chief Executive Officer | HynaStudio`;
       $("#sheet-icon").textContent = "◷";
       $("#sheet-title").textContent = "Verify Attendance";
       $("#sheet-total-label").textContent = "Check-in Status";
-      $("#sheet-total-val").textContent = "On-Time";
+      $("#sheet-total-val").textContent = "Shift Attendance";
       $("#swipe-track-label").textContent = "Swipe to Confirm Attendance";
 
       $("#sheet-details-box").innerHTML = `
     <div class="sheet-row">
       <span class="sheet-label">Employee</span>
-      <span class="sheet-badge-pill dot-green">${emp[1]} (${emp[0]})</span>
+      <span class="sheet-badge-pill dot-green">${esc(actor.name || 'Staff')}</span>
     </div>
     <div class="sheet-row">
-      <span class="sheet-label">Shift</span>
-      <span class="sheet-badge-pill dot-orange">Morning Standard (09:00 AM)</span>
+      <span class="sheet-label">Shift Policy</span>
+      <span class="sheet-badge-pill dot-orange">Standard (${esc(policyStr)})</span>
     </div>
     <div class="sheet-row">
       <span class="sheet-label">Date</span>
@@ -5489,11 +5655,25 @@ Chief Executive Officer | HynaStudio`;
 
       resetSwipeKnob();
       activeSwipeCallback = () => {
-        const attPres = $("#att-present-count"); if (attPres) attPres.textContent = "1";
-        const attOn = $("#att-ontime-count"); if (attOn) attOn.textContent = "1";
-        const statPres = $("#stat-present"); if (statPres) statPres.textContent = "1";
-        const statRate = $("#stat-present-rate"); if (statRate) statRate.textContent = "100.0% rate";
-        toast(`Attendance verified for ${emp[1]} at ${timeStr}`);
+        try {
+          if (typeof HynaDB !== "undefined") {
+            const db = HynaDB.load();
+            let employee = db.employees.find(e => e.id === actor.id || (e.email && e.email.toLowerCase() === (actor.email || "").toLowerCase()));
+            if (!employee) {
+              employee = HynaDB.upsertEmployee({
+                name: actor.name || "Employee",
+                email: actor.email || "employee@hynastudio.com",
+                designation: "Staff",
+                department: "Operations"
+              });
+            }
+            HynaDB.recordAttendance(employee.id);
+          }
+          renderAttendance();
+          toast(`Attendance recorded for ${actor.name} at ${timeStr}`);
+        } catch (err) {
+          toast(err.message);
+        }
       };
 
       $("#swipe-sheet-layer").classList.add("open");
