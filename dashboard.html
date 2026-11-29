@@ -3494,7 +3494,92 @@
       renderPayroll();
     }
 
-    function inviteEmployee(email, name) {
+    function getEmailConfig() {
+      try {
+        const raw = localStorage.getItem('hyna_email_config');
+        return raw ? JSON.parse(raw) : {};
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function saveEmailConfig() {
+      const serviceId = ($("#cfg-emailjs-service") ? $("#cfg-emailjs-service").value.trim() : "");
+      const templateId = ($("#cfg-emailjs-template") ? $("#cfg-emailjs-template").value.trim() : "");
+      const publicKey = ($("#cfg-emailjs-public") ? $("#cfg-emailjs-public").value.trim() : "");
+      localStorage.setItem('hyna_email_config', JSON.stringify({ serviceId, templateId, publicKey }));
+      toast("EmailJS configuration saved successfully!");
+      const box = $("#auto-email-settings-box");
+      if (box) box.classList.add("hide");
+    }
+
+    async function sendAutoEmailIfConfigured(recipientEmail, recipientName, tempPass) {
+      try {
+        const cfg = getEmailConfig();
+        if (!cfg || !cfg.serviceId || !cfg.templateId || !cfg.publicKey) {
+          return { sent: false, reason: 'not_configured' };
+        }
+        const portalUrl = window.location.href.replace(/dashboard\.html.*$/i, 'index.html');
+        const resp = await fetch('https://api.emailjs.com/api/v1.0/email/send', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            service_id: cfg.serviceId,
+            template_id: cfg.templateId,
+            user_id: cfg.publicKey,
+            template_params: {
+              to_email: recipientEmail,
+              to_name: recipientName,
+              temp_password: tempPass,
+              portal_url: portalUrl,
+              from_name: 'Vignesh Velappan (CEO)'
+            }
+          })
+        });
+        if (resp.ok) {
+          return { sent: true };
+        } else {
+          const errText = await resp.text();
+          return { sent: false, reason: errText };
+        }
+      } catch (e) {
+        return { sent: false, reason: e.message };
+      }
+    }
+
+    function copyFullInviteMessage(email) {
+      const db = typeof HynaDB !== "undefined" ? HynaDB.load() : { employees: [] };
+      const emp = (db.employees || []).find(e => (e.email || "").toLowerCase() === (email || "").toLowerCase());
+      if (!emp) { toast("Employee record not found"); return; }
+      const portalUrl = window.location.href.replace(/dashboard\.html.*$/i, 'index.html');
+      const text = `Dear ${emp.name},
+
+You have been invited to join the HynaStudio Enterprise Portal by Vignesh Velappan (CEO).
+
+Here are your account access details:
+• Portal Link: ${portalUrl}
+• Corporate Email: ${emp.email}
+• Temporary Password: ${emp.temp_password || 'Hyna@2026'}
+
+FIRST-TIME LOGIN INSTRUCTIONS:
+1. Open the portal link above.
+2. Sign in with your corporate email (${emp.email}) and temporary password (${emp.temp_password || 'Hyna@2026'}).
+3. You will immediately be asked to create your own new permanent password to secure your account.
+
+Warm regards,
+Vignesh Velappan
+Chief Executive Officer | HynaStudio`;
+
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(text).then(() => {
+          toast("Full invitation email copied to clipboard!");
+        }).catch(() => {
+          toast("Copy failed, please copy manually.");
+        });
+      }
+    }
+
+    async function inviteEmployee(email, name) {
       try {
         const actor = typeof HynaDB !== "undefined" ? HynaDB.resolveCurrentUser() : null;
         if (!HynaDB.isAdmin(actor)) {
@@ -3505,46 +3590,132 @@
         const res = HynaDB.sendEmployeeInvitation(email);
         renderEmployees();
 
+        const portalUrl = window.location.href.replace(/dashboard\.html.*$/i, 'index.html');
+        const emailSubject = `Welcome to HynaStudio – Your Account Sign-In & Temporary Password`;
+        const emailBody = `Dear ${res.name},
+
+You have been invited to join the HynaStudio Enterprise Portal by Vignesh Velappan (CEO).
+
+Here are your account access details:
+• Portal Link: ${portalUrl}
+• Corporate Email: ${res.email}
+• Temporary Password: ${res.tempPassword}
+
+FIRST-TIME LOGIN INSTRUCTIONS:
+1. Open the portal link above.
+2. Sign in with your corporate email (${res.email}) and temporary password (${res.tempPassword}).
+3. You will immediately be asked to create your own new permanent password to secure your account.
+
+If you have any questions or require assistance, please contact the Office of the CEO.
+
+Warm regards,
+Vignesh Velappan
+Chief Executive Officer | HynaStudio`;
+
+        const gmailComposeUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(res.email)}&su=${encodeURIComponent(emailSubject)}&body=${encodeURIComponent(emailBody)}`;
+        const mailtoUrl = `mailto:${encodeURIComponent(res.email)}?subject=${encodeURIComponent(emailSubject)}&body=${encodeURIComponent(emailBody)}`;
+
+        // Attempt automated background dispatch if configured
+        let autoSendResult = { sent: false, reason: 'not_configured' };
+        try {
+          autoSendResult = await sendAutoEmailIfConfigured(res.email, res.name, res.tempPassword);
+        } catch (_) {}
+
         const box = $("#modal-box");
         if (box) {
+          box.classList.add("wide");
           box.innerHTML = `
             <div class="hd" style="border-bottom:1px solid var(--border);padding-bottom:12px;margin-bottom:16px">
-              <h2>✉ Invitation Email Dispatched</h2>
+              <h2>✉️ Send Employee Invitation</h2>
               <button class="pill" onclick="closeModal()">✕</button>
             </div>
-            <div style="background:#f0fdf4;border:1px solid rgba(16,185,129,0.3);border-radius:12px;padding:16px;margin-bottom:16px">
-              <div style="font-weight:800;color:#047857;font-size:15px;margin-bottom:6px">Official Invitation Sent to ${esc(res.name)}!</div>
-              <div class="sub" style="font-size:13px;color:#065f46">
-                An onboarding invitation email has been sent to <b>${esc(res.email)}</b> containing their temporary login password.
-              </div>
-            </div>
 
+            ${autoSendResult.sent ? `
+              <div style="background:#f0fdf4;border:1px solid rgba(16,185,129,0.3);border-radius:12px;padding:14px;margin-bottom:16px;display:flex;align-items:center;gap:10px">
+                <span style="font-size:22px">✅</span>
+                <div>
+                  <div style="font-weight:800;color:#047857;font-size:14px">Invitation Email Sent to ${esc(res.email)}!</div>
+                  <div class="sub" style="font-size:12px;color:#065f46">Delivered automatically in the background via configured Email API.</div>
+                </div>
+              </div>
+            ` : `
+              <div style="background:#eff6ff;border:1px solid rgba(59,130,246,0.3);border-radius:12px;padding:14px;margin-bottom:16px">
+                <div style="font-weight:800;color:#1d4ed8;font-size:14px;margin-bottom:4px">Temporary Password Ready for ${esc(res.name)}</div>
+                <div class="sub" style="font-size:12px;color:#1e40af">
+                  Click <b>"🚀 Open &amp; Send in Gmail"</b> below to send the official invitation email directly to <b>${esc(res.email)}</b> from your CEO Gmail account (<b>vigneshvelappan73051@gmail.com</b>).
+                </div>
+              </div>
+            `}
+
+            <!-- Credentials Card -->
             <div style="border:1px solid var(--border);border-radius:12px;padding:14px;background:#ffffff;margin-bottom:16px">
-              <div style="font-size:11px;font-weight:800;letter-spacing:.06em;color:var(--mu);margin-bottom:8px">INVITATION EMAIL DETAILS:</div>
+              <div style="font-size:11px;font-weight:800;letter-spacing:.06em;color:var(--mu);margin-bottom:8px">INVITATION CREDENTIALS:</div>
               <div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--border);font-size:13px">
                 <span class="sub">Recipient:</span>
                 <b>${esc(res.name)} &lt;${esc(res.email)}&gt;</b>
               </div>
               <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--border);font-size:13px">
                 <span class="sub">Temporary Password:</span>
-                <span style="font-family:monospace;font-size:15px;font-weight:800;color:var(--ac);background:rgba(109,77,224,0.08);padding:4px 10px;border-radius:6px;border:1px dashed var(--ac)">${esc(res.tempPassword)}</span>
+                <div style="display:flex;align-items:center;gap:8px">
+                  <span style="font-family:monospace;font-size:15px;font-weight:800;color:var(--ac);background:rgba(109,77,224,0.08);padding:4px 10px;border-radius:6px;border:1px dashed var(--ac)">${esc(res.tempPassword)}</span>
+                  <button class="pill" style="padding:3px 8px;font-size:11px" onclick="navigator.clipboard && navigator.clipboard.writeText('${esc(res.tempPassword)}'); toast('Temporary password copied!')">📋 Copy</button>
+                </div>
               </div>
               <div style="display:flex;justify-content:space-between;padding:6px 0;font-size:13px">
-                <span class="sub">Security Policy:</span>
-                <span class="ok" style="font-weight:700">Must create new password on first sign in</span>
+                <span class="sub">First-Time Login:</span>
+                <span class="ok" style="font-weight:700">Must create new permanent password on login</span>
+              </div>
+            </div>
+
+            <!-- Sending Options -->
+            <div style="border:1px solid var(--border);border-radius:12px;padding:14px;background:var(--card-bg,#f8fafc);margin-bottom:16px">
+              <div style="font-size:11px;font-weight:800;letter-spacing:.06em;color:var(--mu);margin-bottom:10px">DELIVER INVITATION TO INBOX:</div>
+              <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center">
+                <a href="${gmailComposeUrl}" target="_blank" class="pill p" style="background:#ea4335;color:#ffffff;border:none;box-shadow:0 2px 8px rgba(234,67,53,0.3);text-decoration:none;display:inline-flex;align-items:center;gap:6px;padding:8px 16px;font-weight:700;font-size:13px" onclick="toast('Gmail compose opened! Click Send to deliver email.')">
+                  <span>🚀 Open &amp; Send in Gmail</span>
+                </a>
+                <a href="${mailtoUrl}" class="pill" style="display:inline-flex;align-items:center;gap:6px;padding:8px 14px;font-size:13px;text-decoration:none">
+                  <span>✉️ Open in Mail Client</span>
+                </a>
+                <button class="pill" style="display:inline-flex;align-items:center;gap:6px;padding:8px 14px;font-size:13px" onclick="copyFullInviteMessage('${esc(res.email)}')">
+                  <span>📋 Copy Full Email Draft</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Automated Email Config Collapsible -->
+            <div style="border:1px solid var(--border);border-radius:12px;padding:12px 14px;background:#ffffff;margin-bottom:16px">
+              <div style="display:flex;justify-content:space-between;align-items:center;cursor:pointer" onclick="const b = $('#auto-email-settings-box'); if (b) b.classList.toggle('hide');">
+                <div style="font-size:12px;font-weight:700;display:flex;align-items:center;gap:6px">
+                  <span>⚡ Automated Background Sending (EmailJS)</span>
+                  <span class="tag ${autoSendResult.sent ? 'ok' : ''}" style="font-size:10px">${localStorage.getItem('hyna_email_config') ? 'Configured' : 'Optional Setup'}</span>
+                </div>
+                <span class="sub" style="font-size:11px">Configure ▾</span>
+              </div>
+              <div id="auto-email-settings-box" class="hide" style="margin-top:12px;padding-top:12px;border-top:1px solid var(--border)">
+                <div class="sub" style="font-size:11px;margin-bottom:10px">
+                  Want invitations sent completely automatically without opening Gmail? Connect your free <a href="https://www.emailjs.com" target="_blank" style="color:var(--ac);font-weight:700">EmailJS.com</a> account (200 free emails/month):
+                </div>
+                <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:10px">
+                  <input id="cfg-emailjs-service" placeholder="Service ID (e.g. service_xxx)" value="${esc(getEmailConfig().serviceId || '')}" style="padding:6px 10px;font-size:12px;border:1px solid var(--border);border-radius:8px">
+                  <input id="cfg-emailjs-template" placeholder="Template ID (e.g. template_xxx)" value="${esc(getEmailConfig().templateId || '')}" style="padding:6px 10px;font-size:12px;border:1px solid var(--border);border-radius:8px">
+                  <input id="cfg-emailjs-public" placeholder="Public Key (e.g. pub_xxx)" value="${esc(getEmailConfig().publicKey || '')}" style="padding:6px 10px;font-size:12px;border:1px solid var(--border);border-radius:8px">
+                </div>
+                <div style="display:flex;justify-content:flex-end;gap:8px">
+                  <button class="pill p" style="padding:4px 12px;font-size:11px" onclick="saveEmailConfig()">Save Email Settings</button>
+                </div>
               </div>
             </div>
 
             <div class="top" style="justify-content:flex-end;gap:8px">
-              <button class="pill" onclick="navigator.clipboard && navigator.clipboard.writeText('${res.tempPassword}'); toast('Temporary password copied!')">📋 Copy Password</button>
               <button class="pill p" onclick="closeModal()">Done</button>
             </div>
           `;
           $("#modal-layer").classList.remove("hide");
         }
-        toast(`Invitation sent to ${res.email}`);
+        toast(`Invitation ready for ${res.email}`);
       } catch (err) {
-        toast("Error sending invite: " + err.message);
+        toast("Error preparing invite: " + err.message);
       }
     }
 
