@@ -1793,13 +1793,34 @@
           <div class="hd">
             <div>
               <h1>Leave Management</h1>
-              <div class="sub">Adjudicate leave applications, track balances, and manage team schedules.</div>
+              <div class="sub">Adjudicate leave applications, track departmental balances, and manage team schedules.</div>
             </div>
             <button class="pill p" onclick="openLeaveModal()">+ Apply Leave</button>
           </div>
+
+          <div class="grid g4" style="margin:20px 0" id="leave-kpis">
+            <div class="card stat"><small>PENDING APPROVALS</small><b class="wr" id="lv-pending-count">0</b><span class="sub">Awaiting executive sign-off</span></div>
+            <div class="card stat"><small>APPROVED REQUESTS</small><b class="ok" id="lv-approved-count">0</b><span class="sub">Granted this cycle</span></div>
+            <div class="card stat"><small>REJECTED REQUESTS</small><b class="er" id="lv-rejected-count">0</b><span class="sub">Declined applications</span></div>
+            <div class="card stat"><small>LEAVE BALANCE QUOTA</small><b id="lv-balance-stat">18 Days</b><span class="sub">Annual statutory allowance</span></div>
+          </div>
+
           <div class="card">
-            <div class="empty">
-              <b>No active leave requests</b>
+            <div class="hd">
+              <div>
+                <h2>Leave Application Feed</h2>
+                <div class="sub">Submissions from team members across all divisions.</div>
+              </div>
+              <div style="display:flex;gap:6px" id="leave-filter-pills">
+                <button class="pill on" data-lv-filter="all" onclick="filterLeaveRequests('all', this)">All</button>
+                <button class="pill" data-lv-filter="Pending" onclick="filterLeaveRequests('Pending', this)">Pending</button>
+                <button class="pill" data-lv-filter="Approved" onclick="filterLeaveRequests('Approved', this)">Approved</button>
+                <button class="pill" data-lv-filter="Rejected" onclick="filterLeaveRequests('Rejected', this)">Rejected</button>
+              </div>
+            </div>
+            <div id="leaves-list" style="margin-top:14px"></div>
+            <div id="leaves-empty" class="empty hide">
+              <b>No leave requests found</b>
               Staff leave submissions will be listed here for approval.
             </div>
           </div>
@@ -1971,6 +1992,7 @@
               parsed.xp_transactions = parsed.xp_transactions || [];
               parsed.attendance = parsed.attendance || [];
               parsed.shift_policy = parsed.shift_policy || "09:00 AM";
+              parsed.leave_requests = parsed.leave_requests || [];
               if (!parsed.seed_purged_v2) {
                 parsed.projects = parsed.projects.filter(p => {
                   const isOldSeed = /^p([1-9]|10)$/.test(p.id);
@@ -2004,6 +2026,7 @@
           xp_transactions: [],
           attendance: [],
           shift_policy: "09:00 AM",
+          leave_requests: [],
           seed_purged_v2: true
         };
         this.save(emptyDb);
@@ -2737,6 +2760,63 @@
         const db = this.load();
         const targetDate = dateStr || new Date().toISOString().slice(0, 10);
         return db.attendance.filter(a => a.date === targetDate);
+      },
+
+      submitLeaveRequest(leaveInput, actor) {
+        const db = this.load();
+        const empId = leaveInput.employee_id || actor.id;
+        const emp = db.employees.find(e => e.id === empId);
+        const empName = emp ? emp.name : (leaveInput.employee_name || actor.name || "Employee");
+        const empEmail = emp ? emp.email : (actor.email || "");
+
+        const start = leaveInput.start_date;
+        const end = leaveInput.end_date || start;
+        let days = 1;
+        if (start && end) {
+          const sDate = new Date(start);
+          const eDate = new Date(end);
+          const diff = Math.round((eDate - sDate) / (1000 * 60 * 60 * 24)) + 1;
+          days = diff > 0 ? diff : 1;
+        }
+
+        const newReq = {
+          id: uid("lv"),
+          employee_id: empId,
+          employee_name: empName,
+          employee_email: empEmail,
+          leave_type: leaveInput.leave_type || "Casual Leave (CL)",
+          start_date: start,
+          end_date: end,
+          days: days,
+          reason: (leaveInput.reason || "").trim() || "Personal Matter",
+          status: "Pending", // "Pending", "Approved", "Rejected"
+          submitted_at: new Date().toISOString(),
+          decided_at: null,
+          decided_by: null
+        };
+
+        db.leave_requests = db.leave_requests || [];
+        db.leave_requests.unshift(newReq);
+        this.save(db);
+        return newReq;
+      },
+
+      updateLeaveStatus(leaveId, newStatus, actor) {
+        const db = this.load();
+        db.leave_requests = db.leave_requests || [];
+        const req = db.leave_requests.find(l => l.id === leaveId);
+        if (!req) throw new Error("Leave request not found");
+
+        req.status = newStatus;
+        req.decided_at = new Date().toISOString();
+        req.decided_by = actor.name || actor.email || "CEO";
+        this.save(db);
+        return req;
+      },
+
+      getLeaveRequests() {
+        const db = this.load();
+        return db.leave_requests || [];
       }
     };
 
@@ -2993,6 +3073,10 @@
         renderProjectsSection();
       }
 
+      if (id === "leaves" && typeof renderLeavesSection === "function") {
+        renderLeavesSection();
+      }
+
       // On mobile screens, automatically close the left sidebar drawer upon navigation
       if (window.innerWidth <= 900) {
         toggleMobileSidebar(false);
@@ -3095,23 +3179,170 @@
       toast("Bulletin published");
     }
 
+    let currentLeaveFilter = "all";
+
+    function renderLeavesSection() {
+      const listEl = $("#leaves-list");
+      const emptyEl = $("#leaves-empty");
+      if (!listEl || !emptyEl) return;
+
+      const actor = typeof HynaDB !== "undefined" ? HynaDB.resolveCurrentUser() : { role: userRole };
+      const isCeo = actor.role === "ceo";
+      const allRequests = typeof HynaDB !== "undefined" ? HynaDB.getLeaveRequests() : [];
+
+      const pending = allRequests.filter(r => r.status === "Pending").length;
+      const approved = allRequests.filter(r => r.status === "Approved").length;
+      const rejected = allRequests.filter(r => r.status === "Rejected").length;
+
+      const pendEl = $("#lv-pending-count"); if (pendEl) pendEl.textContent = pending;
+      const appEl = $("#lv-approved-count"); if (appEl) appEl.textContent = approved;
+      const rejEl = $("#lv-rejected-count"); if (rejEl) rejEl.textContent = rejected;
+
+      // Filter based on selected pill tab
+      const filtered = currentLeaveFilter === "all"
+        ? allRequests
+        : allRequests.filter(r => r.status === currentLeaveFilter);
+
+      if (filtered.length === 0) {
+        listEl.innerHTML = "";
+        emptyEl.classList.remove("hide");
+        emptyEl.innerHTML = `
+          <b>No ${currentLeaveFilter === "all" ? "" : currentLeaveFilter.toLowerCase() + " "}leave requests found</b>
+          ${isCeo ? "Team member leave submissions will appear here for executive adjudication." : "Click '+ Apply Leave' above to submit a new leave request."}
+        `;
+        return;
+      }
+
+      emptyEl.classList.add("hide");
+      listEl.innerHTML = filtered.map(req => {
+        const statusClass = req.status === "Approved" ? "ok" : (req.status === "Rejected" ? "er" : "wr");
+        const statusIcon = req.status === "Approved" ? "✓ APPROVED" : (req.status === "Rejected" ? "✕ REJECTED" : "◷ PENDING REVIEW");
+
+        return `
+          <div class="row" style="align-items:flex-start;padding:14px 16px;border-radius:14px;margin-bottom:10px;gap:14px">
+            <div style="flex:1">
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px">
+                <span style="font-weight:800;font-size:15px;color:var(--tx)">${esc(req.employee_name)}</span>
+                <span class="tag">${esc(req.leave_type)}</span>
+                <span class="tag ${statusClass}" style="font-weight:700">${statusIcon}</span>
+              </div>
+              <div class="sub" style="font-size:12px;margin-bottom:6px">
+                <b>${req.days} Day${req.days === 1 ? '' : 's'}</b> (${esc(toDisplayDate(req.start_date))} ${req.end_date && req.end_date !== req.start_date ? 'to ' + esc(toDisplayDate(req.end_date)) : ''}) • ${esc(req.employee_email)}
+              </div>
+              <div style="font-size:13px;color:var(--tx);background:#f9fafb;padding:8px 12px;border-radius:8px;border:1px solid var(--border)">
+                <b>Reason:</b> ${esc(req.reason)}
+              </div>
+              ${req.decided_at ? `<div class="sub" style="font-size:11px;margin-top:6px">Reviewed by ${esc(req.decided_by || 'Executive')} at ${formatTimestamp(req.decided_at)}</div>` : ''}
+            </div>
+
+            ${isCeo && req.status === "Pending" ? `
+              <div style="display:flex;gap:6px;align-self:center">
+                <button class="pill ok" style="padding:6px 12px;font-size:11px;font-weight:700" onclick="decideLeaveRequest('${req.id}', 'Approved')">✓ Approve</button>
+                <button class="pill er" style="padding:6px 12px;font-size:11px;font-weight:700" onclick="decideLeaveRequest('${req.id}', 'Rejected')">✕ Reject</button>
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }).join("");
+    }
+
+    function filterLeaveRequests(status, btn) {
+      currentLeaveFilter = status;
+      document.querySelectorAll("#leave-filter-pills .pill").forEach(p => p.classList.remove("on"));
+      if (btn) btn.classList.add("on");
+      renderLeavesSection();
+    }
+
+    function decideLeaveRequest(leaveId, decision) {
+      try {
+        const actor = typeof HynaDB !== "undefined" ? HynaDB.resolveCurrentUser() : { role: "ceo" };
+        HynaDB.updateLeaveStatus(leaveId, decision, actor);
+        renderLeavesSection();
+        toast(`Leave request ${decision.toLowerCase()}!`);
+      } catch (err) {
+        toast(err.message);
+      }
+    }
+
     function openLeaveModal() {
+      const db = typeof HynaDB !== "undefined" ? HynaDB.load() : { employees: [] };
+      const employees = db.employees && db.employees.length ? db.employees : E.map((e, idx) => ({ id: "emp_" + idx, name: e[1], designation: e[2], email: e[4] }));
+      const actor = typeof HynaDB !== "undefined" ? HynaDB.resolveCurrentUser() : { id: "emp_1" };
+      const today = new Date().toISOString().slice(0, 10);
+
       $("#modal-box").innerHTML = `
-    <div class="hd"><h2>Apply for Leave</h2><button class="pill" onclick="closeModal()">✕</button></div>
-    <div class="field">
-      <select id="lv-emp">${E.map(e => `<option>${e[1]} (${e[2]})</option>`).join("") || '<option>Admin</option>'}</select>
-    </div>
-    <div class="field">
-      <select><option>Casual Leave (CL)</option><option>Sick Leave (SL)</option><option>Privilege Leave (PL)</option></select>
-    </div>
-    <div class="field"><input type="date"> to <input type="date"></div>
-    <div class="field"><input placeholder="Reason for leave…"></div>
-    <div class="top" style="margin-top:18px;justify-content:flex-end">
-      <button class="pill" onclick="closeModal()">Cancel</button>
-      <button class="pill p" onclick="closeModal(); toast('Leave request submitted')">Submit Application</button>
-    </div>
-  `;
+        <div class="hd"><h2>Apply for Leave</h2><button class="pill" onclick="closeModal()">✕</button></div>
+        <div class="field">
+          <label style="display:block;font-size:11px;font-weight:700;color:var(--mu);margin-bottom:4px">SELECT EMPLOYEE</label>
+          <select id="lv-emp" style="width:100%;padding:9px 12px;border:1px solid var(--border);border-radius:10px">
+            ${employees.map(e => `<option value="${esc(e.id)}" ${e.id === actor.id ? 'selected' : ''}>${esc(e.name)} (${esc(e.designation || 'Staff')} · ${esc(e.email)})</option>`).join("") || '<option value="emp_demo">Employee Member</option>'}
+          </select>
+        </div>
+        <div class="field">
+          <label style="display:block;font-size:11px;font-weight:700;color:var(--mu);margin-bottom:4px">LEAVE CATEGORY</label>
+          <select id="lv-type" style="width:100%;padding:9px 12px;border:1px solid var(--border);border-radius:10px">
+            <option value="Casual Leave (CL)">Casual Leave (CL) - Personal &amp; Emergency</option>
+            <option value="Sick Leave (SL)">Sick Leave (SL) - Medical &amp; Health</option>
+            <option value="Privilege Leave (PL)">Privilege Leave (PL) - Earned Vacation</option>
+            <option value="Maternity / Paternity">Parental / Family Care</option>
+          </select>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px">
+          <div>
+            <label style="display:block;font-size:11px;font-weight:700;color:var(--mu);margin-bottom:4px">FROM DATE</label>
+            <input id="lv-from" type="date" value="${today}" style="width:100%;padding:9px 12px;border:1px solid var(--border);border-radius:10px">
+          </div>
+          <div>
+            <label style="display:block;font-size:11px;font-weight:700;color:var(--mu);margin-bottom:4px">TO DATE</label>
+            <input id="lv-to" type="date" value="${today}" style="width:100%;padding:9px 12px;border:1px solid var(--border);border-radius:10px">
+          </div>
+        </div>
+        <div class="field">
+          <label style="display:block;font-size:11px;font-weight:700;color:var(--mu);margin-bottom:4px">REASON FOR APPLICATION</label>
+          <input id="lv-reason" placeholder="e.g. Family medical emergency / Annual vacation" style="width:100%;padding:9px 12px;border:1px solid var(--border);border-radius:10px">
+        </div>
+        <div class="top" style="margin-top:18px;justify-content:flex-end">
+          <button class="pill" onclick="closeModal()">Cancel</button>
+          <button class="pill p" onclick="submitLeaveApplication()">Submit Leave Application</button>
+        </div>
+      `;
       $("#modal-layer").classList.remove("hide");
+    }
+
+    function submitLeaveApplication() {
+      try {
+        const empEl = $("#lv-emp");
+        const typeEl = $("#lv-type");
+        const fromEl = $("#lv-from");
+        const toEl = $("#lv-to");
+        const reasonEl = $("#lv-reason");
+
+        const employee_id = empEl ? empEl.value : "";
+        const leave_type = typeEl ? typeEl.value : "Casual Leave (CL)";
+        const start_date = fromEl ? fromEl.value : "";
+        const end_date = toEl ? toEl.value : start_date;
+        const reason = reasonEl ? reasonEl.value.trim() : "";
+
+        if (!start_date) {
+          toast("Please select leave dates");
+          return;
+        }
+
+        const actor = typeof HynaDB !== "undefined" ? HynaDB.resolveCurrentUser() : { id: employee_id };
+        HynaDB.submitLeaveRequest({
+          employee_id,
+          leave_type,
+          start_date,
+          end_date,
+          reason
+        }, actor);
+
+        closeModal();
+        renderLeavesSection();
+        toast("Leave application submitted successfully!");
+      } catch (err) {
+        toast(err.message);
+      }
     }
 
         function renderEmployees() {
