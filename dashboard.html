@@ -1535,202 +1535,7 @@
 
         <!-- SECTION: Dashboard -->
         <section id="v-dashboard">
-          <div class="hd">
-            <div>
-              <h1>CEO Executive Suite <span class="badge" style="background:#6d4de0;color:#fff;border:none">OFFICE OF THE CEO</span></h1>
-              <div class="sub" id="live-time">Enterprise Strategic Operations &amp; High-Level Governance</div>
-            </div>
-            <div class="top">
-              <button class="pill p" onclick="openExecutiveDirectiveModal()">⚡ Issue Directive</button>
-              <button class="pill" onclick="openReviewApprovalsModal()">✓ Executive Approvals <span class="tag ok" style="margin-left:4px">3</span></button>
-              <button class="pill p" onclick="openBroadcastModal()">📢 Global Broadcast</button>
-            </div>
-          </div>
-
-          <!-- CEO Primary KPI Metrics -->
-          <div class="grid g5">
-            <div class="card stat">
-              <span class="ic ok">📈</span>
-              <small>TOTAL VALUATION / ARR</small>
-              <b style="color:var(--ac)">₹1.84 Cr</b>
-              <span class="ok sub">↑ 18.2% YoY Growth</span>
-            </div>
-            <div class="card stat">
-              <span class="ic ok">💰</span>
-              <small>MONTHLY RUNWAY / CASH</small>
-              <b>₹48.5 L</b>
-              <span class="sub">14.2 Mos Runway</span>
-            </div>
-            <div class="card stat">
-              <span class="ic">👥</span>
-              <small>TOTAL ORG HEADCOUNT</small>
-              <b id="stat-headcount">18</b>
-              <span class="sub" id="stat-div">4 Business Units</span>
-            </div>
-            <div class="card stat">
-              <span class="ic ok">▣</span>
-              <small>STRATEGIC PROJECTS</small>
-              <b>6 Active</b>
-              <span class="ok sub">100% On Schedule</span>
-            </div>
-            <div class="card stat">
-              <span class="ic wr">⚡</span>
-              <small>EXECUTIVE PENDING</small>
-              <b style="color:var(--wr)">3 Items</b>
-              <span class="wr sub">Action Required</span>
-            </div>
-          </div>
-
-          <div class="grid g2" style="margin-top:20px">
-            <div class="grid">
-              <!-- Strategic Decisions & Approvals -->
-              <div class="card">
-                <div class="hd">
-                  <div>
-                    <h2>Executive Decision Queue</h2>
-                    <div class="sub">Matters requiring Chief Executive Officer sign-off and authorization</div>
-                  </div>
-                  <span class="tag wr">3 PENDING</span>
-                </div>
-                <div style="display:flex;flex-direction:column;gap:10px;margin-top:12px">
-                  <div class="row" style="margin-top:0;justify-content:space-between">
-                    <div class="gr">
-                      <div style="font-weight:700">Q2 Infrastructure &amp; Cloud Expansion Budget</div>
-                      <div class="sub">CAPEX Allocation • ₹4,50,000 • Requested by VP Engineering</div>
-                    </div>
-                    <div style="display:flex;gap:8px">
-                      <button class="pill ok" onclick="toast('Budget Allocation Approved by CEO');this.closest('.row').remove()">Approve</button>
-                      <button class="pill er" onclick="toast('Sent for review');this.closest('.row').remove()">Review</button>
-                    </div>
-                  </div>
-                  <div class="row" style="margin-top:0;justify-content:space-between">
-                    <div class="gr">
-                      <div style="font-weight:700">Executive Hire: Head of Product Design</div>
-                      <div class="sub">Offer Authorization • ₹22 LPA • HR Committee Recommendation</div>
-                    </div>
-                    <div style="display:flex;gap:8px">
-                      <button class="pill ok" onclick="toast('Offer Authorized by CEO');this.closest('.row').remove()">Sign Off</button>
-                      <button class="pill er" onclick="toast('Requested revisions');this.closest('.row').remove()">Revise</button>
-                    </div>
-                  </div>
-                  <div class="row" style="margin-top:0;justify-content:space-between">
-                    <div class="gr">
-                      <div style="font-weight:700">Enterprise SLA Partnership Agreement: Tier-1 Client</div>
-                      <div class="sub">Legal Contract Authorization • ₹42,00,000 Annual Value</div>
-                    </div>
-                    <div style="display:flex;gap:8px">
-                      <button class="pill ok" onclick="toast('Contract Signed by CEO');this.closest('.row').remove()">Authorize</button>
-                      <button class="pill er" onclick="toast('Legal queried');this.closest('.row').remove()">Hold</button>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Bulletins & Directives -->
-              <div class="card">
-                <div class="hd">
-                  <div>
-                    <h2>CEO Directives &amp; Enterprise Vision</h2>
-                    <div class="sub">Official executive releases, company missions, and corporate guidelines</div>
-                  </div>
-                  <button class="pill p" onclick="openExecutiveDirectiveModal()">+ Issue Directive</button>
-                </div>
-                <div id="bulletin-list">
-                  <div class="row" style="border-radius:14px;display:block">
-                    <span class="tag" style="background:rgba(109,77,224,0.1);color:var(--ac);border-color:rgba(109,77,224,0.3)">EXECUTIVE DIRECTIVE #24</span>
-                    <span class="tag ok">ACTIVE</span>
-                    <span class="sub" style="float:right">Nov 28, 2026</span>
-                    <div class="nm" style="margin-top:8px">FY27 Product Scaling &amp; AI Integration Mandate
-                      <small style="color:var(--mu);margin-top:4px">All department leads are requested to submit quarterly automation and efficiency benchmarks by Friday.</small>
-                    </div>
-                  </div>
-                  <div class="empty hide" id="bulletin-empty">
-                    <b>No active bulletins</b>
-                    Publish directives and announcements to the entire team.
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div class="grid" style="align-content:start">
-              <!-- Strategic Business Units & Performance -->
-              <div class="card">
-                <div class="hd">
-                  <h2>Division Performance</h2>
-                  <button class="pill" onclick="toast('Division metrics synchronized')">Audit</button>
-                </div>
-                <div style="display:flex;flex-direction:column;gap:12px;margin-top:10px">
-                  <div>
-                    <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:700;margin-bottom:5px">
-                      <span>Engineering &amp; Platform</span>
-                      <span class="ok">96% SLA</span>
-                    </div>
-                    <div style="width:100%;height:6px;background:#e5e7eb;border-radius:999px;overflow:hidden">
-                      <div style="width:96%;height:100%;background:var(--ok)"></div>
-                    </div>
-                  </div>
-                  <div>
-                    <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:700;margin-bottom:5px">
-                      <span>Product Design &amp; Studio</span>
-                      <span class="ok">100% On-Target</span>
-                    </div>
-                    <div style="width:100%;height:6px;background:#e5e7eb;border-radius:999px;overflow:hidden">
-                      <div style="width:100%;height:100%;background:var(--ac)"></div>
-                    </div>
-                  </div>
-                  <div>
-                    <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:700;margin-bottom:5px">
-                      <span>Enterprise Growth &amp; Sales</span>
-                      <span class="ok">112% Quota</span>
-                    </div>
-                    <div style="width:100%;height:6px;background:#e5e7eb;border-radius:999px;overflow:hidden">
-                      <div style="width:100%;height:100%;background:#3b82f6"></div>
-                    </div>
-                  </div>
-                  <div>
-                    <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:700;margin-bottom:5px">
-                      <span>Operations &amp; Finance</span>
-                      <span class="ok">Optimal</span>
-                    </div>
-                    <div style="width:100%;height:6px;background:#e5e7eb;border-radius:999px;overflow:hidden">
-                      <div style="width:92%;height:100%;background:var(--ok)"></div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Executive Agenda & Milestones -->
-              <div class="card">
-                <div class="hd">
-                  <h2>CEO Schedule &amp; Key Milestones</h2>
-                  <span class="tag">TODAY</span>
-                </div>
-                <div style="display:flex;flex-direction:column;gap:10px;margin-top:10px">
-                  <div class="row" style="margin-top:0">
-                    <span class="ic ok">🕒</span>
-                    <div class="gr">
-                      <div style="font-size:13px;font-weight:700">Board of Directors Strategy Sync</div>
-                      <div class="sub">11:30 AM • Executive Boardroom</div>
-                    </div>
-                  </div>
-                  <div class="row" style="margin-top:0">
-                    <span class="ic">🤝</span>
-                    <div class="gr">
-                      <div style="font-size:13px;font-weight:700">Investor Briefing: Series A Milestone</div>
-                      <div class="sub">03:00 PM • Video Conference</div>
-                    </div>
-                  </div>
-                  <div class="row" style="margin-top:0">
-                    <span class="ic er">🎯</span>
-                    <div class="gr">
-                      <div style="font-size:13px;font-weight:700">Quarterly All-Hands Townhall</div>
-                      <div class="sub">05:30 PM • Main Auditorium &amp; Live Stream</div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
+          <!-- Dynamically populated via initDashboardView() -->
         </section>
 
         <!-- SECTION: Projects (CEO View vs Employee Assigned Workflows View) -->
@@ -2079,885 +1884,7 @@
     const sideRoleEl = document.getElementById('side-role-label');
     if (sideRoleEl) sideRoleEl.textContent = userRole === 'ceo' ? 'Office of the CEO' : 'Staff Portal • ' + (roleBadgeMap[userRole] || 'Employee');
 
-    // Render appropriate dashboard content based on role
-    function initDashboardView() {
-      const vDash = document.getElementById("v-dashboard");
-      if (!vDash) return;
-
-      if (userRole === "ceo") {
-        vDash.innerHTML = `
-          <div class="hd">
-            <div>
-              <h1>CEO Executive Suite <span class="badge" style="background:#6d4de0;color:#fff;border:none">OFFICE OF THE CEO</span></h1>
-              <div class="sub" id="live-time">Enterprise Strategic Operations &amp; High-Level Governance</div>
-            </div>
-            <div class="top">
-              <button class="pill p" onclick="openExecutiveDirectiveModal()">⚡ Issue Directive</button>
-              <button class="pill" onclick="openReviewApprovalsModal()">✓ Executive Approvals <span class="tag ok" style="margin-left:4px">3</span></button>
-              <button class="pill p" onclick="openBroadcastModal()">📢 Global Broadcast</button>
-            </div>
-          </div>
-
-          <!-- CEO Primary KPI Metrics -->
-          <div class="grid g5">
-            <div class="card stat">
-              <span class="ic ok">📈</span>
-              <small>TOTAL VALUATION / ARR</small>
-              <b style="color:var(--ac)">₹1.84 Cr</b>
-              <span class="ok sub">↑ 18.2% YoY Growth</span>
-            </div>
-            <div class="card stat">
-              <span class="ic ok">💰</span>
-              <small>MONTHLY RUNWAY / CASH</small>
-              <b>₹48.5 L</b>
-              <span class="sub">14.2 Mos Runway</span>
-            </div>
-            <div class="card stat">
-              <span class="ic">👥</span>
-              <small>TOTAL ORG HEADCOUNT</small>
-              <b id="stat-headcount">18</b>
-              <span class="sub" id="stat-div">4 Business Units</span>
-            </div>
-            <div class="card stat">
-              <span class="ic ok">▣</span>
-              <small>STRATEGIC PROJECTS</small>
-              <b>6 Active</b>
-              <span class="ok sub">100% On Schedule</span>
-            </div>
-            <div class="card stat">
-              <span class="ic wr">⚡</span>
-              <small>EXECUTIVE PENDING</small>
-              <b style="color:var(--wr)">3 Items</b>
-              <span class="wr sub">Action Required</span>
-            </div>
-          </div>
-
-          <div class="grid g2" style="margin-top:20px">
-            <div class="grid">
-              <!-- Strategic Decisions & Approvals -->
-              <div class="card">
-                <div class="hd">
-                  <div>
-                    <h2>Executive Decision Queue</h2>
-                    <div class="sub">Matters requiring Chief Executive Officer sign-off and authorization</div>
-                  </div>
-                  <span class="tag wr">3 PENDING</span>
-                </div>
-                <div style="display:flex;flex-direction:column;gap:10px;margin-top:12px">
-                  <div class="row" style="margin-top:0;justify-content:space-between">
-                    <div class="gr">
-                      <div style="font-weight:700">Q2 Infrastructure &amp; Cloud Expansion Budget</div>
-                      <div class="sub">CAPEX Allocation • ₹4,50,000 • Requested by VP Engineering</div>
-                    </div>
-                    <div style="display:flex;gap:8px">
-                      <button class="pill ok" onclick="toast('Budget Allocation Approved by CEO');this.closest('.row').remove()">Approve</button>
-                      <button class="pill er" onclick="toast('Sent for review');this.closest('.row').remove()">Review</button>
-                    </div>
-                  </div>
-                  <div class="row" style="margin-top:0;justify-content:space-between">
-                    <div class="gr">
-                      <div style="font-weight:700">Executive Hire: Head of Product Design</div>
-                      <div class="sub">Offer Authorization • ₹22 LPA • HR Committee Recommendation</div>
-                    </div>
-                    <div style="display:flex;gap:8px">
-                      <button class="pill ok" onclick="toast('Offer Authorized by CEO');this.closest('.row').remove()">Sign Off</button>
-                      <button class="pill er" onclick="toast('Requested revisions');this.closest('.row').remove()">Revise</button>
-                    </div>
-                  </div>
-                  <div class="row" style="margin-top:0;justify-content:space-between">
-                    <div class="gr">
-                      <div style="font-weight:700">Enterprise SLA Partnership Agreement: Tier-1 Client</div>
-                      <div class="sub">Legal Contract Authorization • ₹42,00,000 Annual Value</div>
-                    </div>
-                    <div style="display:flex;gap:8px">
-                      <button class="pill ok" onclick="toast('Contract Signed by CEO');this.closest('.row').remove()">Authorize</button>
-                      <button class="pill er" onclick="toast('Legal queried');this.closest('.row').remove()">Hold</button>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Bulletins & Directives -->
-              <div class="card">
-                <div class="hd">
-                  <div>
-                    <h2>CEO Directives &amp; Enterprise Vision</h2>
-                    <div class="sub">Official executive releases, company missions, and corporate guidelines</div>
-                  </div>
-                  <button class="pill p" onclick="openExecutiveDirectiveModal()">+ Issue Directive</button>
-                </div>
-                <div id="bulletin-list">
-                  <div class="row" style="border-radius:14px;display:block">
-                    <span class="tag" style="background:rgba(109,77,224,0.1);color:var(--ac);border-color:rgba(109,77,224,0.3)">EXECUTIVE DIRECTIVE #24</span>
-                    <span class="tag ok">ACTIVE</span>
-                    <span class="sub" style="float:right">Nov 28, 2026</span>
-                    <div class="nm" style="margin-top:8px">FY27 Product Scaling &amp; AI Integration Mandate
-                      <small style="color:var(--mu);margin-top:4px">All department leads are requested to submit quarterly automation and efficiency benchmarks by Friday.</small>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div class="grid" style="align-content:start">
-              <div class="card">
-                <div class="hd">
-                  <h2>Division Performance</h2>
-                  <button class="pill" onclick="toast('Division metrics synchronized')">Audit</button>
-                </div>
-                <div style="display:flex;flex-direction:column;gap:12px;margin-top:10px">
-                  <div>
-                    <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:700;margin-bottom:5px">
-                      <span>Engineering &amp; Platform</span>
-                      <span class="ok">96% SLA</span>
-                    </div>
-                    <div style="width:100%;height:6px;background:#e5e7eb;border-radius:999px;overflow:hidden">
-                      <div style="width:96%;height:100%;background:var(--ok)"></div>
-                    </div>
-                  </div>
-                  <div>
-                    <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:700;margin-bottom:5px">
-                      <span>Product Design &amp; Studio</span>
-                      <span class="ok">100% On-Target</span>
-                    </div>
-                    <div style="width:100%;height:6px;background:#e5e7eb;border-radius:999px;overflow:hidden">
-                      <div style="width:100%;height:100%;background:var(--ac)"></div>
-                    </div>
-                  </div>
-                  <div>
-                    <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:700;margin-bottom:5px">
-                      <span>Enterprise Growth &amp; Sales</span>
-                      <span class="ok">112% Quota</span>
-                    </div>
-                    <div style="width:100%;height:6px;background:#e5e7eb;border-radius:999px;overflow:hidden">
-                      <div style="width:100%;height:100%;background:#3b82f6"></div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <div class="card">
-                <div class="hd">
-                  <h2>CEO Schedule &amp; Key Milestones</h2>
-                  <span class="tag">TODAY</span>
-                </div>
-                <div style="display:flex;flex-direction:column;gap:10px;margin-top:10px">
-                  <div class="row" style="margin-top:0">
-                    <span class="ic ok">🕒</span>
-                    <div class="gr">
-                      <div style="font-size:13px;font-weight:700">Board of Directors Strategy Sync</div>
-                      <div class="sub">11:30 AM • Executive Boardroom</div>
-                    </div>
-                  </div>
-                  <div class="row" style="margin-top:0">
-                    <span class="ic">🤝</span>
-                    <div class="gr">
-                      <div style="font-size:13px;font-weight:700">Investor Briefing: Series A Milestone</div>
-                      <div class="sub">03:00 PM • Video Conference</div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        `;
-      } else {
-        // Employee Dashboard: Personal Work Overview, Attendance Check-in, CEO Directives, Leave Balance
-        vDash.innerHTML = `
-          <div class="hd">
-            <div>
-              <h1>Employee Workspace <span class="badge" style="background:rgba(16,185,129,0.12);color:#059669;border-color:rgba(16,185,129,0.3)">ACTIVE MEMBER</span></h1>
-              <div class="sub">Assigned Tasks, Shifts, Attendance &amp; Corporate Announcements</div>
-            </div>
-            <div class="top">
-              <button class="pill p" onclick="openVerifyAttendanceSwipe()">◷ Check In Shift</button>
-              <button class="pill" onclick="openLeaveModal()">▤ Apply Leave</button>
-            </div>
-          </div>
-
-          <!-- Employee KPI Stats -->
-          <div class="grid g5">
-            <div class="card stat">
-              <span class="ic ok">✓</span>
-              <small>ACTIVE WORKFLOWS</small>
-              <b style="color:var(--ac)">7 Active</b>
-              <span class="ok sub">Assigned by CEO</span>
-            </div>
-            <div class="card stat">
-              <span class="ic ok">◷</span>
-              <small>SHIFT ATTENDANCE</small>
-              <b class="ok">On Time</b>
-              <span class="sub">9:00 AM - 6:00 PM</span>
-            </div>
-            <div class="card stat">
-              <span class="ic wr">▤</span>
-              <small>AVAILABLE LEAVES</small>
-              <b>18 Days</b>
-              <span class="sub">Casual &amp; Medical</span>
-            </div>
-            <div class="card stat">
-              <span class="ic">📂</span>
-              <small>ASSIGNED FOLDERS</small>
-              <b>4 Folders</b>
-              <span class="sub">Client &amp; Tasks</span>
-            </div>
-            <div class="card stat">
-              <span class="ic ok">📢</span>
-              <small>CEO DIRECTIVES</small>
-              <b style="color:var(--ac)">1 New</b>
-              <span class="ok sub">Mandatory Read</span>
-            </div>
-          </div>
-
-          <div class="grid g2" style="margin-top:20px">
-            <div class="grid">
-              <!-- Today Assigned Tasks & Deliverables -->
-              <div class="card">
-                <div class="hd">
-                  <div>
-                    <h2>Today's Deliverables &amp; Workflows</h2>
-                    <div class="sub">Tasks committed for your current sprint cycle</div>
-                  </div>
-                  <button class="pill p" onclick="go('projects', 'Projects')">Open Projects →</button>
-                </div>
-                <div style="display:flex;flex-direction:column;gap:10px;margin-top:12px">
-                  <div class="row" style="margin-top:0;justify-content:space-between">
-                    <div class="gr">
-                      <div style="font-weight:700">Email Responder Automation</div>
-                      <div class="sub">Folder: Task Automation • Integration: Notion, Slack</div>
-                    </div>
-                    <span class="tag ok">IN PROGRESS</span>
-                  </div>
-                  <div class="row" style="margin-top:0;justify-content:space-between">
-                    <div class="gr">
-                      <div style="font-weight:700">Billing &amp; Invoicing Reconciliation</div>
-                      <div class="sub">Folder: Billing • Tier-1 Client Invoices</div>
-                    </div>
-                    <span class="tag">ACTIVE</span>
-                  </div>
-                  <div class="row" style="margin-top:0;justify-content:space-between">
-                    <div class="gr">
-                      <div style="font-weight:700">Weekly Performance Sync Notes</div>
-                      <div class="sub">Folder: Notes &amp; Highlights • High Priority</div>
-                    </div>
-                    <span class="tag wr">DUE TODAY</span>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Bulletins & Directives -->
-              <div class="card">
-                <div class="hd">
-                  <div>
-                    <h2>Corporate Announcements &amp; Directives</h2>
-                    <div class="sub">Official announcements published by Office of the CEO</div>
-                  </div>
-                </div>
-                <div class="row" style="border-radius:14px;display:block">
-                  <span class="tag" style="background:rgba(109,77,224,0.1);color:var(--ac);border-color:rgba(109,77,224,0.3)">EXECUTIVE DIRECTIVE #24</span>
-                  <span class="tag ok">ACTIVE</span>
-                  <span class="sub" style="float:right">Nov 28, 2026</span>
-                  <div class="nm" style="margin-top:8px">FY27 Product Scaling &amp; AI Integration Mandate
-                    <small style="color:var(--mu);margin-top:4px">All department team members are requested to complete workflow optimization items by Friday.</small>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div class="grid" style="align-content:start">
-              <!-- Shift & Attendance Quick Panel -->
-              <div class="card">
-                <div class="hd">
-                  <h2>Today's Shift Status</h2>
-                  <span class="tag ok">PRESENT</span>
-                </div>
-                <div style="padding:14px 0 8px">
-                  <div style="display:flex;justify-content:space-between;margin-bottom:8px;font-size:13px">
-                    <span class="sub">Check-in:</span>
-                    <span style="font-weight:700">09:05 AM (On Time)</span>
-                  </div>
-                  <div style="display:flex;justify-content:space-between;margin-bottom:8px;font-size:13px">
-                    <span class="sub">Shift Hours:</span>
-                    <span style="font-weight:700">8h 55m remaining</span>
-                  </div>
-                  <button class="pill p" style="width:100%;justify-content:center;margin-top:10px" onclick="openVerifyAttendanceSwipe()">◷ Verify Shift Check-in</button>
-                </div>
-              </div>
-
-              <!-- Quick Links -->
-              <div class="card">
-                <div class="hd">
-                  <h2>Quick Shortcuts</h2>
-                </div>
-                <div style="display:flex;flex-direction:column;gap:8px;margin-top:6px">
-                  <button class="pill" style="justify-content:flex-start;width:100%" onclick="go('projects', 'Projects')">▣ My Workflows &amp; Folders</button>
-                  <button class="pill" style="justify-content:flex-start;width:100%" onclick="openLeaveModal()">▤ Submit Leave Application</button>
-                  <button class="pill" style="justify-content:flex-start;width:100%" onclick="go('attendance', 'Attendance')">◷ View Attendance Logs</button>
-                </div>
-              </div>
-            </div>
-          </div>
-        `;
-      }
-    }
-    const known = ["dashboard", "projects", "employees", "attendance", "leaves", "payroll"];
-
-    $("#nav").innerHTML = nav.map(n => `<button class="nav" data-k="${n[0]}"><span>${n[1]}</span>${n[2]}</button>`).join("");
-
-    function toggleMobileSidebar(show) {
-      const sidebar = $("#app-sidebar");
-      const backdrop = $("#sidebar-backdrop");
-      if (!sidebar || !backdrop) return;
-      const isCurrentlyOpen = sidebar.classList.contains("open");
-      const willOpen = typeof show === "boolean" ? show : !isCurrentlyOpen;
-      sidebar.classList.toggle("open", willOpen);
-      backdrop.classList.toggle("active", willOpen);
-    }
-
-    function go(k, l) {
-      $$("section").forEach(s => s.classList.add("hide"));
-      const id = known.includes(k) ? k : "other";
-      const el = $("#v-" + id);
-      if (el) el.classList.remove("hide");
-      if (id === "dashboard") {
-        initDashboardView();
-      }
-      if (id === "projects") {
-        initProjectsView();
-      }
-      if (id === "other") $("#otn").textContent = l || k.toUpperCase();
-      $$(".nav").forEach(b => b.classList.toggle("on", b.dataset.k === k));
-      const container = $(".content-area");
-      if (container) container.scrollTo({ top: 0, behavior: 'smooth' });
-
-      if (id === "projects" && typeof renderProjectsSection === "function") {
-        renderProjectsSection();
-      }
-
-      // On mobile screens, automatically close the left sidebar drawer upon navigation
-      if (window.innerWidth <= 900) {
-        toggleMobileSidebar(false);
-      }
-    }
-
-    $$(".nav").forEach(b => b.onclick = () => go(b.dataset.k, b.textContent.trim()));
-    initDashboardView();
-    go("dashboard", "Dashboard");
-
-    /* Toast helper */
-    function toast(msg) {
-      const t = document.createElement("div");
-      t.className = "toast";
-      t.textContent = msg;
-      document.body.appendChild(t);
-      setTimeout(() => {
-        t.style.opacity = '0';
-        t.style.transform = 'translateY(8px)';
-        setTimeout(() => t.remove(), 250);
-      }, 2200);
-    }
-
-    /* Modal Helpers */
-    function closeModal() {
-      $("#modal-layer").classList.add("hide");
-      const box = $("#modal-box");
-      if (box) box.classList.remove("wide");
-    }
-
-    /* Modals */
-    function openExecutiveDirectiveModal() {
-      $("#modal-box").innerHTML = `
-        <div class="hd"><h2>Issue CEO Executive Directive</h2><button class="pill" onclick="closeModal()">✕</button></div>
-        <div class="field"><input id="b-title" placeholder="Directive Title (e.g. FY27 Strategic Mandate)"></div>
-        <div class="field">
-          <select id="b-tag">
-            <option>EXECUTIVE DIRECTIVE</option>
-            <option>STRATEGIC INITIATIVE</option>
-            <option>BOARD MANDATE</option>
-            <option>POLICY MEMORANDUM</option>
-          </select>
-        </div>
-        <div class="field"><textarea id="b-msg" rows="4" placeholder="Directive details, strategic milestones, departmental expectations…"></textarea></div>
-        <div class="top" style="margin-top:18px;justify-content:flex-end">
-          <button class="pill" onclick="closeModal()">Cancel</button>
-          <button class="pill p" onclick="postBroadcast()">Publish to Organization</button>
-        </div>
-      `;
-      $("#modal-layer").classList.remove("hide");
-    }
-
-    function openReviewApprovalsModal() {
-      $("#modal-box").innerHTML = `
-        <div class="hd"><h2>Executive Approvals Queue</h2><button class="pill" onclick="closeModal()">✕</button></div>
-        <div style="font-size:13px;color:var(--mu);margin-bottom:14px">Pending authorization matters submitted by department heads.</div>
-        <div style="display:flex;flex-direction:column;gap:10px">
-          <div class="row" style="margin-top:0;justify-content:space-between">
-            <div class="gr">
-              <div style="font-weight:700">Q2 Infrastructure Budget (₹4,50,000)</div>
-              <div class="sub">Submitted by Engineering Lead</div>
-            </div>
-            <button class="pill ok" onclick="toast('Budget Approved');closeModal()">Authorize</button>
-          </div>
-          <div class="row" style="margin-top:0;justify-content:space-between">
-            <div class="gr">
-              <div style="font-weight:700">Executive Hire: Head of Product Design</div>
-              <div class="sub">Submitted by HR Lead</div>
-            </div>
-            <button class="pill ok" onclick="toast('Hiring Offer Signed');closeModal()">Sign Off</button>
-          </div>
-        </div>
-        <div class="top" style="margin-top:18px;justify-content:flex-end">
-          <button class="pill" onclick="closeModal()">Close</button>
-        </div>
-      `;
-      $("#modal-layer").classList.remove("hide");
-    }
-
-    function openBroadcastModal() {
-      $("#modal-box").innerHTML = `
-    <div class="hd"><h2>New Corporate Broadcast</h2><button class="pill" onclick="closeModal()">✕</button></div>
-    <div class="field"><input id="b-title" placeholder="Directive / Bulletin Title"></div>
-    <div class="field"><input id="b-tag" placeholder="Category (e.g. OPERATIONS, HR, ANNOUNCEMENT)" value="OPERATIONS"></div>
-    <div class="field"><textarea id="b-msg" style="border-radius:18px;min-height:90px;width:100%" placeholder="Type official directive message..."></textarea></div>
-    <div class="top" style="margin-top:18px;justify-content:flex-end">
-      <button class="pill" onclick="closeModal()">Cancel</button>
-      <button class="pill p" onclick="postBroadcast()">Broadcast</button>
-    </div>
-  `;
-      $("#modal-layer").classList.remove("hide");
-    }
-
-    function postBroadcast() {
-      const title = $("#b-title").value.trim();
-      const tag = $("#b-tag").value.trim() || "OPERATIONS";
-      if (!title) { toast("Please provide a bulletin title"); return; }
-
-      const empty = $("#bulletin-empty");
-      if (empty) empty.classList.add("hide");
-
-      const row = document.createElement("div");
-      row.className = "row";
-      row.style.borderRadius = "20px";
-      row.style.display = "block";
-      const now = new Date().toISOString().split("T")[0];
-      row.innerHTML = `
-    <span class="tag">${tag}</span> <span class="tag ok">NEW</span>
-    <span class="sub" style="float:right">${now}</span>
-    <div class="nm" style="margin-top:8px">${title}<small>By HynaStudio Admin</small></div>
-  `;
-      $("#bulletin-list").prepend(row);
-      closeModal();
-      toast("Bulletin published");
-    }
-
-    function openLeaveModal() {
-      $("#modal-box").innerHTML = `
-    <div class="hd"><h2>Apply for Leave</h2><button class="pill" onclick="closeModal()">✕</button></div>
-    <div class="field">
-      <select id="lv-emp">${E.map(e => `<option>${e[1]} (${e[2]})</option>`).join("") || '<option>Admin</option>'}</select>
-    </div>
-    <div class="field">
-      <select><option>Casual Leave (CL)</option><option>Sick Leave (SL)</option><option>Privilege Leave (PL)</option></select>
-    </div>
-    <div class="field"><input type="date"> to <input type="date"></div>
-    <div class="field"><input placeholder="Reason for leave…"></div>
-    <div class="top" style="margin-top:18px;justify-content:flex-end">
-      <button class="pill" onclick="closeModal()">Cancel</button>
-      <button class="pill p" onclick="closeModal(); toast('Leave request submitted')">Submit Application</button>
-    </div>
-  `;
-      $("#modal-layer").classList.remove("hide");
-    }
-
-    /* Clean State: Empty Production Store synced with persistent DB */
-    // Format: [Initials, Full Name, Role, Department, Email, Joined, Badge, AnnualCTC, MonthlyBase, IsPaid]
-    const E = [];
-
-    function syncEFromDB() {
-      if (typeof HynaDB === "undefined") return;
-      const db = HynaDB.load();
-      if (!Array.isArray(db.employees)) return;
-      E.length = 0;
-      db.employees.forEach(emp => {
-        E.push([
-          emp.initials || "HS",
-          emp.name,
-          emp.designation || "Staff",
-          emp.department || "Operations",
-          emp.email,
-          emp.joined || "Nov 15, 2026",
-          emp.badge || "CORE",
-          emp.ctc || "—",
-          emp.monthly || "—",
-          emp.isPaid || 0
-        ]);
-      });
-    }
-
-    function renderEmployees() {
-      const activeCount = E.length;
-      const empCountEl = $("#emp-active-count"); if (empCountEl) empCountEl.textContent = activeCount;
-      const statHeadEl = $("#stat-headcount"); if (statHeadEl) statHeadEl.textContent = activeCount;
-
-      const depts = new Set(E.map(e => e[3]));
-      const statDivEl = $("#stat-div"); if (statDivEl) statDivEl.textContent = `${depts.size} Division${depts.size === 1 ? '' : 's'}`;
-
-      const tbody = $("#emp");
-      const emptyTable = $("#emp-empty-table");
-      const cardWrapper = $("#emp-cards-wrapper");
-      if (!tbody || !emptyTable || !cardWrapper) return;
-
-      if (activeCount === 0) {
-        tbody.innerHTML = "";
-        emptyTable.classList.remove("hide");
-        cardWrapper.innerHTML = `
-      <div class="card empty" style="grid-column: 1 / -1">
-        <b>Staff directory is currently empty</b>
-        Click "+ Add Employee" to register members.
-      </div>
-    `;
-      } else {
-        emptyTable.classList.add("hide");
-        tbody.innerHTML = E.map((e, idx) => `
-      <tr>
-        <td>
-          <div class="top" style="gap:10px">
-            <span class="av" style="width:36px;height:36px;font-size:12px">${e[0]}</span>
-            <div class="nm">${e[1]} ${e[6] ? `<span class="tag">${e[6]}</span>` : ""}<small>${e[2]}</small></div>
-          </div>
-        </td>
-        <td>${e[3]}</td>
-        <td class="sub">${e[4]}</td>
-        <td><span class="tag ok">ACTIVE</span></td>
-        <td class="sub">${e[5]}</td>
-        <td>HynaStudio</td>
-        <td style="white-space:nowrap;text-align:right">
-          <button class="pill p" onclick="toast('Personnel record: ${e[1]}')">Details</button>
-          <button class="pill er" onclick="deleteEmp(${idx})">Remove</button>
-        </td>
-      </tr>
-    `).join("");
-
-        cardWrapper.innerHTML = E.map((e, idx) => `
-      <div class="card stat">
-        <span class="av" style="margin-bottom:8px">${e[0]}</span>
-        <div class="nm">${e[1]}</div>
-        <small>${e[2]}</small>
-        <div class="sub" style="margin:8px 0">${e[3]}</div>
-        <span class="tag ok">ACTIVE</span>
-        <div style="margin-top:14px;display:flex;gap:6px">
-          <button class="pill p" style="padding:4px 8px;font-size:11px" onclick="toast('Viewing ${e[1]}')">View</button>
-          <button class="pill er" style="padding:4px 8px;font-size:11px" onclick="deleteEmp(${idx})">Del</button>
-        </div>
-      </div>
-    `).join("");
-      }
-
-      renderAttendance();
-      renderPayroll();
-    }
-
-    function deleteEmp(idx) {
-      if (confirm(`Remove ${E[idx][1]} from the directory?`)) {
-        const name = E[idx][1];
-        const email = E[idx][4];
-        E.splice(idx, 1);
-        if (typeof HynaDB !== "undefined") {
-          HynaDB.removeEmployeeByEmail(email);
-        }
-        renderEmployees();
-        toast(`Removed ${name}`);
-      }
-    }
-
-    function openAddEmpModal() {
-      $("#modal-box").innerHTML = `
-    <div class="hd"><h2>Add Team Member</h2><button class="pill" onclick="closeModal()">✕</button></div>
-    <div class="field"><input id="ne-name" placeholder="Full Name"></div>
-    <div class="field"><input id="ne-role" placeholder="Job Title / Designation"></div>
-    <div class="field"><input id="ne-dept" placeholder="Department" value="Engineering"></div>
-    <div class="field"><input id="ne-email" placeholder="Corporate Email"></div>
-    <div class="field">
-      <input id="ne-ctc" placeholder="Annual CTC (e.g. ₹12,00,000)" value="₹12,00,000">
-      <input id="ne-mo" placeholder="Monthly Package (e.g. ₹1,00,000)" value="₹1,00,000">
-    </div>
-    <div class="top" style="margin-top:18px;justify-content:flex-end">
-      <button class="pill" onclick="closeModal()">Cancel</button>
-      <button class="pill p" onclick="addEmployee()">Add to Directory</button>
-    </div>
-  `;
-      $("#modal-layer").classList.remove("hide");
-    }
-
-    function addEmployee() {
-      const name = $("#ne-name").value.trim();
-      const role = $("#ne-role").value.trim();
-      const dept = $("#ne-dept").value.trim() || "Operations";
-      const email = $("#ne-email").value.trim();
-      const ctc = $("#ne-ctc").value.trim() || "—";
-      const mo = $("#ne-mo").value.trim() || "—";
-
-      if (!name) { toast("Name is required"); return; }
-
-      const initials = name.split(" ").map(w => w[0]).join("").toUpperCase().slice(0, 2) || "HS";
-      const today = new Date().toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
-      const cleanEmail = (email || `${name.toLowerCase().replace(/[^a-z0-9]/g, '')}@hynastudio.com`).toLowerCase();
-
-      E.push([initials, name, role || "Staff", dept, cleanEmail, today, "NEW", ctc, mo, 0]);
-      if (typeof HynaDB !== "undefined") {
-        HynaDB.upsertEmployee({
-          initials,
-          name,
-          designation: role || "Staff",
-          department: dept,
-          email: cleanEmail,
-          joined: today,
-          badge: "NEW",
-          ctc,
-          monthly: mo,
-          isPaid: 0
-        });
-      }
-      renderEmployees();
-      closeModal();
-      toast(`Added ${name} to directory`);
-    }
-
-    /* View toggle */
-    $("#emp-tab-tbl").onclick = () => {
-      $("#emp-tab-tbl").classList.add("on");
-      $("#emp-tab-tbl").style.boxShadow = "var(--i)";
-      $("#emp-tab-crd").classList.remove("on");
-      $("#emp-tab-crd").style.boxShadow = "var(--os)";
-      $("#emp-table-wrapper").classList.remove("hide");
-      $("#emp-cards-wrapper").classList.add("hide");
-    };
-    $("#emp-tab-crd").onclick = () => {
-      $("#emp-tab-crd").classList.add("on");
-      $("#emp-tab-crd").style.boxShadow = "var(--i)";
-      $("#emp-tab-tbl").classList.remove("on");
-      $("#emp-tab-tbl").style.boxShadow = "var(--os)";
-      $("#emp-table-wrapper").classList.add("hide");
-      $("#emp-cards-wrapper").classList.remove("hide");
-    };
-
-    /* Attendance */
-    function renderAttendance() {
-      const attDiv = $("#att");
-      const empty = $("#att-empty");
-      const total = E.length;
-
-      $("#att-present-count").textContent = 0;
-      $("#att-absent-count").textContent = total;
-      $("#att-ontime-count").textContent = 0;
-      $("#att-delayed-count").textContent = 0;
-
-      if (total === 0) {
-        attDiv.innerHTML = "";
-        empty.classList.remove("hide");
-      } else {
-        empty.classList.add("hide");
-        attDiv.innerHTML = E.map((e, i) => `
-      <div class="row">
-        <span class="av" style="width:36px;height:36px;font-size:12px">${e[0]}</span>
-        <div class="gr">
-          <div>${e[1]} <span class="tag">ID-${1000 + i}</span></div>
-          <div class="sub">${e[2]} • ${e[3]} (${e[4]})</div>
-        </div>
-        <span class="sub"><i>Not Clocked In Today</i></span>
-        <span class="tag er">✕ ABSENT</span>
-      </div>
-    `).join("");
-      }
-    }
-
-    function updateShiftTime() {
-      const val = $("#shift-time-val").value.trim();
-      $("#shift-policy-tag").textContent = "EXPECTED LOGIN: " + val;
-      toast("Shift login policy updated");
-    }
-
-    /* Payroll */
-    function renderPayroll() {
-      const tbody = $("#pay");
-      const empty = $("#pay-empty");
-      const total = E.length;
-
-      $("#pay-count-tag").textContent = `${total} Staff Member${total === 1 ? '' : 's'}`;
-
-      if (total === 0) {
-        tbody.innerHTML = "";
-        empty.classList.remove("hide");
-        $("#pay-total").textContent = "₹0";
-        $("#pay-disbursed").textContent = "₹0";
-        $("#pay-pending").textContent = "₹0";
-        $("#pay-bonus").textContent = "₹0";
-        $("#pay-disbursed-sub").textContent = "0 cleared";
-        $("#pay-pending-sub").textContent = "0 pending";
-      } else {
-        empty.classList.add("hide");
-        tbody.innerHTML = E.map((e, idx) => `
-      <tr>
-        <td class="nm">${e[1]}<small>${e[4]}<br>${e[3]} • ${e[2]}</small></td>
-        <td>${e[7]}<small class="sub"> / annum</small></td>
-        <td>${e[8]}<small class="sub"> / month</small></td>
-        <td class="sub">₹0 <button class="pill p" onclick="addBonus(${idx})">🎁 Bonus</button></td>
-        <td class="nm">${e[8]}</td>
-        <td>${e[9] ? '<span class="tag ok">✓ PAID</span>' : '<span class="tag wr">◷ PENDING</span>'}</td>
-        <td style="white-space:nowrap;text-align:right">
-          ${e[9] ? `<button class="pill" onclick="togglePay(${idx})">Mark Unpaid</button>` : `<button class="pill ok" onclick="openPayrollSwipe(${idx})">✓ Mark as Paid</button>`}
-          <button class="pill p" onclick="toast('Payslip generated for ${e[1]}')">Slip</button>
-        </td>
-      </tr>
-    `).join("");
-
-        $("#pay-disbursed-sub").textContent = `${E.filter(e => e[9]).length} cleared`;
-        $("#pay-pending-sub").textContent = `${E.filter(e => !e[9]).length} pending`;
-      }
-    }
-
-    function togglePay(idx) {
-      E[idx][9] = E[idx][9] ? 0 : 1;
-      renderPayroll();
-      toast(`Updated disbursement for ${E[idx][1]}`);
-    }
-
-    function addBonus(idx) {
-      const amt = prompt(`Add performance bonus for ${E[idx][1]}:`, "₹5,000");
-      if (amt) toast(`Allocated ${amt} bonus for ${E[idx][1]}`);
-    }
-
-    /* Project Workspace */
-    const T = {
-      Overview: `
-    <div class="grid g5">
-      <div class="card stat"><span class="ic ok">✓</span><small>TASKS COMPLETED</small><b>0 / 0</b></div>
-      <div class="card stat"><span class="ic">▷</span><small>IN PROGRESS</small><b>0 Tasks</b></div>
-      <div class="card stat"><span class="ic er">!</span><small>IMPEDIMENTS</small><b>0 Issues</b></div>
-      <div class="card stat"><span class="ic wr">🔥</span><small>ACTIVE SPRINT</small><b style="font-size:16px">Planning Stage</b></div>
-    </div>
-    <div class="grid g2" style="margin-top:20px">
-      <div class="grid">
-        <div class="card">
-          <div class="hd">
-            <h2>ROADMAP MILESTONES</h2>
-            <span class="tag">Active</span>
-          </div>
-          <div class="sub" style="margin:10px 0" id="milestone-box"><i>No milestones defined yet.</i></div>
-          <div class="field">
-            <input id="ms-input" placeholder="Milestone objective…">
-            <input id="ms-date" type="date" value="2026-11-25" style="flex:none;width:160px">
-            <button class="pill p" onclick="addMilestone()">Add Milestone</button>
-          </div>
-        </div>
-        <div class="card">
-          <h2>RISK REGISTER</h2>
-          <div class="sub" style="margin:10px 0" id="risk-box"><i>No operational risks logged.</i></div>
-          <div class="field">
-            <input id="risk-input" placeholder="Define technical risk or dependency…" style="flex-basis:100%">
-            <select><option>Low Severity</option><option selected>Medium Severity</option><option>High Severity</option></select>
-            <select><option>Low Probability</option><option selected>Medium Probability</option><option>Critical</option></select>
-            <button class="pill p" onclick="addRisk()">Log Risk</button>
-          </div>
-        </div>
-      </div>
-      <div class="card" style="align-self:start">
-        <h2>PROJECT AUDIT LOG</h2>
-        <div class="nm" style="margin-top:12px">HynaStudio Core<small>Project workspace initialized<br>System operational</small></div>
-      </div>
-    </div>
-  `,
-      Backlog: `
-    <div class="card">
-      <div class="sub"><b>ISSUE REGISTRATION</b></div>
-      <div class="field">
-        <input id="issue-text" placeholder="Describe feature, task, or defect…" style="flex:3">
-        <select><option>Task</option><option>Story</option><option>Bug</option></select>
-        <select><option>Medium</option><option>High</option><option>Low</option></select>
-        <button class="pill p" onclick="createIssue()">+ Create Issue</button>
-      </div>
-    </div>
-    <div class="card" style="margin-top:20px">
-      <div id="issue-list">
-        <div class="empty"><b>Backlog is clean</b>Use the issue creator above to log technical work items.</div>
-      </div>
-    </div>
-  `,
-      "Board Views": `
-    <div class="tabs">
-      <button class="pill on" style="box-shadow:var(--i);color:var(--ac)">Scrum Sprints</button>
-      <button class="pill" onclick="toast('Kanban view active')">Kanban Flow</button>
-    </div>
-    <div class="card" style="margin-top:18px">
-      <div class="hd">
-        <div>
-          <h2>Current Sprint <span class="tag wr">Planning</span></h2>
-          <div class="sub">Committed backlog deliverables for current sprint cycle.</div>
-        </div>
-        <div class="top">
-          <button class="pill ok" onclick="toast('Sprint initiated')">▶ Start Sprint</button>
-        </div>
-      </div>
-      <div class="empty">
-        <b>Sprint is empty</b>
-        Pull user stories or tasks from the backlog to commit work.
-      </div>
-    </div>
-  `,
-      "Team Allocations": `
-    <div class="card">
-      <h2>Allocated Engineers &amp; Contributors</h2>
-      <div class="empty">
-        <b>No team members allocated</b>
-        Assign staff from the employee directory to this project workspace.
-      </div>
-    </div>
-  `,
-      Docs: `
-    <div class="card">
-      <div class="hd">
-        <h2>Project Documentation &amp; Architecture</h2>
-        <div class="top">
-          <button class="pill p" onclick="toast('Attach document dialog')">+ Upload Doc</button>
-        </div>
-      </div>
-      <div class="empty">
-        <b>No documents attached</b>
-        Attach design docs, API specs, and technical guidelines here.
-      </div>
-    </div>
-  `
-    };
-
-    if ($("#ptabs") && $("#pbody")) {
-      $("#ptabs").innerHTML = Object.keys(T).map(k => `<button class="pill" data-t="${k}">${k}</button>`).join("");
-      function pt(k) {
-        if (!$("#pbody")) return;
-        $("#pbody").innerHTML = T[k];
-        $$("#ptabs .pill").forEach(b => b.classList.toggle("on", b.dataset.t === k));
-      }
-      $$("#ptabs .pill").forEach(b => b.onclick = () => pt(b.dataset.t));
-      pt("Overview");
-    }
-
-    function addMilestone() {
-      const val = $("#ms-input").value.trim();
-      const d = $("#ms-date").value;
-      if (!val) return;
-      $("#milestone-box").innerHTML = `<div class="row" style="border-radius:18px"><div class="gr"><b>${val}</b></div><span class="tag ok">${d}</span></div>`;
-      $("#ms-input").value = "";
-      toast("Milestone logged");
-    }
-
-    function addRisk() {
-      const val = $("#risk-input").value.trim();
-      if (!val) return;
-      $("#risk-box").innerHTML = `<div class="row" style="border-radius:18px"><div class="gr"><b>${val}</b></div><span class="tag wr">LOGGED</span></div>`;
-      $("#risk-input").value = "";
-      toast("Risk logged to register");
-    }
-
-    /* ============================================================
+/* ============================================================
        Hyna Management – Persistent DB, Project Assignment,
        Module Tracking, XP & Automatic Progress System
        ============================================================ */
@@ -3691,7 +2618,825 @@
       }
     };
 
-    // Sync E array with persisted DB on startup
+    /* Clean State: Empty Production Store synced with persistent DB */
+    // Format: [Initials, Full Name, Role, Department, Email, Joined, Badge, AnnualCTC, MonthlyBase, IsPaid]
+    const E = [];
+
+    function syncEFromDB() {
+      if (typeof HynaDB === "undefined") return;
+      const db = HynaDB.load();
+      if (!Array.isArray(db.employees)) return;
+      E.length = 0;
+      db.employees.forEach(emp => {
+        E.push([
+          emp.initials || "HS",
+          emp.name,
+          emp.designation || "Staff",
+          emp.department || "Operations",
+          emp.email,
+          emp.joined || "Nov 15, 2026",
+          emp.badge || "CORE",
+          emp.ctc || "—",
+          emp.monthly || "—",
+          emp.isPaid || 0
+        ]);
+      });
+    }
+
+    syncEFromDB();
+
+        // Render appropriate dashboard content based on role
+    function initDashboardView() {
+      const vDash = document.getElementById("v-dashboard");
+      if (!vDash) return;
+
+      const actor = typeof HynaDB !== "undefined" ? HynaDB.resolveCurrentUser() : { role: userRole, name: "User", email: "" };
+      const db = typeof HynaDB !== "undefined" ? HynaDB.load() : { employees: [], projects: [], project_modules: [], module_assignments: [], xp_transactions: [] };
+      const isCeo = actor.role === "ceo";
+      const totalStaff = db.employees.length;
+      const projects = typeof HynaDB !== "undefined" ? HynaDB.getVisibleProjects(actor) : [];
+      const totalProjects = projects.length;
+      const completedProjects = projects.filter(p => p.status === "Completed").length;
+
+      if (isCeo) {
+        vDash.innerHTML = `
+          <div class="hd">
+            <div>
+              <h1>CEO Executive Suite <span class="badge" style="background:#6d4de0;color:#fff;border:none">OFFICE OF THE CEO</span></h1>
+              <div class="sub" id="live-time">Enterprise Strategic Operations &amp; High-Level Governance</div>
+            </div>
+            <div class="top">
+              <button class="pill p" onclick="openExecutiveDirectiveModal()">⚡ Issue Directive</button>
+              <button class="pill" onclick="openReviewApprovalsModal()">✓ Executive Approvals <span class="tag ok" style="margin-left:4px" id="ceo-approvals-count">0</span></button>
+              <button class="pill p" onclick="openBroadcastModal()">📢 Global Broadcast</button>
+            </div>
+          </div>
+
+          <!-- CEO Primary KPI Metrics -->
+          <div class="grid g5">
+            <div class="card stat">
+              <span class="ic ok">📈</span>
+              <small>TOTAL VALUATION / ARR</small>
+              <b style="color:var(--ac)">₹0</b>
+              <span class="sub">Financial Overview</span>
+            </div>
+            <div class="card stat">
+              <span class="ic ok">💰</span>
+              <small>MONTHLY RUNWAY / CASH</small>
+              <b>₹0</b>
+              <span class="sub">Cash Flow</span>
+            </div>
+            <div class="card stat">
+              <span class="ic">👥</span>
+              <small>TOTAL ORG HEADCOUNT</small>
+              <b id="stat-headcount">${totalStaff}</b>
+              <span class="sub" id="stat-div">${totalStaff} Staff Registered</span>
+            </div>
+            <div class="card stat">
+              <span class="ic ok">▣</span>
+              <small>STRATEGIC PROJECTS</small>
+              <b>${totalProjects} Active</b>
+              <span class="ok sub">${completedProjects} Completed</span>
+            </div>
+            <div class="card stat">
+              <span class="ic wr">⚡</span>
+              <small>EXECUTIVE PENDING</small>
+              <b style="color:var(--wr)">0 Items</b>
+              <span class="sub">All clear</span>
+            </div>
+          </div>
+
+          <div class="grid g2" style="margin-top:20px">
+            <div class="grid">
+              <!-- Strategic Decisions & Approvals -->
+              <div class="card">
+                <div class="hd">
+                  <div>
+                    <h2>Executive Decision Queue</h2>
+                    <div class="sub">Matters requiring Chief Executive Officer sign-off and authorization</div>
+                  </div>
+                  <span class="tag ok">0 PENDING</span>
+                </div>
+                <div id="ceo-decision-list" style="margin-top:12px">
+                  <div class="empty"><b>Queue is empty</b>No executive authorization requests currently pending.</div>
+                </div>
+              </div>
+
+              <!-- Bulletins & Directives -->
+              <div class="card">
+                <div class="hd">
+                  <div>
+                    <h2>CEO Directives &amp; Enterprise Vision</h2>
+                    <div class="sub">Official executive releases, company missions, and corporate guidelines</div>
+                  </div>
+                  <button class="pill p" onclick="openExecutiveDirectiveModal()">+ Issue Directive</button>
+                </div>
+                <div id="bulletin-list">
+                  <div class="empty" id="bulletin-empty">
+                    <b>No active bulletins</b>
+                    Publish directives and announcements to the entire team using "+ Issue Directive" or "Global Broadcast".
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="grid" style="align-content:start">
+              <div class="card">
+                <div class="hd">
+                  <h2>Division Performance</h2>
+                  <button class="pill" onclick="toast('Division metrics synchronized')">Audit</button>
+                </div>
+                <div style="display:flex;flex-direction:column;gap:12px;margin-top:10px">
+                  <div>
+                    <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:700;margin-bottom:5px">
+                      <span>Engineering &amp; Platform</span>
+                      <span class="ok">Active</span>
+                    </div>
+                    <div style="width:100%;height:6px;background:#e5e7eb;border-radius:999px;overflow:hidden">
+                      <div style="width:100%;height:100%;background:var(--ok)"></div>
+                    </div>
+                  </div>
+                  <div>
+                    <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:700;margin-bottom:5px">
+                      <span>Operations &amp; Finance</span>
+                      <span class="ok">Active</span>
+                    </div>
+                    <div style="width:100%;height:6px;background:#e5e7eb;border-radius:999px;overflow:hidden">
+                      <div style="width:100%;height:100%;background:var(--ac)"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="card">
+                <div class="hd">
+                  <h2>CEO Schedule &amp; Key Milestones</h2>
+                  <span class="tag">TODAY</span>
+                </div>
+                <div style="margin-top:10px">
+                  <div class="empty"><b>No meetings scheduled</b>Connect calendar or add milestones in project workspaces.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      } else {
+        // Employee Dashboard: Personal Work Overview, Attendance Check-in, CEO Directives, Leave Balance
+        const myModules = [];
+        if (typeof HynaDB !== "undefined") {
+          projects.forEach(p => {
+            const mods = db.project_modules.filter(m => m.project_id === p.id);
+            mods.forEach(m => {
+              const assign = db.module_assignments.find(a => a.module_id === m.id && a.employee_id === actor.id);
+              if (assign) {
+                myModules.push({ ...m, projectName: p.name, is_completed: assign.is_completed });
+              }
+            });
+          });
+        }
+        const pendingModules = myModules.filter(m => !m.is_completed);
+
+        vDash.innerHTML = `
+          <div class="hd">
+            <div>
+              <h1>Employee Workspace <span class="badge" style="background:rgba(16,185,129,0.12);color:#059669;border-color:rgba(16,185,129,0.3)">ACTIVE MEMBER</span></h1>
+              <div class="sub">Assigned Tasks, Shifts, Attendance &amp; Corporate Announcements</div>
+            </div>
+            <div class="top">
+              <button class="pill p" onclick="openVerifyAttendanceSwipe()">◷ Check In Shift</button>
+              <button class="pill" onclick="openLeaveModal()">▤ Apply Leave</button>
+            </div>
+          </div>
+
+          <!-- Employee KPI Stats -->
+          <div class="grid g5">
+            <div class="card stat">
+              <span class="ic ok">✓</span>
+              <small>ASSIGNED PROJECTS</small>
+              <b style="color:var(--ac)">${totalProjects} Projects</b>
+              <span class="ok sub">${completedProjects} Completed</span>
+            </div>
+            <div class="card stat">
+              <span class="ic ok">🧩</span>
+              <small>PENDING MODULES</small>
+              <b class="ok">${pendingModules.length} Modules</b>
+              <span class="sub">To complete</span>
+            </div>
+            <div class="card stat">
+              <span class="ic wr">▤</span>
+              <small>AVAILABLE LEAVES</small>
+              <b>18 Days</b>
+              <span class="sub">Standard Policy</span>
+            </div>
+            <div class="card stat">
+              <span class="ic">📂</span>
+              <small>TOTAL DELIVERABLES</small>
+              <b>${myModules.length} Items</b>
+              <span class="sub">Sprint backlog</span>
+            </div>
+            <div class="card stat">
+              <span class="ic ok">📢</span>
+              <small>CEO DIRECTIVES</small>
+              <b style="color:var(--ac)">0 New</b>
+              <span class="ok sub">Up to date</span>
+            </div>
+          </div>
+
+          <div class="grid g2" style="margin-top:20px">
+            <div class="grid">
+              <!-- Today Assigned Tasks & Deliverables -->
+              <div class="card">
+                <div class="hd">
+                  <div>
+                    <h2>Today's Deliverables &amp; Tasks</h2>
+                    <div class="sub">Tasks committed for your current sprint cycle</div>
+                  </div>
+                  <button class="pill p" onclick="go('projects', 'Projects')">Open Projects →</button>
+                </div>
+                <div style="display:flex;flex-direction:column;gap:10px;margin-top:12px">
+                  ${pendingModules.length > 0 ? pendingModules.slice(0, 5).map(m => `
+                    <div class="row" style="margin-top:0;justify-content:space-between">
+                      <div class="gr">
+                        <div style="font-weight:700">${esc(m.title)}</div>
+                        <div class="sub">Project: ${esc(m.projectName)} • Due: ${esc(m.deadline || "Ongoing")}</div>
+                      </div>
+                      <span class="tag wr">PENDING</span>
+                    </div>
+                  `).join("") : `
+                    <div class="empty"><b>No pending deliverables</b>You have completed all assigned tasks or none are assigned yet.</div>
+                  `}
+                </div>
+              </div>
+
+              <!-- Bulletins & Directives -->
+              <div class="card">
+                <div class="hd">
+                  <div>
+                    <h2>Corporate Announcements &amp; Directives</h2>
+                    <div class="sub">Official announcements published by Office of the CEO</div>
+                  </div>
+                </div>
+                <div id="bulletin-list">
+                  <div class="empty"><b>No active bulletins</b>All company announcements from the executive suite will appear here.</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="grid" style="align-content:start">
+              <!-- Shift & Attendance Quick Panel -->
+              <div class="card">
+                <div class="hd">
+                  <h2>Today's Shift Status</h2>
+                  <span class="tag ok">ACTIVE</span>
+                </div>
+                <div style="padding:14px 0 8px">
+                  <div style="display:flex;justify-content:space-between;margin-bottom:8px;font-size:13px">
+                    <span class="sub">Policy Shift:</span>
+                    <span style="font-weight:700">09:00 AM - 06:00 PM</span>
+                  </div>
+                  <div style="display:flex;justify-content:space-between;margin-bottom:8px;font-size:13px">
+                    <span class="sub">Status:</span>
+                    <span style="font-weight:700" class="ok">Registered</span>
+                  </div>
+                  <button class="pill p" style="width:100%;justify-content:center;margin-top:10px" onclick="openVerifyAttendanceSwipe()">◷ Verify Shift Check-in</button>
+                </div>
+              </div>
+
+              <!-- Quick Links -->
+              <div class="card">
+                <div class="hd">
+                  <h2>Quick Shortcuts</h2>
+                </div>
+                <div style="display:flex;flex-direction:column;gap:8px;margin-top:6px">
+                  <button class="pill" style="justify-content:flex-start;width:100%" onclick="go('projects', 'Projects')">▣ My Projects &amp; Checklist</button>
+                  <button class="pill" style="justify-content:flex-start;width:100%" onclick="openLeaveModal()">▤ Submit Leave Application</button>
+                  <button class="pill" style="justify-content:flex-start;width:100%" onclick="go('attendance', 'Attendance')">◷ View Attendance Logs</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    const known = ["dashboard", "projects", "employees", "attendance", "leaves", "payroll"];
+
+    $("#nav").innerHTML = nav.map(n => `<button class="nav" data-k="${n[0]}"><span>${n[1]}</span>${n[2]}</button>`).join("");
+
+    function toggleMobileSidebar(show) {
+      const sidebar = $("#app-sidebar");
+      const backdrop = $("#sidebar-backdrop");
+      if (!sidebar || !backdrop) return;
+      const isCurrentlyOpen = sidebar.classList.contains("open");
+      const willOpen = typeof show === "boolean" ? show : !isCurrentlyOpen;
+      sidebar.classList.toggle("open", willOpen);
+      backdrop.classList.toggle("active", willOpen);
+    }
+
+    function go(k, l) {
+      $$("section").forEach(s => s.classList.add("hide"));
+      const id = known.includes(k) ? k : "other";
+      const el = $("#v-" + id);
+      if (el) el.classList.remove("hide");
+      if (id === "dashboard") {
+        initDashboardView();
+      }
+      if (id === "projects") {
+        initProjectsView();
+      }
+      if (id === "other") $("#otn").textContent = l || k.toUpperCase();
+      $$(".nav").forEach(b => b.classList.toggle("on", b.dataset.k === k));
+      const container = $(".content-area");
+      if (container) container.scrollTo({ top: 0, behavior: 'smooth' });
+
+      if (id === "projects" && typeof renderProjectsSection === "function") {
+        renderProjectsSection();
+      }
+
+      // On mobile screens, automatically close the left sidebar drawer upon navigation
+      if (window.innerWidth <= 900) {
+        toggleMobileSidebar(false);
+      }
+    }
+
+    $$(".nav").forEach(b => b.onclick = () => go(b.dataset.k, b.textContent.trim()));
+    initDashboardView();
+    go("dashboard", "Dashboard");
+
+    /* Toast helper */
+    function toast(msg) {
+      const t = document.createElement("div");
+      t.className = "toast";
+      t.textContent = msg;
+      document.body.appendChild(t);
+      setTimeout(() => {
+        t.style.opacity = '0';
+        t.style.transform = 'translateY(8px)';
+        setTimeout(() => t.remove(), 250);
+      }, 2200);
+    }
+
+    /* Modal Helpers */
+    function closeModal() {
+      $("#modal-layer").classList.add("hide");
+      const box = $("#modal-box");
+      if (box) box.classList.remove("wide");
+    }
+
+    /* Modals */
+    function openExecutiveDirectiveModal() {
+      $("#modal-box").innerHTML = `
+        <div class="hd"><h2>Issue CEO Executive Directive</h2><button class="pill" onclick="closeModal()">✕</button></div>
+        <div class="field"><input id="b-title" placeholder="Directive Title (e.g. FY27 Strategic Mandate)"></div>
+        <div class="field">
+          <select id="b-tag">
+            <option>EXECUTIVE DIRECTIVE</option>
+            <option>STRATEGIC INITIATIVE</option>
+            <option>BOARD MANDATE</option>
+            <option>POLICY MEMORANDUM</option>
+          </select>
+        </div>
+        <div class="field"><textarea id="b-msg" rows="4" placeholder="Directive details, strategic milestones, departmental expectations…"></textarea></div>
+        <div class="top" style="margin-top:18px;justify-content:flex-end">
+          <button class="pill" onclick="closeModal()">Cancel</button>
+          <button class="pill p" onclick="postBroadcast()">Publish to Organization</button>
+        </div>
+      `;
+      $("#modal-layer").classList.remove("hide");
+    }
+
+    function openReviewApprovalsModal() {
+      $("#modal-box").innerHTML = `
+        <div class="hd"><h2>Executive Approvals Queue</h2><button class="pill" onclick="closeModal()">✕</button></div>
+        <div style="font-size:13px;color:var(--mu);margin-bottom:14px">Pending authorization matters submitted by department heads.</div>
+        <div class="empty"><b>No pending approvals</b>All departmental requests and budgets have been reviewed.</div>
+        <div class="top" style="margin-top:18px;justify-content:flex-end">
+          <button class="pill" onclick="closeModal()">Close</button>
+        </div>
+      `;
+      $("#modal-layer").classList.remove("hide");
+    }
+
+    function openBroadcastModal() {
+      $("#modal-box").innerHTML = `
+    <div class="hd"><h2>New Corporate Broadcast</h2><button class="pill" onclick="closeModal()">✕</button></div>
+    <div class="field"><input id="b-title" placeholder="Directive / Bulletin Title"></div>
+    <div class="field"><input id="b-tag" placeholder="Category (e.g. OPERATIONS, HR, ANNOUNCEMENT)" value="OPERATIONS"></div>
+    <div class="field"><textarea id="b-msg" style="border-radius:18px;min-height:90px;width:100%" placeholder="Type official directive message..."></textarea></div>
+    <div class="top" style="margin-top:18px;justify-content:flex-end">
+      <button class="pill" onclick="closeModal()">Cancel</button>
+      <button class="pill p" onclick="postBroadcast()">Broadcast</button>
+    </div>
+  `;
+      $("#modal-layer").classList.remove("hide");
+    }
+
+    function postBroadcast() {
+      const title = $("#b-title").value.trim();
+      const tag = $("#b-tag").value.trim() || "OPERATIONS";
+      if (!title) { toast("Please provide a bulletin title"); return; }
+
+      const empty = $("#bulletin-empty");
+      if (empty) empty.classList.add("hide");
+
+      const row = document.createElement("div");
+      row.className = "row";
+      row.style.borderRadius = "20px";
+      row.style.display = "block";
+      const now = new Date().toISOString().split("T")[0];
+      row.innerHTML = `
+    <span class="tag">${tag}</span> <span class="tag ok">NEW</span>
+    <span class="sub" style="float:right">${now}</span>
+    <div class="nm" style="margin-top:8px">${title}<small>By HynaStudio Admin</small></div>
+  `;
+      $("#bulletin-list").prepend(row);
+      closeModal();
+      toast("Bulletin published");
+    }
+
+    function openLeaveModal() {
+      $("#modal-box").innerHTML = `
+    <div class="hd"><h2>Apply for Leave</h2><button class="pill" onclick="closeModal()">✕</button></div>
+    <div class="field">
+      <select id="lv-emp">${E.map(e => `<option>${e[1]} (${e[2]})</option>`).join("") || '<option>Admin</option>'}</select>
+    </div>
+    <div class="field">
+      <select><option>Casual Leave (CL)</option><option>Sick Leave (SL)</option><option>Privilege Leave (PL)</option></select>
+    </div>
+    <div class="field"><input type="date"> to <input type="date"></div>
+    <div class="field"><input placeholder="Reason for leave…"></div>
+    <div class="top" style="margin-top:18px;justify-content:flex-end">
+      <button class="pill" onclick="closeModal()">Cancel</button>
+      <button class="pill p" onclick="closeModal(); toast('Leave request submitted')">Submit Application</button>
+    </div>
+  `;
+      $("#modal-layer").classList.remove("hide");
+    }
+
+        function renderEmployees() {
+      const activeCount = E.length;
+      const empCountEl = $("#emp-active-count"); if (empCountEl) empCountEl.textContent = activeCount;
+      const statHeadEl = $("#stat-headcount"); if (statHeadEl) statHeadEl.textContent = activeCount;
+
+      const depts = new Set(E.map(e => e[3]));
+      const statDivEl = $("#stat-div"); if (statDivEl) statDivEl.textContent = `${depts.size} Division${depts.size === 1 ? '' : 's'}`;
+
+      const tbody = $("#emp");
+      const emptyTable = $("#emp-empty-table");
+      const cardWrapper = $("#emp-cards-wrapper");
+      if (!tbody || !emptyTable || !cardWrapper) return;
+
+      if (activeCount === 0) {
+        tbody.innerHTML = "";
+        emptyTable.classList.remove("hide");
+        cardWrapper.innerHTML = `
+      <div class="card empty" style="grid-column: 1 / -1">
+        <b>Staff directory is currently empty</b>
+        Click "+ Add Employee" to register members.
+      </div>
+    `;
+      } else {
+        emptyTable.classList.add("hide");
+        tbody.innerHTML = E.map((e, idx) => `
+      <tr>
+        <td>
+          <div class="top" style="gap:10px">
+            <span class="av" style="width:36px;height:36px;font-size:12px">${e[0]}</span>
+            <div class="nm">${e[1]} ${e[6] ? `<span class="tag">${e[6]}</span>` : ""}<small>${e[2]}</small></div>
+          </div>
+        </td>
+        <td>${e[3]}</td>
+        <td class="sub">${e[4]}</td>
+        <td><span class="tag ok">ACTIVE</span></td>
+        <td class="sub">${e[5]}</td>
+        <td>HynaStudio</td>
+        <td style="white-space:nowrap;text-align:right">
+          <button class="pill p" onclick="toast('Personnel record: ${e[1]}')">Details</button>
+          <button class="pill er" onclick="deleteEmp(${idx})">Remove</button>
+        </td>
+      </tr>
+    `).join("");
+
+        cardWrapper.innerHTML = E.map((e, idx) => `
+      <div class="card stat">
+        <span class="av" style="margin-bottom:8px">${e[0]}</span>
+        <div class="nm">${e[1]}</div>
+        <small>${e[2]}</small>
+        <div class="sub" style="margin:8px 0">${e[3]}</div>
+        <span class="tag ok">ACTIVE</span>
+        <div style="margin-top:14px;display:flex;gap:6px">
+          <button class="pill p" style="padding:4px 8px;font-size:11px" onclick="toast('Viewing ${e[1]}')">View</button>
+          <button class="pill er" style="padding:4px 8px;font-size:11px" onclick="deleteEmp(${idx})">Del</button>
+        </div>
+      </div>
+    `).join("");
+      }
+
+      renderAttendance();
+      renderPayroll();
+    }
+
+    function deleteEmp(idx) {
+      if (confirm(`Remove ${E[idx][1]} from the directory?`)) {
+        const name = E[idx][1];
+        const email = E[idx][4];
+        E.splice(idx, 1);
+        if (typeof HynaDB !== "undefined") {
+          HynaDB.removeEmployeeByEmail(email);
+        }
+        renderEmployees();
+        toast(`Removed ${name}`);
+      }
+    }
+
+    function openAddEmpModal() {
+      $("#modal-box").innerHTML = `
+    <div class="hd"><h2>Add Team Member</h2><button class="pill" onclick="closeModal()">✕</button></div>
+    <div class="field"><input id="ne-name" placeholder="Full Name"></div>
+    <div class="field"><input id="ne-role" placeholder="Job Title / Designation"></div>
+    <div class="field"><input id="ne-dept" placeholder="Department" value="Engineering"></div>
+    <div class="field"><input id="ne-email" placeholder="Corporate Email"></div>
+    <div class="field">
+      <input id="ne-ctc" placeholder="Annual CTC (e.g. ₹12,00,000)" value="₹12,00,000">
+      <input id="ne-mo" placeholder="Monthly Package (e.g. ₹1,00,000)" value="₹1,00,000">
+    </div>
+    <div class="top" style="margin-top:18px;justify-content:flex-end">
+      <button class="pill" onclick="closeModal()">Cancel</button>
+      <button class="pill p" onclick="addEmployee()">Add to Directory</button>
+    </div>
+  `;
+      $("#modal-layer").classList.remove("hide");
+    }
+
+    function addEmployee() {
+      const name = $("#ne-name").value.trim();
+      const role = $("#ne-role").value.trim();
+      const dept = $("#ne-dept").value.trim() || "Operations";
+      const email = $("#ne-email").value.trim();
+      const ctc = $("#ne-ctc").value.trim() || "—";
+      const mo = $("#ne-mo").value.trim() || "—";
+
+      if (!name) { toast("Name is required"); return; }
+
+      const initials = name.split(" ").map(w => w[0]).join("").toUpperCase().slice(0, 2) || "HS";
+      const today = new Date().toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+      const cleanEmail = (email || `${name.toLowerCase().replace(/[^a-z0-9]/g, '')}@hynastudio.com`).toLowerCase();
+
+      E.push([initials, name, role || "Staff", dept, cleanEmail, today, "NEW", ctc, mo, 0]);
+      if (typeof HynaDB !== "undefined") {
+        HynaDB.upsertEmployee({
+          initials,
+          name,
+          designation: role || "Staff",
+          department: dept,
+          email: cleanEmail,
+          joined: today,
+          badge: "NEW",
+          ctc,
+          monthly: mo,
+          isPaid: 0
+        });
+      }
+      renderEmployees();
+      closeModal();
+      toast(`Added ${name} to directory`);
+    }
+
+    /* View toggle */
+    $("#emp-tab-tbl").onclick = () => {
+      $("#emp-tab-tbl").classList.add("on");
+      $("#emp-tab-tbl").style.boxShadow = "var(--i)";
+      $("#emp-tab-crd").classList.remove("on");
+      $("#emp-tab-crd").style.boxShadow = "var(--os)";
+      $("#emp-table-wrapper").classList.remove("hide");
+      $("#emp-cards-wrapper").classList.add("hide");
+    };
+    $("#emp-tab-crd").onclick = () => {
+      $("#emp-tab-crd").classList.add("on");
+      $("#emp-tab-crd").style.boxShadow = "var(--i)";
+      $("#emp-tab-tbl").classList.remove("on");
+      $("#emp-tab-tbl").style.boxShadow = "var(--os)";
+      $("#emp-table-wrapper").classList.add("hide");
+      $("#emp-cards-wrapper").classList.remove("hide");
+    };
+
+    /* Attendance */
+    function renderAttendance() {
+      const attDiv = $("#att");
+      const empty = $("#att-empty");
+      const total = E.length;
+
+      $("#att-present-count").textContent = 0;
+      $("#att-absent-count").textContent = total;
+      $("#att-ontime-count").textContent = 0;
+      $("#att-delayed-count").textContent = 0;
+
+      if (total === 0) {
+        attDiv.innerHTML = "";
+        empty.classList.remove("hide");
+      } else {
+        empty.classList.add("hide");
+        attDiv.innerHTML = E.map((e, i) => `
+      <div class="row">
+        <span class="av" style="width:36px;height:36px;font-size:12px">${e[0]}</span>
+        <div class="gr">
+          <div>${e[1]} <span class="tag">ID-${1000 + i}</span></div>
+          <div class="sub">${e[2]} • ${e[3]} (${e[4]})</div>
+        </div>
+        <span class="sub"><i>Not Clocked In Today</i></span>
+        <span class="tag er">✕ ABSENT</span>
+      </div>
+    `).join("");
+      }
+    }
+
+    function updateShiftTime() {
+      const val = $("#shift-time-val").value.trim();
+      $("#shift-policy-tag").textContent = "EXPECTED LOGIN: " + val;
+      toast("Shift login policy updated");
+    }
+
+    /* Payroll */
+    function renderPayroll() {
+      const tbody = $("#pay");
+      const empty = $("#pay-empty");
+      const total = E.length;
+
+      $("#pay-count-tag").textContent = `${total} Staff Member${total === 1 ? '' : 's'}`;
+
+      if (total === 0) {
+        tbody.innerHTML = "";
+        empty.classList.remove("hide");
+        $("#pay-total").textContent = "₹0";
+        $("#pay-disbursed").textContent = "₹0";
+        $("#pay-pending").textContent = "₹0";
+        $("#pay-bonus").textContent = "₹0";
+        $("#pay-disbursed-sub").textContent = "0 cleared";
+        $("#pay-pending-sub").textContent = "0 pending";
+      } else {
+        empty.classList.add("hide");
+        tbody.innerHTML = E.map((e, idx) => `
+      <tr>
+        <td class="nm">${e[1]}<small>${e[4]}<br>${e[3]} • ${e[2]}</small></td>
+        <td>${e[7]}<small class="sub"> / annum</small></td>
+        <td>${e[8]}<small class="sub"> / month</small></td>
+        <td class="sub">₹0 <button class="pill p" onclick="addBonus(${idx})">🎁 Bonus</button></td>
+        <td class="nm">${e[8]}</td>
+        <td>${e[9] ? '<span class="tag ok">✓ PAID</span>' : '<span class="tag wr">◷ PENDING</span>'}</td>
+        <td style="white-space:nowrap;text-align:right">
+          ${e[9] ? `<button class="pill" onclick="togglePay(${idx})">Mark Unpaid</button>` : `<button class="pill ok" onclick="openPayrollSwipe(${idx})">✓ Mark as Paid</button>`}
+          <button class="pill p" onclick="toast('Payslip generated for ${e[1]}')">Slip</button>
+        </td>
+      </tr>
+    `).join("");
+
+        $("#pay-disbursed-sub").textContent = `${E.filter(e => e[9]).length} cleared`;
+        $("#pay-pending-sub").textContent = `${E.filter(e => !e[9]).length} pending`;
+      }
+    }
+
+    function togglePay(idx) {
+      E[idx][9] = E[idx][9] ? 0 : 1;
+      renderPayroll();
+      toast(`Updated disbursement for ${E[idx][1]}`);
+    }
+
+    function addBonus(idx) {
+      const amt = prompt(`Add performance bonus for ${E[idx][1]}:`, "₹5,000");
+      if (amt) toast(`Allocated ${amt} bonus for ${E[idx][1]}`);
+    }
+
+    /* Project Workspace */
+    const T = {
+      Overview: `
+    <div class="grid g5">
+      <div class="card stat"><span class="ic ok">✓</span><small>TASKS COMPLETED</small><b>0 / 0</b></div>
+      <div class="card stat"><span class="ic">▷</span><small>IN PROGRESS</small><b>0 Tasks</b></div>
+      <div class="card stat"><span class="ic er">!</span><small>IMPEDIMENTS</small><b>0 Issues</b></div>
+      <div class="card stat"><span class="ic wr">🔥</span><small>ACTIVE SPRINT</small><b style="font-size:16px">Planning Stage</b></div>
+    </div>
+    <div class="grid g2" style="margin-top:20px">
+      <div class="grid">
+        <div class="card">
+          <div class="hd">
+            <h2>ROADMAP MILESTONES</h2>
+            <span class="tag">Active</span>
+          </div>
+          <div class="sub" style="margin:10px 0" id="milestone-box"><i>No milestones defined yet.</i></div>
+          <div class="field">
+            <input id="ms-input" placeholder="Milestone objective…">
+            <input id="ms-date" type="date" value="2026-11-25" style="flex:none;width:160px">
+            <button class="pill p" onclick="addMilestone()">Add Milestone</button>
+          </div>
+        </div>
+        <div class="card">
+          <h2>RISK REGISTER</h2>
+          <div class="sub" style="margin:10px 0" id="risk-box"><i>No operational risks logged.</i></div>
+          <div class="field">
+            <input id="risk-input" placeholder="Define technical risk or dependency…" style="flex-basis:100%">
+            <select><option>Low Severity</option><option selected>Medium Severity</option><option>High Severity</option></select>
+            <select><option>Low Probability</option><option selected>Medium Probability</option><option>Critical</option></select>
+            <button class="pill p" onclick="addRisk()">Log Risk</button>
+          </div>
+        </div>
+      </div>
+      <div class="card" style="align-self:start">
+        <h2>PROJECT AUDIT LOG</h2>
+        <div class="nm" style="margin-top:12px">HynaStudio Core<small>Project workspace initialized<br>System operational</small></div>
+      </div>
+    </div>
+  `,
+      Backlog: `
+    <div class="card">
+      <div class="sub"><b>ISSUE REGISTRATION</b></div>
+      <div class="field">
+        <input id="issue-text" placeholder="Describe feature, task, or defect…" style="flex:3">
+        <select><option>Task</option><option>Story</option><option>Bug</option></select>
+        <select><option>Medium</option><option>High</option><option>Low</option></select>
+        <button class="pill p" onclick="createIssue()">+ Create Issue</button>
+      </div>
+    </div>
+    <div class="card" style="margin-top:20px">
+      <div id="issue-list">
+        <div class="empty"><b>Backlog is clean</b>Use the issue creator above to log technical work items.</div>
+      </div>
+    </div>
+  `,
+      "Board Views": `
+    <div class="tabs">
+      <button class="pill on" style="box-shadow:var(--i);color:var(--ac)">Scrum Sprints</button>
+      <button class="pill" onclick="toast('Kanban view active')">Kanban Flow</button>
+    </div>
+    <div class="card" style="margin-top:18px">
+      <div class="hd">
+        <div>
+          <h2>Current Sprint <span class="tag wr">Planning</span></h2>
+          <div class="sub">Committed backlog deliverables for current sprint cycle.</div>
+        </div>
+        <div class="top">
+          <button class="pill ok" onclick="toast('Sprint initiated')">▶ Start Sprint</button>
+        </div>
+      </div>
+      <div class="empty">
+        <b>Sprint is empty</b>
+        Pull user stories or tasks from the backlog to commit work.
+      </div>
+    </div>
+  `,
+      "Team Allocations": `
+    <div class="card">
+      <h2>Allocated Engineers &amp; Contributors</h2>
+      <div class="empty">
+        <b>No team members allocated</b>
+        Assign staff from the employee directory to this project workspace.
+      </div>
+    </div>
+  `,
+      Docs: `
+    <div class="card">
+      <div class="hd">
+        <h2>Project Documentation &amp; Architecture</h2>
+        <div class="top">
+          <button class="pill p" onclick="toast('Attach document dialog')">+ Upload Doc</button>
+        </div>
+      </div>
+      <div class="empty">
+        <b>No documents attached</b>
+        Attach design docs, API specs, and technical guidelines here.
+      </div>
+    </div>
+  `
+    };
+
+    if ($("#ptabs") && $("#pbody")) {
+      $("#ptabs").innerHTML = Object.keys(T).map(k => `<button class="pill" data-t="${k}">${k}</button>`).join("");
+      function pt(k) {
+        if (!$("#pbody")) return;
+        $("#pbody").innerHTML = T[k];
+        $$("#ptabs .pill").forEach(b => b.classList.toggle("on", b.dataset.t === k));
+      }
+      $$("#ptabs .pill").forEach(b => b.onclick = () => pt(b.dataset.t));
+      pt("Overview");
+    }
+
+    function addMilestone() {
+      const val = $("#ms-input").value.trim();
+      const d = $("#ms-date").value;
+      if (!val) return;
+      $("#milestone-box").innerHTML = `<div class="row" style="border-radius:18px"><div class="gr"><b>${val}</b></div><span class="tag ok">${d}</span></div>`;
+      $("#ms-input").value = "";
+      toast("Milestone logged");
+    }
+
+    function addRisk() {
+      const val = $("#risk-input").value.trim();
+      if (!val) return;
+      $("#risk-box").innerHTML = `<div class="row" style="border-radius:18px"><div class="gr"><b>${val}</b></div><span class="tag wr">LOGGED</span></div>`;
+      $("#risk-input").value = "";
+      toast("Risk logged to register");
+    }
+
+        // Sync E array with persisted DB on startup
     syncEFromDB();
 
     /* Projects UI State */
@@ -3907,7 +3652,10 @@
             </td>
             <td style="padding:12px 16px;text-align:right;white-space:nowrap" onclick="event.stopPropagation()">
               <button class="pill p" style="padding:5px 11px;font-size:11px" onclick="openProjectDetail('${p.id}')">${isCeo ? 'Manage' : 'Checklist'}</button>
-              ${isCeo ? `<button class="pill" style="padding:5px 9px;font-size:11px" onclick="openNewProjectModal('${p.id}')" title="Edit Project">✎</button>` : ""}
+              ${isCeo ? `
+                <button class="pill" style="padding:5px 9px;font-size:11px" onclick="openNewProjectModal('${p.id}')" title="Edit Project">✎</button>
+                <button class="pill er" style="padding:5px 9px;font-size:11px" onclick="confirmDeleteProject('${p.id}')" title="Delete Project">🗑</button>
+              ` : ""}
             </td>
           </tr>
         `;
@@ -5012,7 +4760,8 @@
 
     // 2. Verify Attendance Swipe Popup
     function openVerifyAttendanceSwipe(empIdx = 0) {
-      const emp = E[empIdx] || ["HS", "Active Employee", "Engineering", "Engineering", "staff@hynastudio.com", "Nov 2026", "CORE", "—", "—", 0];
+      const actor = typeof HynaDB !== "undefined" ? HynaDB.resolveCurrentUser() : null;
+      const emp = E[empIdx] || [actor && actor.initials ? actor.initials : "ME", actor && actor.name ? actor.name : "Employee", "Staff", "Engineering", actor && actor.email ? actor.email : "", "", "CORE", "—", "—", 0];
       const now = new Date();
       const timeStr = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
       const dateStr = now.toLocaleDateString([], { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' });
