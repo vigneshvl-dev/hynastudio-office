@@ -2451,8 +2451,8 @@
           if (!agenta.lead_name) { agenta.lead_name = "Vignesh V.L (Software Engineering)"; changed = true; }
         }
 
-        if (agenta) {
-          DEFAULT_COMPANY_EMPLOYEES.forEach(emp => {
+        if (agenta && db.employees.length) {
+          db.employees.forEach(emp => {
             const isMember = db.project_members.some(pm => pm.project_id === agenta.id && (pm.employee_id === emp.id || pm.employee_email === emp.email));
             if (!isMember) {
               db.project_members.push({
@@ -2460,7 +2460,7 @@
                 project_id: agenta.id,
                 employee_id: emp.id,
                 employee_email: emp.email,
-                role: emp.id === "emp_vignesh" ? "lead" : "member",
+                role: "member",
                 assigned_by: "vigneshvelappan73051@gmail.com",
                 assigned_at: new Date().toISOString()
               });
