@@ -5391,7 +5391,10 @@ Chief Executive Officer | HynaStudio`;
       const leadName = p.lead_name || "Vignesh V.L (Software Engineering)";
       const projectMemberIds = new Set((db.project_members || []).filter(pm => pm.project_id === p.id).map(pm => pm.employee_id));
       const allocatedEmps = db.employees.filter(e => projectMemberIds.has(e.id) || (p.lead_id && e.id === p.lead_id));
-      const displayTeam = allocatedEmps.length ? allocatedEmps : db.employees;
+      let displayTeam = allocatedEmps.length ? allocatedEmps : db.employees;
+      if ((!displayTeam || !displayTeam.length) && (p.id === "proj_agenta" || p.key === "AGENTA")) {
+        displayTeam = DEFAULT_AGENTA_TEAM;
+      }
 
       let tabContentHtml = "";
 
