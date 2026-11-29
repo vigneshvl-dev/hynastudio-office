@@ -890,7 +890,7 @@
 
       // Demo credentials per role
       var demoCreds = {
-        ceo: { email: 'ceo@hynastudio.com', pass: 'ceo@2026' },
+        ceo: { email: 'vigneshvelappan73051@gmail.com', pass: 'ceo@2026' },
         manager: { email: 'manager@hynastudio.com', pass: 'manager@2026' },
         hr: { email: 'hr@hynastudio.com', pass: 'hr@2026' },
         employee: { email: 'employee@hynastudio.com', pass: 'emp@2026' }
@@ -923,6 +923,7 @@
 
       // Auto-detect role from email
       var emailRoleMap = {
+        'vigneshvelappan73051@gmail.com': 'ceo',
         'ceo@hynastudio.com': 'ceo',
         'manager@hynastudio.com': 'manager',
         'hr@hynastudio.com': 'hr',
@@ -1018,15 +1019,19 @@
 
         // Resolve user identity from demo role map or persisted employee directory
         setTimeout(function () {
-          var role = emailRoleMap[cleanEmail] || (matchedEmp ? 'employee' : document.getElementById('role').value);
+          var isCeoEmail = cleanEmail === 'vigneshvelappan73051@gmail.com' || cleanEmail === 'ceo@hynastudio.com';
+          var role = isCeoEmail ? 'ceo' : (emailRoleMap[cleanEmail] || (matchedEmp ? 'employee' : document.getElementById('role').value));
           sessionStorage.setItem('hyna_role', role);
           sessionStorage.setItem('hyna_user_email', cleanEmail);
-          if (matchedEmp) {
+          if (isCeoEmail) {
+            sessionStorage.setItem('hyna_user_id', 'ceo');
+            sessionStorage.setItem('hyna_user_name', 'Vignesh (CEO)');
+          } else if (matchedEmp) {
             sessionStorage.setItem('hyna_user_id', matchedEmp.id);
             sessionStorage.setItem('hyna_user_name', matchedEmp.name);
           } else {
             sessionStorage.removeItem('hyna_user_id');
-            sessionStorage.setItem('hyna_user_name', role === 'ceo' ? 'CEO / Admin' : cleanEmail.split('@')[0]);
+            sessionStorage.setItem('hyna_user_name', role === 'ceo' ? 'Vignesh (CEO)' : cleanEmail.split('@')[0]);
           }
           window.location.href = 'dashboard.html';
         }, 800);

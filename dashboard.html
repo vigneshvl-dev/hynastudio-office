@@ -1658,7 +1658,7 @@
             <div class="top">
               <button class="pill on" id="emp-tab-tbl">Table View</button>
               <button class="pill" id="emp-tab-crd">Card View</button>
-              <button class="pill p" onclick="openAddEmpModal()">+ Add Employee</button>
+              <button class="pill p" id="btn-add-employee" onclick="openAddEmpModal()">+ Add Employee</button>
             </div>
           </div>
 
@@ -1887,11 +1887,13 @@
     const $$ = s => document.querySelectorAll(s);
 
     // Role-based access
-    const userRole = sessionStorage.getItem('hyna_role') || 'employee';
+    const storedUserEmail = (sessionStorage.getItem('hyna_user_email') || '').trim().toLowerCase();
+    const isCeoUser = storedUserEmail === 'vigneshvelappan73051@gmail.com' || storedUserEmail === 'ceo@hynastudio.com' || sessionStorage.getItem('hyna_role') === 'ceo';
+    const userRole = isCeoUser ? 'ceo' : (sessionStorage.getItem('hyna_role') || 'employee');
     const roleBadgeMap = { ceo: 'CEO', manager: 'MANAGER', hr: 'HR ADMIN', employee: 'EMPLOYEE' };
 
     // Nav items visible to non-CEO roles
-    const limitedNav = ['dashboard', 'projects', 'attendance', 'leaves', 'helpdesk', 'announcements'];
+    const limitedNav = ['dashboard', 'projects', 'employees', 'attendance', 'leaves', 'helpdesk', 'announcements'];
 
     // Real navigation definitions
     const allNav = [
@@ -1916,9 +1918,18 @@
 
     // Update badge text and footer role label
     const badgeEl = document.querySelector('.badge');
-    if (badgeEl) badgeEl.innerHTML = '● ' + (roleBadgeMap[userRole] || 'EMPLOYEE');
+    if (badgeEl) badgeEl.innerHTML = '● ' + (isCeoUser ? 'CEO' : (roleBadgeMap[userRole] || 'EMPLOYEE'));
     const sideRoleEl = document.getElementById('side-role-label');
-    if (sideRoleEl) sideRoleEl.textContent = userRole === 'ceo' ? 'Office of the CEO' : 'Staff Portal • ' + (roleBadgeMap[userRole] || 'Employee');
+    if (sideRoleEl) sideRoleEl.textContent = isCeoUser ? 'Office of the CEO' : 'Staff Portal • ' + (roleBadgeMap[userRole] || 'Employee');
+    const sideNmEl = document.querySelector('.side-footer .nm');
+    if (sideNmEl) {
+      if (isCeoUser) {
+        sideNmEl.innerHTML = `Vignesh <small id="side-role-label" style="font-size:10px;color:var(--ac);font-weight:700">Office of the CEO</small>`;
+      } else {
+        const actorName = sessionStorage.getItem('hyna_user_name') || 'Staff Member';
+        sideNmEl.innerHTML = `${esc(actorName)} <small id="side-role-label" style="font-size:10px;color:var(--mu);font-weight:700">Staff Portal • ${roleBadgeMap[userRole] || 'Employee'}</small>`;
+      }
+    }
 
 /* ============================================================
        Hyna Management – Persistent DB, Project Assignment,
@@ -2038,17 +2049,22 @@
       },
 
       resolveCurrentUser() {
-        const role = sessionStorage.getItem("hyna_role") || "employee";
         const email = (sessionStorage.getItem("hyna_user_email") || "").trim().toLowerCase();
+        const storedRole = sessionStorage.getItem("hyna_role") || "employee";
         const storedId = sessionStorage.getItem("hyna_user_id") || "";
         const storedName = sessionStorage.getItem("hyna_user_name") || "";
 
-        if (role === "ceo") {
+        const isCeo = storedRole === "ceo" ||
+                      email === "vigneshvelappan73051@gmail.com" ||
+                      email === "ceo@hynastudio.com" ||
+                      storedId === "ceo";
+
+        if (isCeo) {
           return {
             id: "ceo",
             role: "ceo",
-            email: email || "ceo@hynastudio.com",
-            name: storedName || "CEO / Admin"
+            email: email || "vigneshvelappan73051@gmail.com",
+            name: (email === "vigneshvelappan73051@gmail.com" ? "Vignesh (CEO)" : (storedName || "CEO / Admin"))
           };
         }
 
@@ -2061,7 +2077,7 @@
         if (match) {
           return {
             id: match.id,
-            role,
+            role: "employee",
             email: match.email,
             name: match.name,
             initials: match.initials
@@ -2069,20 +2085,22 @@
         }
 
         return {
-          id: storedId || ("guest_" + (email || role)),
-          role,
-          email: email || `${role}@hynastudio.com`,
-          name: storedName || (roleBadgeMap[role] || "Employee")
+          id: storedId || ("guest_" + (email || storedRole)),
+          role: "employee",
+          email: email || "employee@hynastudio.com",
+          name: storedName || "Employee"
         };
       },
 
       isAdmin(actor) {
-        return actor && actor.role === "ceo";
+        if (!actor) return false;
+        const em = (actor.email || "").trim().toLowerCase();
+        return actor.role === "ceo" || em === "vigneshvelappan73051@gmail.com" || em === "ceo@hynastudio.com" || actor.id === "ceo";
       },
 
       assertAdmin(actor) {
         if (!this.isAdmin(actor)) {
-          throw new Error("Permission denied: CEO/Admin authorization required.");
+          throw new Error("Permission denied: CEO / Super Admin authorization required.");
         }
       },
 
@@ -3375,10 +3393,18 @@
       }
     }
 
-        function renderEmployees() {
+    function renderEmployees() {
       const activeCount = E.length;
       const empCountEl = $("#emp-active-count"); if (empCountEl) empCountEl.textContent = activeCount;
       const statHeadEl = $("#stat-headcount"); if (statHeadEl) statHeadEl.textContent = activeCount;
+
+      const actor = typeof HynaDB !== "undefined" ? HynaDB.resolveCurrentUser() : null;
+      const isCeo = HynaDB.isAdmin(actor);
+
+      const addEmpBtn = $("#btn-add-employee") || document.querySelector("#v-employees .top .pill.p");
+      if (addEmpBtn) {
+        addEmpBtn.style.display = isCeo ? "" : "none";
+      }
 
       const depts = new Set(E.map(e => e[3]));
       const statDivEl = $("#stat-div"); if (statDivEl) statDivEl.textContent = `${depts.size} Division${depts.size === 1 ? '' : 's'}`;
@@ -3394,7 +3420,7 @@
         cardWrapper.innerHTML = `
       <div class="card empty" style="grid-column: 1 / -1">
         <b>Staff directory is currently empty</b>
-        Click "+ Add Employee" to register members.
+        ${isCeo ? 'Click "+ Add Employee" to register members.' : 'Only CEO / Super Admin can register new employees.'}
       </div>
     `;
       } else {
@@ -3408,25 +3434,29 @@
           const inviteBtnLabel = hasInvited ? "✉ Re-invite" : "✉ Invite";
           const inviteBtnStyle = hasInvited ? "background:rgba(16,185,129,0.12);color:#059669;border-color:rgba(16,185,129,0.3)" : "background:rgba(109,77,224,0.1);color:var(--ac);border-color:rgba(109,77,224,0.25)";
 
+          const actionHtml = isCeo
+            ? `<button class="pill" style="padding:4px 9px;font-size:11px;font-weight:700;${inviteBtnStyle}" onclick="inviteEmployee('${esc(e[4])}', '${esc(e[1])}')">${inviteBtnLabel}</button>
+               <button class="pill p" onclick="toast('Personnel record: ${esc(e[1])}')">Details</button>
+               <button class="pill er" onclick="deleteEmp(${idx})">Remove</button>`
+            : `<button class="pill p" onclick="toast('Personnel record: ${esc(e[1])}')">Details</button>`;
+
           return `
             <tr>
               <td>
                 <div class="top" style="gap:10px">
-                  <div class="nm">${e[1]} ${e[6] ? `<span class="tag">${e[6]}</span>` : ""}<small>${e[2]}</small></div>
+                  <div class="nm">${esc(e[1])} ${e[6] ? `<span class="tag">${esc(e[6])}</span>` : ""}<small>${esc(e[2])}</small></div>
                 </div>
               </td>
-              <td>${e[3]}</td>
-              <td class="sub">${e[4]}</td>
+              <td>${esc(e[3])}</td>
+              <td class="sub">${esc(e[4])}</td>
               <td>
                 <span class="tag ok">ACTIVE</span>
                 ${hasInvited ? '<span class="tag ok" style="font-size:10px;margin-left:4px" title="Invitation sent with temporary password">INVITED</span>' : ''}
               </td>
-              <td class="sub">${e[5]}</td>
+              <td class="sub">${esc(e[5])}</td>
               <td>HynaStudio</td>
               <td style="white-space:nowrap;text-align:right">
-                <button class="pill" style="padding:4px 9px;font-size:11px;font-weight:700;${inviteBtnStyle}" onclick="inviteEmployee('${esc(e[4])}', '${esc(e[1])}')">${inviteBtnLabel}</button>
-                <button class="pill p" onclick="toast('Personnel record: ${e[1]}')">Details</button>
-                <button class="pill er" onclick="deleteEmp(${idx})">Remove</button>
+                ${actionHtml}
               </td>
             </tr>
           `;
@@ -3437,19 +3467,23 @@
           const hasInvited = empObj && (empObj.has_temporary_password || empObj.temp_password || empObj.invite_sent_at);
           const inviteBtnLabel = hasInvited ? "✉ Re-invite" : "✉ Invite";
 
+          const cardActionHtml = isCeo
+            ? `<button class="pill p" style="padding:4px 8px;font-size:11px" onclick="inviteEmployee('${esc(e[4])}', '${esc(e[1])}')">${inviteBtnLabel}</button>
+               <button class="pill" style="padding:4px 8px;font-size:11px" onclick="toast('Viewing ${esc(e[1])}')">View</button>
+               <button class="pill er" style="padding:4px 8px;font-size:11px" onclick="deleteEmp(${idx})">Del</button>`
+            : `<button class="pill" style="padding:4px 8px;font-size:11px" onclick="toast('Viewing ${esc(e[1])}')">View</button>`;
+
           return `
             <div class="card stat">
-              <div class="nm">${e[1]}</div>
-              <small>${e[2]}</small>
-              <div class="sub" style="margin:8px 0">${e[3]}</div>
+              <div class="nm">${esc(e[1])}</div>
+              <small>${esc(e[2])}</small>
+              <div class="sub" style="margin:8px 0">${esc(e[3])}</div>
               <div style="display:flex;gap:4px;align-items:center">
                 <span class="tag ok">ACTIVE</span>
                 ${hasInvited ? '<span class="tag ok" style="font-size:10px">INVITED</span>' : ''}
               </div>
               <div style="margin-top:14px;display:flex;gap:6px;flex-wrap:wrap">
-                <button class="pill p" style="padding:4px 8px;font-size:11px" onclick="inviteEmployee('${esc(e[4])}', '${esc(e[1])}')">${inviteBtnLabel}</button>
-                <button class="pill" style="padding:4px 8px;font-size:11px" onclick="toast('Viewing ${e[1]}')">View</button>
-                <button class="pill er" style="padding:4px 8px;font-size:11px" onclick="deleteEmp(${idx})">Del</button>
+                ${cardActionHtml}
               </div>
             </div>
           `;
@@ -3462,6 +3496,11 @@
 
     function inviteEmployee(email, name) {
       try {
+        const actor = typeof HynaDB !== "undefined" ? HynaDB.resolveCurrentUser() : null;
+        if (!HynaDB.isAdmin(actor)) {
+          toast("Access Denied: Only CEO / Super Admin can send employee invitations");
+          return;
+        }
         if (typeof HynaDB === "undefined") return;
         const res = HynaDB.sendEmployeeInvitation(email);
         renderEmployees();
@@ -3510,6 +3549,11 @@
     }
 
     function deleteEmp(idx) {
+      const actor = typeof HynaDB !== "undefined" ? HynaDB.resolveCurrentUser() : null;
+      if (!HynaDB.isAdmin(actor)) {
+        toast("Access Denied: Only CEO / Super Admin can remove employees");
+        return;
+      }
       if (confirm(`Remove ${E[idx][1]} from the directory?`)) {
         const name = E[idx][1];
         const email = E[idx][4];
@@ -3524,6 +3568,11 @@
     }
 
     function openAddEmpModal() {
+      const actor = typeof HynaDB !== "undefined" ? HynaDB.resolveCurrentUser() : null;
+      if (!HynaDB.isAdmin(actor)) {
+        toast("Access Denied: Only CEO / Super Admin can add employees");
+        return;
+      }
       $("#modal-box").innerHTML = `
     <div class="hd"><h2>Add Team Member</h2><button class="pill" onclick="closeModal()">✕</button></div>
     <div class="field"><input id="ne-name" placeholder="Full Name"></div>
@@ -3543,6 +3592,11 @@
     }
 
     function addEmployee() {
+      const actor = typeof HynaDB !== "undefined" ? HynaDB.resolveCurrentUser() : null;
+      if (!HynaDB.isAdmin(actor)) {
+        toast("Access Denied: Only CEO / Super Admin can add employees");
+        return;
+      }
       const name = $("#ne-name").value.trim();
       const role = $("#ne-role").value.trim();
       const dept = $("#ne-dept").value.trim() || "Operations";
