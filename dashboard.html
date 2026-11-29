@@ -1409,6 +1409,23 @@
       background: rgba(109, 77, 224, 0.06);
     }
 
+    .proj-lead-badge {
+      display: none;
+      margin-left: auto;
+      font-size: 9px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(109, 77, 224, 0.14);
+      color: var(--ac);
+      letter-spacing: .04em;
+      flex-shrink: 0;
+    }
+
+    .proj-member-chip.selected .proj-lead-badge {
+      display: inline-block;
+    }
+
     .proj-checklist-item {
       display: flex;
       align-items: center;
@@ -1609,7 +1626,7 @@
                       <th style="padding:14px 16px;text-align:left;font-size:11px;font-weight:700;letter-spacing:.06em;color:var(--mu)">PROGRESS</th>
                       <th style="padding:14px 16px;text-align:left;font-size:11px;font-weight:700;letter-spacing:.06em;color:var(--mu)">MODULES</th>
                       <th style="padding:14px 16px;text-align:left;font-size:11px;font-weight:700;letter-spacing:.06em;color:var(--mu)">STATUS</th>
-                      <th style="padding:14px 16px;text-align:left;font-size:11px;font-weight:700;letter-spacing:.06em;color:var(--mu)">PEOPLE</th>
+                      <th style="padding:14px 16px;text-align:left;font-size:11px;font-weight:700;letter-spacing:.06em;color:var(--mu)">PROJECT LEAD</th>
                       <th style="padding:14px 16px;text-align:left;font-size:11px;font-weight:700;letter-spacing:.06em;color:var(--mu)">PRIORITY</th>
                       <th id="proj-th-action" style="padding:14px 16px;text-align:right;font-size:11px;font-weight:700;letter-spacing:.06em;color:var(--mu)">ACTION</th>
                     </tr>
@@ -2142,9 +2159,11 @@
             ? p.completed_modules
             : actorModules.filter(m => db.module_assignments.some(a => a.module_id === m.id && a.employee_id === actor.id && a.is_completed)).length;
 
+          const lead = (p.lead_id && members.find(m => m.id === p.lead_id)) || members[0] || null;
           return {
             ...p,
             members,
+            lead,
             total_modules: allModules.length,
             completed_modules: p.completed_modules || 0,
             actor_total_modules: actorModules.length,
@@ -2210,8 +2229,11 @@
           ? db.xp_transactions.filter(t => t.project_id === projectId).reduce((s, t) => s + t.amount, 0)
           : this.computeXP(db, actor.id, projectId);
 
+        const lead = (project.lead_id && members.find(m => m.id === project.lead_id)) || members[0] || null;
+
         return {
           project: { ...project },
+          lead,
           members,
           modules,
           memberStats,
@@ -2270,6 +2292,14 @@
         const projectId = uid("p");
         const priorityColor = payload.priority === "High" ? "#ef4444" : payload.priority === "Medium" ? "#f59e0b" : "#3b82f6";
 
+        const uniqueMembers = Array.from(new Set(payload.memberIds || (payload.leadId ? [payload.leadId] : [])));
+        const validLeadId = payload.leadId && db.employees.some(e => e.id === payload.leadId)
+          ? payload.leadId
+          : (uniqueMembers.find(id => db.employees.some(e => e.id === id)) || null);
+        if (validLeadId && !uniqueMembers.includes(validLeadId)) {
+          uniqueMembers.unshift(validLeadId);
+        }
+
         const project = {
           id: projectId,
           name: payload.name,
@@ -2283,6 +2313,7 @@
           status: payload.status || "Active",
           priority: payload.priority || "Medium",
           priorityColor,
+          lead_id: validLeadId,
           progress: 0,
           total_modules: 0,
           completed_modules: 0,
@@ -2293,13 +2324,13 @@
         };
         db.projects.unshift(project);
 
-        const uniqueMembers = Array.from(new Set(payload.memberIds || []));
         uniqueMembers.forEach(empId => {
           if (db.employees.some(e => e.id === empId)) {
             db.project_members.push({
               id: uid("pm"),
               project_id: projectId,
               employee_id: empId,
+              role: empId === validLeadId ? "lead" : "member",
               assigned_by: actor.email,
               assigned_at: now
             });
@@ -2357,25 +2388,44 @@
         project.priorityColor = project.priority === "High" ? "#ef4444" : project.priority === "Medium" ? "#f59e0b" : "#3b82f6";
         project.updated_at = now;
 
-        const nextMemberIds = new Set((payload.memberIds || []).filter(id => db.employees.some(e => e.id === id)));
-        const existingMemberIds = new Set(db.project_members.filter(pm => pm.project_id === projectId).map(pm => pm.employee_id));
+        const requestedLeadId = payload.leadId !== undefined
+          ? (payload.leadId || null)
+          : ((payload.memberIds || [])[0] || null);
+        const validLeadId = requestedLeadId && db.employees.some(e => e.id === requestedLeadId) ? requestedLeadId : null;
+        const prevLeadId = project.lead_id || null;
+        project.lead_id = validLeadId;
 
-        // Remove unselected members and their module assignments in this project
-        db.project_members = db.project_members.filter(pm => !(pm.project_id === projectId && !nextMemberIds.has(pm.employee_id)));
-        db.module_assignments = db.module_assignments.filter(ma => !(ma.project_id === projectId && !nextMemberIds.has(ma.employee_id)));
+        const removedIds = new Set();
+        db.project_members = db.project_members.filter(pm => {
+          if (pm.project_id !== projectId) return true;
+          const isOldLead = (prevLeadId && pm.employee_id === prevLeadId) || pm.role === "lead" || !pm.role;
+          if (isOldLead && pm.employee_id !== validLeadId) {
+            removedIds.add(pm.employee_id);
+            return false;
+          }
+          return true;
+        });
+        if (removedIds.size > 0) {
+          db.module_assignments = db.module_assignments.filter(
+            ma => !(ma.project_id === projectId && removedIds.has(ma.employee_id))
+          );
+        }
 
-        // Add newly selected members
-        nextMemberIds.forEach(empId => {
-          if (!existingMemberIds.has(empId)) {
+        if (validLeadId) {
+          const existingPm = db.project_members.find(pm => pm.project_id === projectId && pm.employee_id === validLeadId);
+          if (existingPm) {
+            existingPm.role = "lead";
+          } else {
             db.project_members.push({
               id: uid("pm"),
               project_id: projectId,
-              employee_id: empId,
+              employee_id: validLeadId,
+              role: "lead",
               assigned_by: actor.email,
               assigned_at: now
             });
           }
-        });
+        }
 
         this.recalculateProjectProgressInDB(db, projectId);
         this.save(db);
@@ -2698,80 +2748,6 @@
               <span class="sub">All clear</span>
             </div>
           </div>
-
-          <div class="grid g2" style="margin-top:20px">
-            <div class="grid">
-              <!-- Strategic Decisions & Approvals -->
-              <div class="card">
-                <div class="hd">
-                  <div>
-                    <h2>Executive Decision Queue</h2>
-                    <div class="sub">Matters requiring Chief Executive Officer sign-off and authorization</div>
-                  </div>
-                  <span class="tag ok">0 PENDING</span>
-                </div>
-                <div id="ceo-decision-list" style="margin-top:12px">
-                  <div class="empty"><b>Queue is empty</b>No executive authorization requests currently pending.</div>
-                </div>
-              </div>
-
-              <!-- Bulletins & Directives -->
-              <div class="card">
-                <div class="hd">
-                  <div>
-                    <h2>CEO Directives &amp; Enterprise Vision</h2>
-                    <div class="sub">Official executive releases, company missions, and corporate guidelines</div>
-                  </div>
-                  <button class="pill p" onclick="openExecutiveDirectiveModal()">+ Issue Directive</button>
-                </div>
-                <div id="bulletin-list">
-                  <div class="empty" id="bulletin-empty">
-                    <b>No active bulletins</b>
-                    Publish directives and announcements to the entire team using "+ Issue Directive" or "Global Broadcast".
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div class="grid" style="align-content:start">
-              <div class="card">
-                <div class="hd">
-                  <h2>Division Performance</h2>
-                  <button class="pill" onclick="toast('Division metrics synchronized')">Audit</button>
-                </div>
-                <div style="display:flex;flex-direction:column;gap:12px;margin-top:10px">
-                  <div>
-                    <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:700;margin-bottom:5px">
-                      <span>Engineering &amp; Platform</span>
-                      <span class="ok">Active</span>
-                    </div>
-                    <div style="width:100%;height:6px;background:#e5e7eb;border-radius:999px;overflow:hidden">
-                      <div style="width:100%;height:100%;background:var(--ok)"></div>
-                    </div>
-                  </div>
-                  <div>
-                    <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:700;margin-bottom:5px">
-                      <span>Operations &amp; Finance</span>
-                      <span class="ok">Active</span>
-                    </div>
-                    <div style="width:100%;height:6px;background:#e5e7eb;border-radius:999px;overflow:hidden">
-                      <div style="width:100%;height:100%;background:var(--ac)"></div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <div class="card">
-                <div class="hd">
-                  <h2>CEO Schedule &amp; Key Milestones</h2>
-                  <span class="tag">TODAY</span>
-                </div>
-                <div style="margin-top:10px">
-                  <div class="empty"><b>No meetings scheduled</b>Connect calendar or add milestones in project workspaces.</div>
-                </div>
-              </div>
-            </div>
-          </div>
         `;
       } else {
         // Employee Dashboard: Personal Work Overview, Attendance Check-in, CEO Directives, Leave Balance
@@ -3039,7 +3015,8 @@
     <span class="sub" style="float:right">${now}</span>
     <div class="nm" style="margin-top:8px">${title}<small>By HynaStudio Admin</small></div>
   `;
-      $("#bulletin-list").prepend(row);
+      const bl = $("#bulletin-list");
+      if (bl) bl.prepend(row);
       closeModal();
       toast("Bulletin published");
     }
@@ -3133,6 +3110,7 @@
           HynaDB.removeEmployeeByEmail(email);
         }
         renderEmployees();
+        if (typeof renderProjectsSection === "function") renderProjectsSection();
         toast(`Removed ${name}`);
       }
     }
@@ -3184,8 +3162,10 @@
           monthly: mo,
           isPaid: 0
         });
+        syncEFromDB();
       }
       renderEmployees();
+      if (typeof renderProjectsSection === "function") renderProjectsSection();
       closeModal();
       toast(`Added ${name} to directory`);
     }
@@ -3597,10 +3577,14 @@
         const modDone = isCeo ? (p.completed_modules || 0) : (p.actor_completed_modules || 0);
         const modTotal = isCeo ? (p.total_modules || 0) : (p.actor_total_modules || 0);
         const pct = p.progress || 0;
-        const memberAvatars = (p.members || []).length
-          ? p.members.slice(0, 4).map((m, idx) => `
-              <div title="${esc(m.name)}" style="width:24px;height:24px;border-radius:50%;background:${m.avatarBg};color:${m.avatarColor};font-size:10px;font-weight:700;display:grid;place-items:center;border:1.5px solid #fff;${idx > 0 ? 'margin-left:-6px;' : ''}">${esc(m.initials)}</div>
-            `).join("") + (p.members.length > 4 ? `<span class="sub" style="margin-left:4px;font-size:11px">+${p.members.length - 4}</span>` : "")
+        const leadMember = p.lead || (p.members || [])[0] || null;
+        const extraMembers = (p.members || []).filter(m => !leadMember || m.id !== leadMember.id);
+        const leadDisplay = leadMember
+          ? `<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
+               <span style="font-size:12px;font-weight:700;color:var(--tx)">${esc(leadMember.name)}</span>
+               <span class="tag ok" style="font-size:10px;padding:2px 6px">LEAD</span>
+               ${extraMembers.length > 0 ? `<span class="sub" style="font-size:11px">+${extraMembers.length}</span>` : ""}
+             </div>`
           : `<span class="sub" style="font-size:11px">Unassigned</span>`;
 
         return `
@@ -3629,7 +3613,7 @@
               <span style="font-size:11px;font-weight:700;padding:4px 10px;border-radius:6px;display:inline-block;${getStatusBadgeStyle(p.status)}">${p.status === "Completed" ? "✓ Completed" : esc(p.status)}</span>
             </td>
             <td style="padding:12px 16px">
-              <div style="display:flex;align-items:center">${memberAvatars}</div>
+              <div style="display:flex;align-items:center">${leadDisplay}</div>
             </td>
             <td style="padding:12px 16px">
               <div style="display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:var(--tx)">
@@ -3684,10 +3668,10 @@
                 <div class="proj-progress-track"><div class="proj-progress-fill ${pct === 100 ? 'done' : ''}" style="width:${pct}%"></div></div>
               </div>
               <div style="display:flex;align-items:center;justify-content:space-between;padding-top:6px;border-top:1px solid var(--border)">
-                <div style="display:flex;align-items:center">
-                  ${(p.members || []).slice(0, 4).map((m, idx) => `
-                    <div title="${esc(m.name)}" style="width:24px;height:24px;border-radius:50%;background:${m.avatarBg};color:${m.avatarColor};font-size:10px;font-weight:700;display:grid;place-items:center;border:1.5px solid #fff;${idx > 0 ? 'margin-left:-6px;' : ''}">${esc(m.initials)}</div>
-                  `).join("") || '<span class="sub" style="font-size:11px">No members</span>'}
+                <div style="display:flex;align-items:center;gap:6px">
+                  ${(p.lead || (p.members && p.members[0]))
+                    ? `<span style="font-size:12px;font-weight:700;color:var(--tx)">${esc((p.lead || p.members[0]).name)}</span><span class="tag ok" style="font-size:9px;padding:2px 6px">LEAD</span>`
+                    : '<span class="sub" style="font-size:11px">No project lead</span>'}
                 </div>
                 <button class="pill p" style="padding:5px 12px;font-size:11px">${isCeo ? 'Manage Modules →' : 'Open Checklist →'}</button>
               </div>
@@ -3751,6 +3735,8 @@
       const isDone = p.status === "Completed" && (p.total_modules || 0) > 0;
 
       if (isCeo) {
+        const leadId = p.lead_id || (detail.lead && detail.lead.id) || null;
+        const leadName = (detail.lead && detail.lead.name) || ((detail.members && detail.members[0] && detail.members[0].name) || "Unassigned");
         const pendingMods = (p.total_modules || 0) - (p.completed_modules || 0);
         const membersChecklistHtml = detail.members.length
           ? detail.members.map(m => `
@@ -3759,7 +3745,7 @@
                 <span>${esc(m.name)}</span>
               </label>
             `).join("")
-          : `<span class="sub">No project members assigned yet. Click "✎ Edit Project / Members" to assign members first.</span>`;
+          : `<span class="sub">No project lead assigned yet. Click "✎ Edit Project &amp; Lead" to assign one first.</span>`;
 
         const modulesHtml = detail.modules.length
           ? detail.modules.map((m, idx) => {
@@ -3804,8 +3790,7 @@
               <tr>
                 <td>
                   <div style="display:flex;align-items:center;gap:8px">
-                    <span class="av" style="width:30px;height:30px;font-size:11px;background:${ms.employee.avatarBg};color:${ms.employee.avatarColor}">${esc(ms.employee.initials)}</span>
-                    <div class="nm">${esc(ms.employee.name)}<small>${esc(ms.employee.email)}</small></div>
+                    <div class="nm">${esc(ms.employee.name)} ${ms.employee.id === leadId ? '<span class="tag ok" style="font-size:10px;padding:1px 6px">LEAD</span>' : ''}<small>${esc(ms.employee.email)}</small></div>
                   </div>
                 </td>
                 <td style="font-weight:700">${ms.assigned}</td>
@@ -3834,11 +3819,11 @@
                   <span style="font-size:11px;font-weight:700;padding:4px 10px;border-radius:6px;${getStatusBadgeStyle(p.status)}">${isDone ? '✓ Project Completed' : esc(p.status)}</span>
                   <span class="tag">${esc(p.priority)} Priority</span>
                 </div>
-                <div class="sub">${esc(p.description || "No description provided")} • Start: ${esc(p.start || "—")} • Deadline: ${esc(p.deadline || "—")} • Budget: ${esc(p.amount || "—")}</div>
+                <div class="sub">${esc(p.description || "No description provided")} • Project Lead: ${esc(leadName)} • Start: ${esc(p.start || "—")} • Deadline: ${esc(p.deadline || "—")} • Budget: ${esc(p.amount || "—")}</div>
               </div>
             </div>
             <div class="top">
-              <button class="pill p" onclick="openNewProjectModal('${p.id}')">✎ Edit Project &amp; Members</button>
+              <button class="pill p" onclick="openNewProjectModal('${p.id}')">✎ Edit Project &amp; Lead</button>
               <button class="pill er" onclick="confirmDeleteProject('${p.id}')">Delete Project</button>
             </div>
           </div>
@@ -4212,32 +4197,68 @@
     }
 
     function renderModalMemberPicker(selectedIds) {
-      const db = HynaDB.load();
+      let db = HynaDB.load();
+      if (db.employees.length === 0 && Array.isArray(E) && E.length > 0) {
+        E.forEach(e => {
+          HynaDB.upsertEmployee({
+            initials: e[0],
+            name: e[1],
+            designation: e[2],
+            department: e[3],
+            email: e[4],
+            joined: e[5],
+            badge: e[6],
+            ctc: e[7],
+            monthly: e[8],
+            isPaid: e[9]
+          });
+        });
+        db = HynaDB.load();
+      }
       const box = $("#np-members-picker");
       if (!box) return;
-      const selSet = new Set(selectedIds || []);
+      const selectedLeadId = Array.isArray(selectedIds) ? (selectedIds[0] || null) : (selectedIds || null);
       if (db.employees.length === 0) {
-        box.innerHTML = `<div class="sub">No employees in directory yet. Use "+ Quick Add Employee" below.</div>`;
+        box.innerHTML = `<div class="sub">No employees in directory yet. <button type="button" class="pill p" style="padding:3px 10px;font-size:11px;margin-left:6px" onclick="closeModal(); go('employees', 'Employees')">+ Add Employee First</button></div>`;
         return;
       }
       box.innerHTML = db.employees.map(emp => `
-        <label class="proj-member-chip ${selSet.has(emp.id) ? 'selected' : ''}">
-          <input type="checkbox" class="np-member-cb" value="${esc(emp.id)}" ${selSet.has(emp.id) ? 'checked' : ''} onchange="onModalMemberSelectionChange()">
-          <span style="width:22px;height:22px;border-radius:50%;background:${emp.avatarBg};color:${emp.avatarColor};font-size:10px;font-weight:700;display:grid;place-items:center;flex-shrink:0">${esc(emp.initials)}</span>
-          <span style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">
-            <b>${esc(emp.name)}</b><br><small class="sub" style="font-size:10px">${esc(emp.email)}</small>
+        <label class="proj-member-chip ${selectedLeadId === emp.id ? 'selected' : ''}">
+          <input type="radio" name="np-project-lead" class="np-member-cb" value="${esc(emp.id)}" ${selectedLeadId === emp.id ? 'checked' : ''} onchange="onModalMemberSelectionChange()" style="accent-color:var(--ac);margin:0;flex-shrink:0">
+          <span style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1">
+            <b>${esc(emp.name)}</b><br><small class="sub" style="font-size:10px">${esc(emp.designation || 'Staff')} · ${esc(emp.email)}</small>
           </span>
+          <span class="proj-lead-badge">LEAD</span>
         </label>
       `).join("");
     }
 
+    function getSelectedModalLeadId() {
+      const checked = document.querySelector(".np-member-cb:checked");
+      return checked ? checked.value : null;
+    }
+
     function getSelectedModalMemberIds() {
-      return Array.from(document.querySelectorAll(".np-member-cb:checked")).map(cb => cb.value);
+      const leadId = getSelectedModalLeadId();
+      return leadId ? [leadId] : [];
+    }
+
+    function clearModalLeadSelection() {
+      document.querySelectorAll(".np-member-cb").forEach(cb => {
+        cb.checked = false;
+      });
+      onModalMemberSelectionChange();
     }
 
     function onModalMemberSelectionChange() {
+      const selectedId = getSelectedModalLeadId();
       document.querySelectorAll(".np-member-cb").forEach(cb => {
         cb.closest(".proj-member-chip").classList.toggle("selected", cb.checked);
+      });
+      const clearBtn = $("#np-clear-lead-btn");
+      if (clearBtn) clearBtn.classList.toggle("hide", !selectedId);
+      modalModuleDrafts.forEach(m => {
+        m.assigneeIds = selectedId ? [selectedId] : [];
       });
       renderModalModuleDrafts();
     }
@@ -4277,7 +4298,7 @@
                     </label>
                   `;
                 }).join("")
-              : `<span class="sub" style="font-size:11px">Select project members above first</span>`}
+              : `<span class="sub" style="font-size:11px">Select a project lead above first</span>`}
           </div>
         </div>
       `).join("");
@@ -4314,33 +4335,6 @@
       if (!checked) modalModuleDrafts[idx].assigneeIds = list.filter(id => id !== empId);
     }
 
-    function quickAddMemberInsideProjectModal() {
-      const name = ($("#np-quick-emp-name").value || "").trim();
-      const email = ($("#np-quick-emp-email").value || "").trim().toLowerCase();
-      const role = ($("#np-quick-emp-role").value || "").trim() || "Engineer";
-      if (!name || !email || !email.includes("@")) {
-        toast("Enter valid member name and corporate email");
-        return;
-      }
-      const initials = name.split(" ").map(w => w[0]).join("").toUpperCase().slice(0, 2) || "HS";
-      const created = HynaDB.upsertEmployee({
-        initials,
-        name,
-        designation: role,
-        department: "Engineering",
-        email
-      });
-      syncEFromDB();
-      renderEmployees();
-      const currentSelected = getSelectedModalMemberIds();
-      currentSelected.push(created.id);
-      renderModalMemberPicker(currentSelected);
-      renderModalModuleDrafts();
-      $("#np-quick-emp-name").value = "";
-      $("#np-quick-emp-email").value = "";
-      toast(`Added ${name} (${email}) and selected for project`);
-    }
-
     function openNewProjectModal(editProjectId = null) {
       const actor = HynaDB.resolveCurrentUser();
       if (!HynaDB.isAdmin(actor)) {
@@ -4350,16 +4344,16 @@
 
       const db = HynaDB.load();
       const existing = editProjectId ? db.projects.find(p => p.id === editProjectId) : null;
-      const existingMemberIds = existing
-        ? db.project_members.filter(pm => pm.project_id === existing.id).map(pm => pm.employee_id)
-        : [];
+      const existingLeadId = existing
+        ? (existing.lead_id || ((db.project_members.find(pm => pm.project_id === existing.id && pm.role === "lead") || db.project_members.find(pm => pm.project_id === existing.id) || {}).employee_id) || null)
+        : null;
       modalModuleDrafts = [];
 
       const box = $("#modal-box");
       box.classList.add("wide");
       box.innerHTML = `
         <div class="hd" style="border-bottom:1px solid var(--border);padding-bottom:12px;margin-bottom:16px">
-          <h2>${existing ? 'Edit Project &amp; Team Assignment' : 'Create New Project'}</h2>
+          <h2>${existing ? 'Edit Project &amp; Project Lead' : 'Create New Project'}</h2>
           <button class="pill" onclick="closeModal()">✕</button>
         </div>
 
@@ -4409,18 +4403,13 @@
             </div>
           </div>
 
-          <!-- Project Members Multi-Select -->
+          <!-- Project Lead Single-Select -->
           <div style="border:1px solid var(--border);border-radius:14px;padding:12px">
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;flex-wrap:wrap;gap:6px">
-              <label style="font-size:11px;font-weight:800;letter-spacing:.06em;color:var(--mu)">ASSIGN PROJECT MEMBERS (ONLY SELECTED MEMBERS CAN SEE THIS PROJECT)</label>
+              <label style="font-size:11px;font-weight:800;letter-spacing:.06em;color:var(--mu)">ADD PROJECT LEAD (CHOOSE ONE EMPLOYEE AS PROJECT LEAD)</label>
+              <button type="button" id="np-clear-lead-btn" class="pill ${existingLeadId ? '' : 'hide'}" style="padding:3px 9px;font-size:10px" onclick="clearModalLeadSelection()">Clear</button>
             </div>
             <div id="np-members-picker" class="proj-member-grid"></div>
-            <div style="display:flex;gap:6px;margin-top:10px;padding-top:10px;border-top:1px dashed var(--border);flex-wrap:wrap">
-              <input id="np-quick-emp-name" placeholder="Quick add name" style="flex:1;min-width:120px;padding:6px 10px;border:1px solid var(--border);border-radius:8px;font-size:12px">
-              <input id="np-quick-emp-email" placeholder="Corporate email" style="flex:1;min-width:150px;padding:6px 10px;border:1px solid var(--border);border-radius:8px;font-size:12px">
-              <input id="np-quick-emp-role" placeholder="Role" value="Engineer" style="width:100px;padding:6px 10px;border:1px solid var(--border);border-radius:8px;font-size:12px">
-              <button type="button" class="pill" style="padding:6px 10px;font-size:11px" onclick="quickAddMemberInsideProjectModal()">+ Add Employee</button>
-            </div>
           </div>
 
           ${!existing ? `
@@ -4440,7 +4429,7 @@
           <button class="pill p" style="background:#d92662;color:#fff;border:none;box-shadow:0 2px 10px rgba(217,38,98,0.3)" onclick="saveNewProjectItem('${existing ? existing.id : ''}')">${existing ? 'Save Changes' : '+ Create Project'}</button>
         </div>
       `;
-      renderModalMemberPicker(existingMemberIds);
+      renderModalMemberPicker(existingLeadId ? [existingLeadId] : []);
       if (!existing) renderModalModuleDrafts();
       $("#modal-layer").classList.remove("hide");
     }
@@ -4464,6 +4453,7 @@
           amount: ($("#np-amount") && $("#np-amount").value.trim()) || "₹5,00,000",
           status: ($("#np-status") && $("#np-status").value) || "Active",
           priority: ($("#np-priority") && $("#np-priority").value) || "Medium",
+          leadId: getSelectedModalLeadId(),
           memberIds: getSelectedModalMemberIds(),
           modules: modalModuleDrafts
         };
@@ -4539,6 +4529,7 @@
               id: uid("pm"),
               project_id: projId,
               employee_id: emp.id,
+              role: "member",
               assigned_by: actor.email,
               assigned_at: new Date().toISOString()
             });
