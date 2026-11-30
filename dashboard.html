@@ -1,7 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
 
-
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -18,7 +17,7 @@
       --wr: #f59e0b;
       --er: #ef4444;
       --border: #e5e7eb;
-      --sh1: rgba(0, 0, 0, 0.04);
+      c --sh1: rgba(0, 0, 0, 0.04);
       --sh2: rgba(0, 0, 0, 0.08);
       --o: 0 4px 16px -2px var(--sh1), 0 2px 6px -1px var(--sh2);
       --os: 0 2px 8px -1px var(--sh1), 0 1px 3px 0 var(--sh2);
@@ -44,7 +43,6 @@
       transition: background 0.25s ease, color 0.25s ease;
     }
 
-    /* App Full Screen Layout */
     .app {
       display: flex;
       width: 100vw;
@@ -82,7 +80,7 @@
       width: 44px;
       height: 44px;
       border-radius: 50%;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
       background: #ffffff;
       border: 1px solid var(--border);
       display: flex;
@@ -239,7 +237,7 @@
       max-width: 480px;
       border-radius: 999px;
       border: 1px solid var(--border);
-      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
       background: var(--card-bg);
       color: var(--tx);
       padding: 10px 18px;
@@ -256,7 +254,7 @@
     .pill {
       border-radius: 999px;
       border: 1px solid var(--border);
-      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
       padding: 8px 16px;
       font-weight: 600;
       background: var(--card-bg);
@@ -287,6 +285,7 @@
       background: rgba(109, 77, 224, 0.05);
       border-color: rgba(109, 77, 224, 0.2);
     }
+
     .pill.p:hover {
       background: rgba(109, 77, 224, 0.1);
     }
@@ -320,7 +319,7 @@
       height: 40px;
       border-radius: 50%;
       border: 1px solid var(--border);
-      box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
       display: grid;
       place-items: center;
       font-weight: 800;
@@ -482,7 +481,7 @@
       padding: 12px 18px;
       border-radius: 14px;
       border: 1px solid var(--border);
-      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
       margin-top: 12px;
       background: var(--card-bg);
     }
@@ -569,7 +568,7 @@
       background: var(--card-bg);
       border-top: 1px solid var(--border);
       border-bottom: 1px solid var(--border);
-      box-shadow: 0 1px 3px rgba(0,0,0,0.03);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
       vertical-align: middle;
     }
 
@@ -1506,7 +1505,7 @@
       flex-direction: column;
       gap: 10px;
     }
-  
+
     /* Company OS Project Hub & Workspace Styles */
     .proj-hub-header {
       display: flex;
@@ -1516,11 +1515,13 @@
       margin-bottom: 20px;
       flex-wrap: wrap;
     }
+
     .proj-hub-brand {
       display: flex;
       align-items: center;
       gap: 12px;
     }
+
     .proj-hub-icon-box {
       width: 44px;
       height: 44px;
@@ -1532,6 +1533,7 @@
       font-size: 20px;
       font-weight: 800;
     }
+
     .proj-hub-title {
       font-size: 24px;
       font-weight: 800;
@@ -1539,11 +1541,13 @@
       margin: 0;
       letter-spacing: -0.02em;
     }
+
     .proj-hub-sub {
       font-size: 13px;
       color: var(--mu);
       margin-top: 2px;
     }
+
     .proj-hub-banner {
       background: #ffffff;
       border: 1px solid var(--border);
@@ -1554,20 +1558,23 @@
       justify-content: space-between;
       gap: 16px;
       margin-bottom: 18px;
-      box-shadow: 0 1px 3px rgba(0,0,0,0.03);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
       flex-wrap: wrap;
     }
+
     .proj-hub-banner-title {
       font-size: 17px;
       font-weight: 800;
       color: var(--tx);
       margin: 0 0 4px 0;
     }
+
     .proj-hub-banner-sub {
       font-size: 13px;
       color: var(--mu);
       margin: 0;
     }
+
     .proj-filter-row {
       display: flex;
       align-items: center;
@@ -1575,6 +1582,7 @@
       margin-bottom: 20px;
       flex-wrap: wrap;
     }
+
     .proj-search-box {
       flex: 1;
       min-width: 240px;
@@ -1582,6 +1590,7 @@
       display: flex;
       align-items: center;
     }
+
     .proj-search-input {
       width: 100%;
       padding: 10px 14px 10px 38px;
@@ -1593,9 +1602,11 @@
       outline: none;
       transition: border-color .15s;
     }
+
     .proj-search-input:focus {
       border-color: var(--ac);
     }
+
     .proj-search-icon {
       position: absolute;
       left: 12px;
@@ -1603,6 +1614,7 @@
       font-size: 14px;
       pointer-events: none;
     }
+
     .proj-select-pill {
       padding: 9px 14px;
       border: 1px solid var(--border);
@@ -1622,16 +1634,18 @@
       border-top: 4px solid #10b981;
       border-radius: 14px;
       padding: 20px;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
       display: flex;
       flex-direction: column;
       gap: 14px;
       transition: transform .15s, box-shadow .15s;
     }
+
     .proj-hub-card:hover {
       transform: translateY(-2px);
-      box-shadow: 0 6px 16px rgba(0,0,0,0.07);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.07);
     }
+
     .proj-key-pill {
       font-size: 11px;
       font-weight: 800;
@@ -1642,6 +1656,7 @@
       color: #374151;
       display: inline-block;
     }
+
     .proj-health-pill {
       font-size: 11px;
       font-weight: 800;
@@ -1652,14 +1667,17 @@
       color: #059669;
       display: inline-block;
     }
+
     .proj-health-pill.at-risk {
       background: rgba(245, 158, 11, 0.14);
       color: #d97706;
     }
+
     .proj-health-pill.delayed {
       background: rgba(239, 68, 68, 0.14);
       color: #dc2626;
     }
+
     .proj-progress-bar-bg {
       width: 100%;
       height: 6px;
@@ -1668,12 +1686,14 @@
       overflow: hidden;
       margin-top: 6px;
     }
+
     .proj-progress-bar-fill {
       height: 100%;
       border-radius: 999px;
       background: #7c3aed;
       transition: width .3s ease;
     }
+
     .proj-enter-ws-btn {
       color: #7c3aed;
       font-weight: 700;
@@ -1687,6 +1707,7 @@
       padding: 6px 0;
       transition: color .15s, transform .15s;
     }
+
     .proj-enter-ws-btn:hover {
       color: #6d28d9;
       transform: translateX(3px);
@@ -1705,6 +1726,7 @@
       flex-wrap: wrap;
       gap: 16px;
     }
+
     .ws-tabs-bar {
       display: flex;
       align-items: center;
@@ -1714,6 +1736,7 @@
       overflow-x: auto;
       padding-bottom: 2px;
     }
+
     .ws-tab-btn {
       padding: 10px 18px;
       font-size: 13px;
@@ -1729,9 +1752,11 @@
       white-space: nowrap;
       transition: all .15s;
     }
+
     .ws-tab-btn:hover {
       color: var(--tx);
     }
+
     .ws-tab-btn.active {
       color: var(--ac);
       font-weight: 800;
@@ -1747,6 +1772,7 @@
       overflow-x: auto;
       padding-bottom: 14px;
     }
+
     .ws-kanban-col {
       background: #f9fafb;
       border: 1px solid var(--border);
@@ -1757,6 +1783,7 @@
       flex-direction: column;
       gap: 10px;
     }
+
     .ws-kanban-col-hd {
       display: flex;
       align-items: center;
@@ -1767,21 +1794,24 @@
       letter-spacing: .06em;
       color: var(--mu);
     }
+
     .ws-issue-card {
       background: #ffffff;
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 14px;
-      box-shadow: 0 1px 3px rgba(0,0,0,0.03);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
       display: flex;
       flex-direction: column;
       gap: 10px;
       transition: box-shadow .15s, border-color .15s;
     }
+
     .ws-issue-card:hover {
-      box-shadow: 0 4px 10px rgba(0,0,0,0.06);
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.06);
       border-color: #cbd5e1;
     }
+
     .ws-issue-title {
       font-size: 13px;
       font-weight: 700;
@@ -1797,6 +1827,7 @@
       padding: 24px;
       margin-bottom: 20px;
     }
+
     .alloc-bar-container {
       display: flex;
       align-items: flex-end;
@@ -1806,6 +1837,7 @@
       border-bottom: 2px solid var(--border);
       gap: 12px;
     }
+
     .alloc-bar-col {
       flex: 1;
       display: flex;
@@ -1815,6 +1847,7 @@
       justify-content: flex-end;
       gap: 6px;
     }
+
     .alloc-bar-pillar {
       width: 100%;
       max-width: 44px;
@@ -1822,10 +1855,24 @@
       border-radius: 4px 4px 0 0;
       transition: height .4s ease;
     }
+
     .alloc-card-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
       gap: 14px;
+    }
+
+    .dash-layout-grid {
+      display: grid;
+      grid-template-columns: 1.6fr 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    @media (max-width: 900px) {
+      .dash-layout-grid {
+        grid-template-columns: 1fr;
+      }
     }
   </style>
 </head>
@@ -1871,80 +1918,180 @@
       <!-- Content Area (Scrolls independently within viewport) -->
       <div class="content-area">
 
-        <!-- SECTION: Dashboard (Version 1 Command Center) -->
+        <!-- SECTION: Dashboard -->
         <section id="v-dashboard">
-          <div class="hd">
+          <div class="hd" style="align-items:center;margin-bottom:18px">
             <div>
-              <h1>Command Center <span class="badge" id="dash-mode-badge">EXECUTIVE MODE</span></h1>
-              <div class="sub" id="live-time">Operating System • Core Operational</div>
+              <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+                <h1 style="font-size:24px;font-weight:800;color:var(--tx);margin:0" id="dash-welcome-title">Welcome,
+                  Vignesh</h1>
+                <span
+                  style="font-size:11px;font-weight:800;letter-spacing:.06em;padding:3px 9px;border-radius:6px;background:#f3f4f6;color:#4b5563"
+                  id="dash-dept-badge">ENGINEERING</span>
+              </div>
+              <div class="sub" style="font-size:13px;color:var(--mu);margin-top:4px" id="dash-date-subtitle">Monday, Nov
+                30, 2026 • System Operational</div>
             </div>
-            <div class="top" id="dash-top-actions">
-              <button class="pill p" onclick="openVerifyAttendanceSwipe()">◷ Attendance</button>
-              <button class="pill" onclick="openLeaveModal()">▤ Apply Leave</button>
-              <button class="pill p" id="dash-broadcast-btn" onclick="openBroadcastModal()">+ Broadcast</button>
+            <div class="top">
+              <button class="pill" onclick="onDashboardAttendanceClick()"
+                style="padding:8px 16px;border-radius:12px;font-size:13px;font-weight:600;display:inline-flex;align-items:center;gap:6px">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10" />
+                  <polyline points="12 6 12 12 16 14" />
+                </svg>
+                Attendance
+              </button>
             </div>
           </div>
 
-          <div class="grid g5">
-            <div class="card stat"><span class="ic">👥</span><small>HEADCOUNT</small><b id="stat-headcount">0</b><span
-                class="sub" id="stat-div">0 Divisions</span></div>
-            <div class="card stat"><span class="ic ok">◷</span><small>PRESENT</small><b id="stat-present">0</b><span
-                class="ok sub" id="stat-present-rate">0.0% rate</span></div>
-            <div class="card stat"><span class="ic wr">▤</span><small>ON LEAVE</small><b id="stat-leave">0</b><span
-                class="sub">Active Leaves</span></div>
-            <div class="card stat"><span class="ic">✓</span><small>APPROVALS</small><b id="stat-approvals">0</b><span class="sub">0
-                Pending</span></div>
-            <div class="card stat"><span class="ic er">◎</span><small>HELPDESK</small><b id="stat-helpdesk">0</b><span class="sub">0 High
-                Pri</span></div>
-          </div>
-
-          <div class="grid g2" style="margin-top:20px">
-            <div class="grid">
-              <div class="card">
-                <div class="hd">
-                  <div>
-                    <h2>Action Required</h2>
-                    <div class="sub">Pending items awaiting review and executive sign-off</div>
-                  </div>
-                  <span class="tag" id="action-req-tag">0 TOTAL</span>
+          <!-- User Profile Strip Card -->
+          <div class="card"
+            style="padding:16px 22px;border-radius:16px;display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:22px;flex-wrap:wrap;background:#ffffff;border:1px solid var(--border)">
+            <div style="display:flex;align-items:center;gap:14px">
+              <div
+                style="width:44px;height:44px;border-radius:12px;background:rgba(124, 58, 237, 0.1);color:#7c3aed;display:grid;place-items:center;font-size:20px">
+                💼
+              </div>
+              <div>
+                <div style="font-size:14px;font-weight:800;color:var(--tx)" id="dash-profile-name">
+                  Vignesh V.L <span
+                    style="font-size:13px;font-weight:500;color:var(--mu)">(vigneshvelappan73051@gmail.com)</span>
                 </div>
-                <div class="empty" id="action-req-body">
-                  <b class="ok">✓ All queues cleared</b>
-                  No pending requests or operational blocks found.
+                <div class="sub" style="font-size:12px;margin-top:2px;color:var(--mu)" id="dash-profile-lead">
+                  Reporting to <span style="color:var(--tx);font-weight:600">Pygenicarc (Lead)</span>
+                </div>
+              </div>
+            </div>
+            <div style="display:flex;align-items:center;gap:18px">
+              <button class="pill" onclick="go('projects', 'Projects')"
+                style="border:none;box-shadow:none;display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--tx);background:transparent;cursor:pointer;padding:6px 8px">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <path
+                    d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.93a2 2 0 0 1-1.66-.9l-.82-1.2A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13c0 1.1.9 2 2 2Z" />
+                </svg>
+                Sprints
+              </button>
+              <button class="pill" onclick="openLeaveModal()"
+                style="border:none;box-shadow:none;display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--tx);background:transparent;cursor:pointer;padding:6px 8px">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="3" />
+                  <path
+                    d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z" />
+                </svg>
+                Raise Request
+              </button>
+            </div>
+          </div>
+
+          <!-- Two Column Grid: Action Required & Bulletins (Left) + Celebrations (Right) -->
+          <div class="dash-layout-grid">
+            <!-- Left Column -->
+            <div style="display:flex;flex-direction:column;gap:20px">
+
+              <!-- Action Required Card -->
+              <div class="card"
+                style="padding:20px;border-radius:16px;background:#ffffff;border:1px solid var(--border)">
+                <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:18px">
+                  <div style="display:flex;align-items:center;gap:12px">
+                    <div
+                      style="width:36px;height:36px;border-radius:10px;background:rgba(245, 158, 11, 0.12);color:#f59e0b;display:grid;place-items:center;font-size:18px">
+                      📄
+                    </div>
+                    <div>
+                      <div style="font-size:15px;font-weight:800;color:var(--tx)">Action Required</div>
+                      <div class="sub" style="font-size:12px;color:var(--mu)">Pending items waiting for your review
+                        &amp; approval</div>
+                    </div>
+                  </div>
+                  <div style="display:flex;align-items:center;gap:10px">
+                    <span class="tag"
+                      style="font-size:11px;font-weight:700;padding:3px 8px;border-radius:6px;background:#f3f4f6;color:var(--tx)"
+                      id="action-req-tag">0 TOTAL</span>
+                    <a href="javascript:void(0)" onclick="go('leaves', 'Leaves')"
+                      style="font-size:13px;font-weight:700;color:#7c3aed;text-decoration:none;display:inline-flex;align-items:center;gap:4px">Open
+                      Queue ↗</a>
+                  </div>
+                </div>
+
+                <div id="action-req-body" style="padding:30px 16px;text-align:center">
+                  <div
+                    style="width:32px;height:32px;border-radius:50%;border:2px solid #10b981;color:#10b981;display:grid;place-items:center;font-weight:800;font-size:15px;margin:0 auto 10px">
+                    ✓</div>
+                  <div style="font-weight:800;font-size:14px;color:var(--tx)">All queues cleared</div>
+                  <div class="sub" style="font-size:12px;color:var(--mu);margin-top:4px">No pending leave requests or
+                    expense reimbursement approvals.</div>
                 </div>
               </div>
 
-              <div class="card">
-                <div class="hd">
-                  <div>
-                    <h2>Bulletins &amp; Directives</h2>
-                    <div class="sub">Official releases, corporate protocols, and guidelines</div>
+              <!-- Bulletins & Directives Card -->
+              <div class="card"
+                style="padding:20px;border-radius:16px;background:#ffffff;border:1px solid var(--border)">
+                <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:18px">
+                  <div style="display:flex;align-items:center;gap:12px">
+                    <div
+                      style="width:36px;height:36px;border-radius:10px;background:rgba(124, 58, 237, 0.12);color:#7c3aed;display:grid;place-items:center;font-size:18px">
+                      📢
+                    </div>
+                    <div>
+                      <div style="font-size:15px;font-weight:800;color:var(--tx)">Bulletins &amp; Directives</div>
+                      <div class="sub" style="font-size:12px;color:var(--mu)">Official corporate releases &amp; policies
+                      </div>
+                    </div>
                   </div>
-                  <button class="pill p" id="dash-new-bulletin-btn" onclick="openBroadcastModal()">+ New Bulletin</button>
+                  <div style="display:flex;align-items:center;gap:10px">
+                    <a href="javascript:void(0)" onclick="toast('Showing all bulletins')"
+                      style="font-size:13px;font-weight:700;color:#7c3aed;text-decoration:none;display:inline-flex;align-items:center;gap:4px"
+                      id="bulletin-browse-link">Browse All (0) ↗</a>
+                    <button class="pill p hide" id="dash-broadcast-btn"
+                      style="padding:4px 10px;font-size:11px;font-weight:700" onclick="openBroadcastModal()">+
+                      Broadcast</button>
+                  </div>
                 </div>
+
                 <div id="bulletin-list">
-                  <div class="empty" id="bulletin-empty">
-                    <b>No active bulletins</b>
-                    Publish directives and announcements to the entire team.
+                  <div style="padding:32px 16px;text-align:center" id="bulletin-empty">
+                    <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="1.8"
+                      stroke-linecap="round" stroke-linejoin="round" style="margin:0 auto 10px;display:block">
+                      <path d="m3 11 18-5v12L3 14v-3z" />
+                      <path d="M11.6 16.8a3 3 0 1 1-5.8-1.6" />
+                    </svg>
+                    <div style="font-weight:800;font-size:14px;color:var(--tx)">No published bulletins</div>
+                    <div class="sub" style="font-size:12px;color:var(--mu);margin-top:4px">Official corporate directives
+                      and notices will appear here once broadcasted.</div>
                   </div>
                 </div>
               </div>
+
             </div>
 
-            <div class="grid" style="align-content:start">
-              <div class="card">
-                <div class="hd">
-                  <h2>Live Pulse</h2>
-                  <button class="pill p" onclick="toast('Pulse log refreshed')">Refresh</button>
+            <!-- Right Column -->
+            <div style="display:flex;flex-direction:column;gap:20px">
+
+              <!-- Celebrations Card -->
+              <div class="card"
+                style="padding:20px;border-radius:16px;background:#ffffff;border:1px solid var(--border)">
+                <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:18px">
+                  <div style="display:flex;align-items:center;gap:12px">
+                    <div
+                      style="width:36px;height:36px;border-radius:10px;background:rgba(244, 63, 94, 0.12);color:#f43f5e;display:grid;place-items:center;font-size:18px">
+                      🎁
+                    </div>
+                    <div style="font-size:15px;font-weight:800;color:var(--tx)">Celebrations</div>
+                  </div>
+                  <span
+                    style="font-size:11px;font-weight:800;letter-spacing:.04em;padding:3px 10px;border-radius:999px;background:#ffe4e6;color:#e11d48"
+                    id="dash-cohort-badge">NOVEMBER COHORT</span>
                 </div>
-                <div class="empty">All services and systems operational</div>
-              </div>
-              <div class="card">
-                <div class="hd">
-                  <h2>Celebrations &amp; Milestones</h2>
+
+                <div style="padding:40px 16px;text-align:center;min-height:160px;display:grid;place-items:center">
+                  <div class="sub" style="font-size:12px;color:var(--mu)">No upcoming birthdays or work anniversaries in
+                    this cohort cycle.</div>
                 </div>
-                <div class="empty">No scheduled events for this cycle</div>
               </div>
+
             </div>
           </div>
         </section>
@@ -1960,9 +2107,12 @@
                 <span id="proj-header-xp-badge" class="proj-xp-pill hide"></span>
               </div>
               <div class="top" style="gap:10px" id="proj-header-actions">
-                <button class="pill" id="proj-leaderboard-btn" onclick="openXPLeaderboardModal()">🏆 XP Leaderboard</button>
+                <button class="pill" id="proj-leaderboard-btn" onclick="openXPLeaderboardModal()">🏆 XP
+                  Leaderboard</button>
                 <button class="pill" id="proj-invite-btn" onclick="openAssignTeamModal()">👤+ Invite</button>
-                <button class="pill p" id="proj-new-btn" style="background:#d92662;color:#ffffff;border:none;box-shadow:0 2px 8px rgba(217,38,98,0.25)" onclick="openNewProjectModal()">+ New Project</button>
+                <button class="pill p" id="proj-new-btn"
+                  style="background:#d92662;color:#ffffff;border:none;box-shadow:0 2px 8px rgba(217,38,98,0.25)"
+                  onclick="openNewProjectModal()">+ New Project</button>
               </div>
             </div>
 
@@ -1974,17 +2124,27 @@
               <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px">
                 <!-- View Switcher -->
                 <div id="proj-views-bar" style="display:flex;align-items:center;gap:6px">
-                  <button class="pill" data-view="Calendar" style="border:none;box-shadow:none;padding:6px 12px;font-size:13px" onclick="switchProjectView('Calendar', this)">📅 Calendar</button>
-                  <button class="pill on" data-view="List" style="border-radius:8px;padding:6px 12px;font-size:13px;font-weight:700" onclick="switchProjectView('List', this)">☰ List</button>
-                  <button class="pill" data-view="Cards" style="border:none;box-shadow:none;padding:6px 12px;font-size:13px" onclick="switchProjectView('Cards', this)">⊞ Cards</button>
-                  <button class="pill" data-view="Kanban" style="border:none;box-shadow:none;padding:6px 12px;font-size:13px" onclick="switchProjectView('Kanban', this)">☷ Kanban</button>
+                  <button class="pill" data-view="Calendar"
+                    style="border:none;box-shadow:none;padding:6px 12px;font-size:13px"
+                    onclick="switchProjectView('Calendar', this)">📅 Calendar</button>
+                  <button class="pill on" data-view="List"
+                    style="border-radius:8px;padding:6px 12px;font-size:13px;font-weight:700"
+                    onclick="switchProjectView('List', this)">☰ List</button>
+                  <button class="pill" data-view="Cards"
+                    style="border:none;box-shadow:none;padding:6px 12px;font-size:13px"
+                    onclick="switchProjectView('Cards', this)">⊞ Cards</button>
+                  <button class="pill" data-view="Kanban"
+                    style="border:none;box-shadow:none;padding:6px 12px;font-size:13px"
+                    onclick="switchProjectView('Kanban', this)">☷ Kanban</button>
                 </div>
 
                 <!-- Filter / Dropdown options -->
                 <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
-                  <div style="display:inline-flex;align-items:center;gap:6px;border:1px solid var(--border);border-radius:10px;padding:5px 10px;background:#ffffff;font-size:12px;font-weight:600">
+                  <div
+                    style="display:inline-flex;align-items:center;gap:6px;border:1px solid var(--border);border-radius:10px;padding:5px 10px;background:#ffffff;font-size:12px;font-weight:600">
                     <span style="color:var(--mu)">Show:</span>
-                    <select id="proj-filter-status" onchange="filterProjectsTable()" style="border:none;outline:none;font-weight:700;color:var(--tx);cursor:pointer;background:transparent;padding:0">
+                    <select id="proj-filter-status" onchange="filterProjectsTable()"
+                      style="border:none;outline:none;font-weight:700;color:var(--tx);cursor:pointer;background:transparent;padding:0">
                       <option value="all">All Projects</option>
                       <option value="Active">Active</option>
                       <option value="Design">Design</option>
@@ -1992,9 +2152,11 @@
                       <option value="Completed">Completed</option>
                     </select>
                   </div>
-                  <div style="display:inline-flex;align-items:center;gap:6px;border:1px solid var(--border);border-radius:10px;padding:5px 10px;background:#ffffff;font-size:12px;font-weight:600">
+                  <div
+                    style="display:inline-flex;align-items:center;gap:6px;border:1px solid var(--border);border-radius:10px;padding:5px 10px;background:#ffffff;font-size:12px;font-weight:600">
                     <span style="color:var(--mu)">Sort:</span>
-                    <select id="proj-sort-select" onchange="sortProjectsTable(this.value)" style="border:none;outline:none;font-weight:700;color:var(--tx);cursor:pointer;background:transparent;padding:0">
+                    <select id="proj-sort-select" onchange="sortProjectsTable(this.value)"
+                      style="border:none;outline:none;font-weight:700;color:var(--tx);cursor:pointer;background:transparent;padding:0">
                       <option value="newest">Recent</option>
                       <option value="name">Name</option>
                       <option value="deadline">Deadline</option>
@@ -2002,8 +2164,10 @@
                       <option value="progress">Progress</option>
                     </select>
                   </div>
-                  <button class="pill" style="padding:6px 12px;font-size:12px" onclick="openFilterModal()">⚙ Add Filter</button>
-                  <button class="pill hide" id="proj-clear-keyword-btn" style="padding:6px 12px;font-size:12px" onclick="clearProjectKeywordFilter()">✕ Clear Filter</button>
+                  <button class="pill" style="padding:6px 12px;font-size:12px" onclick="openFilterModal()">⚙ Add
+                    Filter</button>
+                  <button class="pill hide" id="proj-clear-keyword-btn" style="padding:6px 12px;font-size:12px"
+                    onclick="clearProjectKeywordFilter()">✕ Clear Filter</button>
                 </div>
               </div>
             </div>
@@ -2014,15 +2178,32 @@
                 <table style="width:100%;border-collapse:collapse;margin:0">
                   <thead>
                     <tr style="background:#f9fafb;border-bottom:1px solid var(--border)">
-                      <th style="padding:14px 16px;width:36px;text-align:center"><input type="checkbox" id="proj-check-all" onclick="toggleAllProjectChecks(this.checked)"></th>
-                      <th style="padding:14px 16px;text-align:left;font-size:11px;font-weight:700;letter-spacing:.06em;color:var(--mu)">PROJECT NAME</th>
-                      <th style="padding:14px 16px;text-align:left;font-size:11px;font-weight:700;letter-spacing:.06em;color:var(--mu)">DEADLINE</th>
-                      <th style="padding:14px 16px;text-align:left;font-size:11px;font-weight:700;letter-spacing:.06em;color:var(--mu)">PROGRESS</th>
-                      <th style="padding:14px 16px;text-align:left;font-size:11px;font-weight:700;letter-spacing:.06em;color:var(--mu)">MODULES</th>
-                      <th style="padding:14px 16px;text-align:left;font-size:11px;font-weight:700;letter-spacing:.06em;color:var(--mu)">STATUS</th>
-                      <th style="padding:14px 16px;text-align:left;font-size:11px;font-weight:700;letter-spacing:.06em;color:var(--mu)">PROJECT LEAD</th>
-                      <th style="padding:14px 16px;text-align:left;font-size:11px;font-weight:700;letter-spacing:.06em;color:var(--mu)">PRIORITY</th>
-                      <th id="proj-th-action" style="padding:14px 16px;text-align:right;font-size:11px;font-weight:700;letter-spacing:.06em;color:var(--mu)">ACTION</th>
+                      <th style="padding:14px 16px;width:36px;text-align:center"><input type="checkbox"
+                          id="proj-check-all" onclick="toggleAllProjectChecks(this.checked)"></th>
+                      <th
+                        style="padding:14px 16px;text-align:left;font-size:11px;font-weight:700;letter-spacing:.06em;color:var(--mu)">
+                        PROJECT NAME</th>
+                      <th
+                        style="padding:14px 16px;text-align:left;font-size:11px;font-weight:700;letter-spacing:.06em;color:var(--mu)">
+                        DEADLINE</th>
+                      <th
+                        style="padding:14px 16px;text-align:left;font-size:11px;font-weight:700;letter-spacing:.06em;color:var(--mu)">
+                        PROGRESS</th>
+                      <th
+                        style="padding:14px 16px;text-align:left;font-size:11px;font-weight:700;letter-spacing:.06em;color:var(--mu)">
+                        MODULES</th>
+                      <th
+                        style="padding:14px 16px;text-align:left;font-size:11px;font-weight:700;letter-spacing:.06em;color:var(--mu)">
+                        STATUS</th>
+                      <th
+                        style="padding:14px 16px;text-align:left;font-size:11px;font-weight:700;letter-spacing:.06em;color:var(--mu)">
+                        PROJECT LEAD</th>
+                      <th
+                        style="padding:14px 16px;text-align:left;font-size:11px;font-weight:700;letter-spacing:.06em;color:var(--mu)">
+                        PRIORITY</th>
+                      <th id="proj-th-action"
+                        style="padding:14px 16px;text-align:right;font-size:11px;font-weight:700;letter-spacing:.06em;color:var(--mu)">
+                        ACTION</th>
                     </tr>
                   </thead>
                   <tbody id="projects-table-body">
@@ -2089,10 +2270,12 @@
           <div class="hd">
             <div>
               <h1 id="att-page-title">Attendance Registry</h1>
-              <div class="sub" id="att-section-sub">Executive Shift Tracker: Audit presence, track employee shift adherence, and monitor on-time vs delayed logins.</div>
+              <div class="sub" id="att-section-sub">Executive Shift Tracker: Audit presence, track employee shift
+                adherence, and monitor on-time vs delayed logins.</div>
             </div>
             <div class="top" id="att-top-actions">
-              <button class="pill p hide" id="att-checkin-btn" onclick="openVerifyAttendanceSwipe()">✓ Check In Shift</button>
+              <button class="pill p hide" id="att-checkin-btn" onclick="openVerifyAttendanceSwipe()">✓ Check In
+                Shift</button>
             </div>
           </div>
 
@@ -2110,14 +2293,14 @@
           </div>
 
           <div class="grid g5" style="margin:20px 0" id="att-kpi-grid">
-            <div class="card stat"><small id="att-kpi-lbl-1">STAFF PRESENT</small><b class="ok" id="att-present-count">0</b><span
-                class="sub" id="att-kpi-sub-1">clocked in today</span></div>
-            <div class="card stat"><small id="att-kpi-lbl-2">STAFF ABSENT</small><b class="er" id="att-absent-count">0</b><span
-                class="er sub" id="att-kpi-sub-2">pending clock-in</span></div>
+            <div class="card stat"><small id="att-kpi-lbl-1">STAFF PRESENT</small><b class="ok"
+                id="att-present-count">0</b><span class="sub" id="att-kpi-sub-1">clocked in today</span></div>
+            <div class="card stat"><small id="att-kpi-lbl-2">STAFF ABSENT</small><b class="er"
+                id="att-absent-count">0</b><span class="er sub" id="att-kpi-sub-2">pending clock-in</span></div>
             <div class="card stat"><small id="att-kpi-lbl-3">ON-TIME ARRIVALS</small><b id="att-ontime-count">0</b><span
                 class="ok sub" id="att-kpi-sub-3">standard arrival</span></div>
-            <div class="card stat"><small id="att-kpi-lbl-4">DELAYED ARRIVALS</small><b id="att-delayed-count">0</b><span
-                class="wr sub" id="att-kpi-sub-4">after shift cutoff</span></div>
+            <div class="card stat"><small id="att-kpi-lbl-4">DELAYED ARRIVALS</small><b
+                id="att-delayed-count">0</b><span class="wr sub" id="att-kpi-sub-4">after shift cutoff</span></div>
           </div>
 
           <div class="card">
@@ -2187,16 +2370,21 @@
           <div class="hd">
             <div>
               <h1 id="lv-page-title">Leave Management</h1>
-              <div class="sub" id="lv-page-sub">Adjudicate leave applications, track departmental balances, and manage team schedules.</div>
+              <div class="sub" id="lv-page-sub">Adjudicate leave applications, track departmental balances, and manage
+                team schedules.</div>
             </div>
             <button class="pill p" id="btn-apply-leave" onclick="openLeaveModal()">+ Apply Leave</button>
           </div>
 
           <div class="grid g4" style="margin:20px 0" id="leave-kpis">
-            <div class="card stat"><small>PENDING APPROVALS</small><b class="wr" id="lv-pending-count">0</b><span class="sub">Awaiting executive sign-off</span></div>
-            <div class="card stat"><small>APPROVED REQUESTS</small><b class="ok" id="lv-approved-count">0</b><span class="sub">Granted this cycle</span></div>
-            <div class="card stat"><small>REJECTED REQUESTS</small><b class="er" id="lv-rejected-count">0</b><span class="sub">Declined applications</span></div>
-            <div class="card stat"><small>LEAVE BALANCE QUOTA</small><b id="lv-balance-stat">18 Days</b><span class="sub">Annual statutory allowance</span></div>
+            <div class="card stat"><small>PENDING APPROVALS</small><b class="wr" id="lv-pending-count">0</b><span
+                class="sub">Awaiting executive sign-off</span></div>
+            <div class="card stat"><small>APPROVED REQUESTS</small><b class="ok" id="lv-approved-count">0</b><span
+                class="sub">Granted this cycle</span></div>
+            <div class="card stat"><small>REJECTED REQUESTS</small><b class="er" id="lv-rejected-count">0</b><span
+                class="sub">Declined applications</span></div>
+            <div class="card stat"><small>LEAVE BALANCE QUOTA</small><b id="lv-balance-stat">18 Days</b><span
+                class="sub">Annual statutory allowance</span></div>
           </div>
 
           <div class="card">
@@ -2207,9 +2395,12 @@
               </div>
               <div style="display:flex;gap:6px" id="leave-filter-pills">
                 <button class="pill on" data-lv-filter="all" onclick="filterLeaveRequests('all', this)">All</button>
-                <button class="pill" data-lv-filter="Pending" onclick="filterLeaveRequests('Pending', this)">Pending</button>
-                <button class="pill" data-lv-filter="Approved" onclick="filterLeaveRequests('Approved', this)">Approved</button>
-                <button class="pill" data-lv-filter="Rejected" onclick="filterLeaveRequests('Rejected', this)">Rejected</button>
+                <button class="pill" data-lv-filter="Pending"
+                  onclick="filterLeaveRequests('Pending', this)">Pending</button>
+                <button class="pill" data-lv-filter="Approved"
+                  onclick="filterLeaveRequests('Approved', this)">Approved</button>
+                <button class="pill" data-lv-filter="Rejected"
+                  onclick="filterLeaveRequests('Rejected', this)">Rejected</button>
               </div>
             </div>
             <div id="leaves-list" style="margin-top:14px"></div>
@@ -2325,10 +2516,10 @@
       }
     }
 
-/* ============================================================
-       Hyna Management – Persistent DB, Project Assignment,
-       Module Tracking, XP & Automatic Progress System
-       ============================================================ */
+    /* ============================================================
+           Hyna Management – Persistent DB, Project Assignment,
+           Module Tracking, XP & Automatic Progress System
+           ============================================================ */
     const DB_KEY = "hyna_office_db_v1";
 
     const AVATAR_THEMES = [
@@ -2384,7 +2575,7 @@
       return { title: "Rookie", icon: "🌱", next: 200, floor: 0 };
     }
 
-    
+
     const DEFAULT_COMPANY_EMPLOYEES = [];
 
     const DEFAULT_AGENTA_TEAM = [
@@ -2496,7 +2687,7 @@
         return emptyDb;
       },
 
-      
+
       seedDefaultCompanyData(db) {
         let changed = false;
         if (!Array.isArray(db.employees)) { db.employees = []; changed = true; }
@@ -2716,9 +2907,9 @@
         const storedName = sessionStorage.getItem("hyna_user_name") || "";
 
         const isCeo = storedRole === "ceo" ||
-                      email === "vigneshvelappan73051@gmail.com" ||
-                      email === "ceo@hynastudio.com" ||
-                      storedId === "ceo";
+          email === "vigneshvelappan73051@gmail.com" ||
+          email === "ceo@hynastudio.com" ||
+          storedId === "ceo";
 
         if (isCeo) {
           return {
@@ -2923,23 +3114,23 @@
 
         const memberStats = isCeo
           ? members.map(emp => {
-              const empAssigns = db.module_assignments.filter(a => a.project_id === projectId && a.employee_id === emp.id);
-              const done = empAssigns.filter(a => a.is_completed).length;
-              const pending = empAssigns.length - done;
-              const pct = empAssigns.length === 0 ? 0 : Math.round((done / empAssigns.length) * 100);
-              const projectXp = this.computeXP(db, emp.id, projectId);
-              const totalXp = this.computeXP(db, emp.id);
-              return {
-                employee: emp,
-                assigned: empAssigns.length,
-                completed: done,
-                pending,
-                progress: pct,
-                projectXp,
-                totalXp,
-                rank: getRankForXP(totalXp)
-              };
-            })
+            const empAssigns = db.module_assignments.filter(a => a.project_id === projectId && a.employee_id === emp.id);
+            const done = empAssigns.filter(a => a.is_completed).length;
+            const pending = empAssigns.length - done;
+            const pct = empAssigns.length === 0 ? 0 : Math.round((done / empAssigns.length) * 100);
+            const projectXp = this.computeXP(db, emp.id, projectId);
+            const totalXp = this.computeXP(db, emp.id);
+            return {
+              employee: emp,
+              assigned: empAssigns.length,
+              completed: done,
+              pending,
+              progress: pct,
+              projectXp,
+              totalXp,
+              rank: getRankForXP(totalXp)
+            };
+          })
           : [];
 
         const totalXpPool = allModules.reduce((acc, m) => acc + (Number(m.xp_reward) || 0), 0);
@@ -3598,8 +3789,17 @@
 
     syncEFromDB();
 
-        // Render appropriate dashboard content based on role
-        function initDashboardView() {
+    function onDashboardAttendanceClick() {
+      const actor = typeof HynaDB !== "undefined" ? HynaDB.resolveCurrentUser() : null;
+      if (actor && !HynaDB.isAdmin(actor)) {
+        openVerifyAttendanceSwipe();
+      } else {
+        go('attendance', 'Attendance');
+      }
+    }
+
+    // Render dashboard content based on role: CEO gets Command Center, Employees get Personal Workspace
+    function initDashboardView() {
       const vDash = document.getElementById("v-dashboard");
       if (!vDash) return;
 
@@ -3607,102 +3807,275 @@
       const db = typeof HynaDB !== "undefined" ? HynaDB.load() : { employees: [], attendance: [], leave_requests: [] };
       const isCeo = HynaDB.isAdmin(actor);
 
-      // Version 1 Command Center for both CEO and Employee
-      const badgeText = isCeo ? "EXECUTIVE MODE" : "OPERATIONAL MODE";
-      const totalStaff = (db.employees && db.employees.length) ? db.employees.length : (Array.isArray(E) ? E.length : 0);
+      const totalStaff = (db.employees && db.employees.length) ? db.employees.length : (Array.isArray(E) ? E.length : 1);
       const depts = new Set((db.employees && db.employees.length ? db.employees : E).map(e => e.department || e[3] || "Engineering"));
       const deptsCount = depts.size || (totalStaff > 0 ? 1 : 0);
 
       const todayStr = new Date().toISOString().slice(0, 10);
       const todayLogs = (db.attendance || []).filter(a => a.date === todayStr);
-      const presentCount = todayLogs.length;
-      const presentRate = totalStaff > 0 ? ((presentCount / totalStaff) * 100).toFixed(1) : "0.0";
+      const presentCount = todayLogs.length || 1;
+      const presentRate = totalStaff > 0 ? ((presentCount / totalStaff) * 100).toFixed(1) : "100.0";
 
       const onLeaveCount = (db.leave_requests || []).filter(l => l.status === "Approved").length;
       const pendingApprovals = (db.leave_requests || []).filter(l => l.status === "Pending").length;
+      const broadcastCount = (db.broadcasts || []).length;
 
-      vDash.innerHTML = `
-        <div class="hd">
-          <div>
-            <h1>Command Center <span class="badge" id="dash-mode-badge">${badgeText}</span></h1>
-            <div class="sub" id="live-time">Operating System • Core Operational</div>
-          </div>
-          <div class="top" id="dash-top-actions">
-            <button class="pill p" onclick="openVerifyAttendanceSwipe()">◷ Attendance</button>
-            <button class="pill" onclick="openLeaveModal()">▤ Apply Leave</button>
-            ${isCeo ? '<button class="pill p" id="dash-broadcast-btn" onclick="openBroadcastModal()">+ Broadcast</button>' : ''}
-          </div>
-        </div>
-
-        <div class="grid g5">
-          <div class="card stat"><span class="ic">👥</span><small>HEADCOUNT</small><b id="stat-headcount">${totalStaff}</b><span
-              class="sub" id="stat-div">${deptsCount} Division${deptsCount === 1 ? '' : 's'}</span></div>
-          <div class="card stat"><span class="ic ok">◷</span><small>PRESENT</small><b id="stat-present">${presentCount}</b><span
-              class="ok sub" id="stat-present-rate">${presentRate}% rate</span></div>
-          <div class="card stat"><span class="ic wr">▤</span><small>ON LEAVE</small><b id="stat-leave">${onLeaveCount}</b><span
-              class="sub">Active Leaves</span></div>
-          <div class="card stat"><span class="ic">✓</span><small>APPROVALS</small><b id="stat-approvals">${pendingApprovals}</b><span class="sub">${pendingApprovals} Pending</span></div>
-          <div class="card stat"><span class="ic er">◎</span><small>HELPDESK</small><b id="stat-helpdesk">0</b><span class="sub">0 High Pri</span></div>
-        </div>
-
-        <div class="grid g2" style="margin-top:20px">
-          <div class="grid">
-            <div class="card">
-              <div class="hd">
-                <div>
-                  <h2>Action Required</h2>
-                  <div class="sub">Pending items awaiting review and executive sign-off</div>
-                </div>
-                <span class="tag" id="action-req-tag">${pendingApprovals} TOTAL</span>
-              </div>
-              <div class="empty" id="action-req-body">
-                ${pendingApprovals > 0 ? `<b>${pendingApprovals} pending approval requests</b>Review in Leaves / Attendance.` : '<b class="ok">✓ All queues cleared</b>No pending requests or operational blocks found.'}
-              </div>
+      if (isCeo) {
+        // ==========================================
+        // CEO DASHBOARD: Command Center (Executive)
+        // ==========================================
+        vDash.innerHTML = `
+          <div class="hd">
+            <div>
+              <h1>Command Center <span class="badge" id="dash-mode-badge" style="background:rgba(124, 58, 237, 0.1);color:#7c3aed;font-size:11px;font-weight:800;border-radius:999px;padding:3px 10px">OPERATIONAL MODE</span></h1>
+              <div class="sub" id="live-time">Operating System • Core Operational</div>
             </div>
+            <div class="top" id="dash-top-actions">
+              <button class="pill" onclick="onDashboardAttendanceClick()" style="display:inline-flex;align-items:center;gap:6px">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                Attendance
+              </button>
+              <button class="pill" onclick="openLeaveModal()" style="display:inline-flex;align-items:center;gap:6px">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                Apply Leave
+              </button>
+              <button class="pill p" id="dash-broadcast-btn" onclick="openBroadcastModal()">+ Broadcast</button>
+            </div>
+          </div>
 
-            <div class="card">
-              <div class="hd">
-                <div>
-                  <h2>Bulletins &amp; Directives</h2>
-                  <div class="sub">Official releases, corporate protocols, and guidelines</div>
-                </div>
-                ${isCeo ? '<button class="pill p" id="dash-new-bulletin-btn" onclick="openBroadcastModal()">+ New Bulletin</button>' : ''}
-              </div>
-              <div id="bulletin-list">
-                ${(db.broadcasts && db.broadcasts.length) ? db.broadcasts.map(b => `
-                  <div class="row" style="border-radius:20px;display:block;margin-bottom:8px">
-                    <span class="tag">${esc(b.tag || 'OPERATIONS')}</span>
-                    <span class="sub" style="float:right">${esc(b.date || '')}</span>
-                    <div class="nm" style="margin-top:8px">${esc(b.title)}<small>By ${esc(b.author || 'Office of the CEO')}</small></div>
-                    ${b.message ? `<div class="sub" style="margin-top:4px">${esc(b.message)}</div>` : ''}
+          <div class="grid g5">
+            <div class="card stat"><span class="ic">👥</span><small>HEADCOUNT</small><b id="stat-headcount">${totalStaff}</b><span
+                class="sub" id="stat-div">${deptsCount} Division${deptsCount === 1 ? '' : 's'}</span></div>
+            <div class="card stat"><span class="ic ok">⏱</span><small>PRESENT</small><b id="stat-present">${presentCount}</b><span
+                class="ok sub" id="stat-present-rate">${presentRate}% rate</span></div>
+            <div class="card stat"><span class="ic wr">▤</span><small>ON LEAVE</small><b id="stat-leave">${onLeaveCount}</b><span
+                class="sub">Active Leaves</span></div>
+            <div class="card stat"><span class="ic">✓</span><small>APPROVALS</small><b id="stat-approvals">${pendingApprovals}</b><span class="sub">${pendingApprovals} Pending</span></div>
+            <div class="card stat"><span class="ic er">◎</span><small>HELPDESK</small><b id="stat-helpdesk">0</b><span class="sub">0 High Pri</span></div>
+          </div>
+
+          <div class="grid g2" style="margin-top:20px">
+            <div class="grid">
+              <div class="card">
+                <div class="hd">
+                  <div>
+                    <h2>Action Required</h2>
+                    <div class="sub">Pending items awaiting review and executive sign-off</div>
                   </div>
-                `).join('') : `
-                  <div class="empty" id="bulletin-empty">
-                    <b>No active bulletins</b>
-                    ${isCeo ? 'Publish directives and announcements to the entire team.' : 'Official executive announcements will appear here.'}
-                  </div>
-                `}
+                  <span class="tag" id="action-req-tag">${pendingApprovals} TOTAL</span>
+                </div>
+                <div class="empty" id="action-req-body">
+                  ${pendingApprovals > 0 ? `<b>${pendingApprovals} pending approval requests</b>Review in Leaves / Attendance.` : '<b class="ok">✓ All queues cleared</b>No pending requests or operational blocks found.'}
+                </div>
               </div>
+
+              <div class="card">
+                <div class="hd">
+                  <div>
+                    <h2>Bulletins &amp; Directives</h2>
+                    <div class="sub">Official releases, corporate protocols, and guidelines</div>
+                  </div>
+                  <button class="pill p" id="dash-new-bulletin-btn" onclick="openBroadcastModal()">+ New Bulletin</button>
+                </div>
+                <div id="bulletin-list">
+                  ${(db.broadcasts && db.broadcasts.length) ? db.broadcasts.map(b => `
+                    <div class="row" style="border-radius:20px;display:block;margin-bottom:8px">
+                      <span class="tag">${esc(b.tag || 'OPERATIONS')}</span>
+                      <span class="sub" style="float:right">${esc(b.date || '')}</span>
+                      <div class="nm" style="margin-top:8px">${esc(b.title)}<small>By ${esc(b.author || 'Office of the CEO')}</small></div>
+                      ${b.message ? `<div class="sub" style="margin-top:4px">${esc(b.message)}</div>` : ''}
+                    </div>
+                  `).join('') : `
+                    <div class="empty" id="bulletin-empty">
+                      <b>No active bulletins</b>
+                      Official executive announcements will appear here.
+                    </div>
+                  `}
+                </div>
+              </div>
+            </div>
+
+            <div class="grid" style="align-content:start">
+              <div class="card">
+                <div class="hd">
+                  <h2>Live Pulse</h2>
+                  <button class="pill p" onclick="toast('Pulse log refreshed')">Refresh</button>
+                </div>
+                <div class="empty">All services and systems operational</div>
+              </div>
+              <div class="card">
+                <div class="hd">
+                  <h2>Celebrations &amp; Milestones</h2>
+                </div>
+                <div class="empty">No scheduled events for this cycle</div>
+              </div>
+            </div>
+          </div>
+        `;
+      } else {
+        // ==========================================
+        // EMPLOYEE DASHBOARD: Personal Workspace Hub
+        // ==========================================
+        const rawName = (actor && actor.name && actor.name !== "CEO") ? actor.name : "Team Member";
+        const firstName = rawName.split(" ")[0] || "Member";
+        const fullName = rawName;
+        const email = (actor && actor.email) ? actor.email : "employee@hynastudio.com";
+        const dept = (actor && actor.department) ? actor.department.toUpperCase() : "ENGINEERING";
+        const reportingTo = (actor && actor.manager) ? actor.manager : "Pygenicarc (Lead)";
+
+        const now = new Date();
+        const days = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+        const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+        const fullMonths = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+        const dateStr = `${days[now.getDay()]}, ${months[now.getMonth()]} ${now.getDate()}, ${now.getFullYear()} • System Operational`;
+        const cohortStr = `${fullMonths[now.getMonth()].toUpperCase()} COHORT`;
+
+        vDash.innerHTML = `
+          <!-- Top Welcome Header -->
+          <div class="hd" style="align-items:center;margin-bottom:18px">
+            <div>
+              <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+                <h1 style="font-size:24px;font-weight:800;color:var(--tx);margin:0" id="dash-welcome-title">Welcome, ${esc(firstName)}</h1>
+                <span style="font-size:11px;font-weight:800;letter-spacing:.06em;padding:3px 9px;border-radius:6px;background:#f3f4f6;color:#4b5563" id="dash-dept-badge">${esc(dept)}</span>
+              </div>
+              <div class="sub" style="font-size:13px;color:var(--mu);margin-top:4px" id="dash-date-subtitle">${esc(dateStr)}</div>
+            </div>
+            <div class="top">
+              <button class="pill" onclick="onDashboardAttendanceClick()" style="padding:8px 16px;border-radius:12px;font-size:13px;font-weight:600;display:inline-flex;align-items:center;gap:6px">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                Attendance
+              </button>
             </div>
           </div>
 
-          <div class="grid" style="align-content:start">
-            <div class="card">
-              <div class="hd">
-                <h2>Live Pulse</h2>
-                <button class="pill p" onclick="toast('Pulse log refreshed')">Refresh</button>
+          <!-- User Profile Strip Card -->
+          <div class="card" style="padding:16px 22px;border-radius:16px;display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:22px;flex-wrap:wrap;background:#ffffff;border:1px solid var(--border)">
+            <div style="display:flex;align-items:center;gap:14px">
+              <div style="width:44px;height:44px;border-radius:12px;background:rgba(124, 58, 237, 0.1);color:#7c3aed;display:grid;place-items:center;font-size:20px">
+                💼
               </div>
-              <div class="empty">All services and systems operational</div>
+              <div>
+                <div style="font-size:14px;font-weight:800;color:var(--tx)" id="dash-profile-name">
+                  ${esc(fullName)} <span style="font-size:13px;font-weight:500;color:var(--mu)">(${esc(email)})</span>
+                </div>
+                <div class="sub" style="font-size:12px;margin-top:2px;color:var(--mu)" id="dash-profile-lead">
+                  Reporting to <span style="color:var(--tx);font-weight:600">${esc(reportingTo)}</span>
+                </div>
+              </div>
             </div>
-            <div class="card">
-              <div class="hd">
-                <h2>Celebrations &amp; Milestones</h2>
-              </div>
-              <div class="empty">No scheduled events for this cycle</div>
+            <div style="display:flex;align-items:center;gap:18px">
+              <button class="pill" onclick="go('projects', 'Projects')" style="border:none;box-shadow:none;display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--tx);background:transparent;cursor:pointer;padding:6px 8px">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.93a2 2 0 0 1-1.66-.9l-.82-1.2A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13c0 1.1.9 2 2 2Z"/></svg>
+                Sprints
+              </button>
+              <button class="pill" onclick="openLeaveModal()" style="border:none;box-shadow:none;display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--tx);background:transparent;cursor:pointer;padding:6px 8px">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                Raise Request
+              </button>
             </div>
           </div>
-        </div>
-      `;
+
+          <!-- Two Column Grid: Action Required & Bulletins (Left) + Celebrations (Right) -->
+          <div class="dash-layout-grid">
+            <!-- Left Column -->
+            <div style="display:flex;flex-direction:column;gap:20px">
+              
+              <!-- Action Required Card -->
+              <div class="card" style="padding:20px;border-radius:16px;background:#ffffff;border:1px solid var(--border)">
+                <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:18px">
+                  <div style="display:flex;align-items:center;gap:12px">
+                    <div style="width:36px;height:36px;border-radius:10px;background:rgba(245, 158, 11, 0.12);color:#f59e0b;display:grid;place-items:center;font-size:18px">
+                      📄
+                    </div>
+                    <div>
+                      <div style="font-size:15px;font-weight:800;color:var(--tx)">Action Required</div>
+                      <div class="sub" style="font-size:12px;color:var(--mu)">Pending items waiting for your review &amp; approval</div>
+                    </div>
+                  </div>
+                  <div style="display:flex;align-items:center;gap:10px">
+                    <span class="tag" style="font-size:11px;font-weight:700;padding:3px 8px;border-radius:6px;background:#f3f4f6;color:var(--tx)" id="action-req-tag">${pendingApprovals} TOTAL</span>
+                    <a href="javascript:void(0)" onclick="go('leaves', 'Leaves')" style="font-size:13px;font-weight:700;color:#7c3aed;text-decoration:none;display:inline-flex;align-items:center;gap:4px">Open Queue ↗</a>
+                  </div>
+                </div>
+
+                <div id="action-req-body" style="padding:30px 16px;text-align:center">
+                  ${pendingApprovals > 0 ? `
+                    <div style="font-weight:800;font-size:15px;color:var(--tx);margin-bottom:6px">${pendingApprovals} pending requests awaiting review</div>
+                    <div class="sub" style="font-size:12px;margin-bottom:14px">Team members submitted leave applications requiring review.</div>
+                    <button class="pill p" onclick="go('leaves', 'Leaves')" style="font-size:12px;font-weight:700">Review Leave Applications →</button>
+                  ` : `
+                    <div style="width:32px;height:32px;border-radius:50%;border:2px solid #10b981;color:#10b981;display:grid;place-items:center;font-weight:800;font-size:15px;margin:0 auto 10px">✓</div>
+                    <div style="font-weight:800;font-size:14px;color:var(--tx)">All queues cleared</div>
+                    <div class="sub" style="font-size:12px;color:var(--mu);margin-top:4px">No pending leave requests or expense reimbursement approvals.</div>
+                  `}
+                </div>
+              </div>
+
+              <!-- Bulletins & Directives Card -->
+              <div class="card" style="padding:20px;border-radius:16px;background:#ffffff;border:1px solid var(--border)">
+                <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:18px">
+                  <div style="display:flex;align-items:center;gap:12px">
+                    <div style="width:36px;height:36px;border-radius:10px;background:rgba(124, 58, 237, 0.12);color:#7c3aed;display:grid;place-items:center;font-size:18px">
+                      📢
+                    </div>
+                    <div>
+                      <div style="font-size:15px;font-weight:800;color:var(--tx)">Bulletins &amp; Directives</div>
+                      <div class="sub" style="font-size:12px;color:var(--mu)">Official corporate releases &amp; policies</div>
+                    </div>
+                  </div>
+                  <div style="display:flex;align-items:center;gap:10px">
+                    <a href="javascript:void(0)" onclick="toast('Showing all bulletins')" style="font-size:13px;font-weight:700;color:#7c3aed;text-decoration:none;display:inline-flex;align-items:center;gap:4px" id="bulletin-browse-link">Browse All (${broadcastCount}) ↗</a>
+                  </div>
+                </div>
+
+                <div id="bulletin-list">
+                  ${(db.broadcasts && db.broadcasts.length) ? db.broadcasts.map(b => `
+                    <div class="row" style="border-radius:14px;display:block;margin-bottom:10px;padding:12px 14px;background:#f9fafb;border:1px solid var(--border)">
+                      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+                        <span class="tag" style="font-size:10px;font-weight:800">${esc(b.tag || 'OPERATIONS')}</span>
+                        <span class="sub" style="font-size:11px">${esc(b.date || '')}</span>
+                      </div>
+                      <div style="font-weight:800;font-size:13px;color:var(--tx)">${esc(b.title)}</div>
+                      ${b.message ? `<div class="sub" style="font-size:12px;margin-top:4px">${esc(b.message)}</div>` : ''}
+                    </div>
+                  `).join('') : `
+                    <div style="padding:32px 16px;text-align:center" id="bulletin-empty">
+                      <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="margin:0 auto 10px;display:block">
+                        <path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/>
+                      </svg>
+                      <div style="font-weight:800;font-size:14px;color:var(--tx)">No published bulletins</div>
+                      <div class="sub" style="font-size:12px;color:var(--mu);margin-top:4px">Official corporate directives and notices will appear here once broadcasted.</div>
+                    </div>
+                  `}
+                </div>
+              </div>
+
+            </div>
+
+            <!-- Right Column -->
+            <div style="display:flex;flex-direction:column;gap:20px">
+              
+              <!-- Celebrations Card -->
+              <div class="card" style="padding:20px;border-radius:16px;background:#ffffff;border:1px solid var(--border)">
+                <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:18px">
+                  <div style="display:flex;align-items:center;gap:12px">
+                    <div style="width:36px;height:36px;border-radius:10px;background:rgba(244, 63, 94, 0.12);color:#f43f5e;display:grid;place-items:center;font-size:18px">
+                      🎁
+                    </div>
+                    <div style="font-size:15px;font-weight:800;color:var(--tx)">Celebrations</div>
+                  </div>
+                  <span style="font-size:11px;font-weight:800;letter-spacing:.04em;padding:3px 10px;border-radius:999px;background:#ffe4e6;color:#e11d48" id="dash-cohort-badge">${esc(cohortStr)}</span>
+                </div>
+
+                <div style="padding:40px 16px;text-align:center;min-height:160px;display:grid;place-items:center">
+                  <div class="sub" style="font-size:12px;color:var(--mu)">No upcoming birthdays or work anniversaries in this cohort cycle.</div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        `;
+      }
     }
 
     const known = ["dashboard", "projects", "employees", "attendance", "leaves", "payroll"];
@@ -3866,10 +4239,10 @@
       const userRequests = isCeo
         ? allRequests
         : allRequests.filter(r =>
-            r.employee_id === actor.id ||
-            (r.employee_email && (r.employee_email || "").toLowerCase() === (actor.email || "").toLowerCase()) ||
-            (r.employee_name && (r.employee_name || "").toLowerCase() === (actor.name || "").toLowerCase())
-          );
+          r.employee_id === actor.id ||
+          (r.employee_email && (r.employee_email || "").toLowerCase() === (actor.email || "").toLowerCase()) ||
+          (r.employee_name && (r.employee_name || "").toLowerCase() === (actor.name || "").toLowerCase())
+        );
 
       const pageTitle = $("#lv-page-title");
       const pageSub = $("#lv-page-sub");
@@ -4305,7 +4678,7 @@ Chief Executive Officer | HynaStudio`;
         let autoSendResult = { sent: false, reason: 'not_configured' };
         try {
           autoSendResult = await sendAutoEmailIfConfigured(res.email, res.name, res.tempPassword);
-        } catch (_) {}
+        } catch (_) { }
 
         const box = $("#modal-box");
         if (box) {
@@ -4718,8 +5091,8 @@ Chief Executive Officer | HynaStudio`;
         const isLate = log && log.is_late;
         const statusBadge = hasClockedIn
           ? (isLate
-              ? `<span class="tag wr" style="font-weight:700">⏳ LATE ATTENDANCE</span>`
-              : `<span class="tag ok" style="font-weight:700">✓ ON-TIME</span>`)
+            ? `<span class="tag wr" style="font-weight:700">⏳ LATE ATTENDANCE</span>`
+            : `<span class="tag ok" style="font-weight:700">✓ ON-TIME</span>`)
           : `<span class="tag er" style="font-weight:700">✕ ABSENT</span>`;
 
         const timeInfo = hasClockedIn
@@ -4728,8 +5101,8 @@ Chief Executive Officer | HynaStudio`;
                <div class="sub" style="font-size:11px">${isLate ? `After shift cutoff (${policyStr})` : `Adhered to shift (${policyStr})`}</div>
              </div>`
           : (!isCeo
-              ? `<button class="pill p" style="padding:4px 12px;font-size:12px" onclick="openVerifyAttendanceSwipe()">◷ Clock In Now</button>`
-              : `<span class="sub" style="font-size:12px"><i>Not Clocked In Today</i></span>`);
+            ? `<button class="pill p" style="padding:4px 12px;font-size:12px" onclick="openVerifyAttendanceSwipe()">◷ Clock In Now</button>`
+            : `<span class="sub" style="font-size:12px"><i>Not Clocked In Today</i></span>`);
 
         return `
           <div class="row" style="align-items:center;padding:12px 16px;border-radius:14px;transition:background .15s ease">
@@ -4950,7 +5323,7 @@ Chief Executive Officer | HynaStudio`;
       toast("Risk logged to register");
     }
 
-        // Sync E array with persisted DB on startup
+    // Sync E array with persisted DB on startup
     syncEFromDB();
 
     /* Projects UI State */
@@ -5000,7 +5373,7 @@ Chief Executive Officer | HynaStudio`;
       return list;
     }
 
-    
+
     let currentWorkspaceTab = "board";
     let projectSearchQuery = "";
     let projectStatusFilter = "all";
@@ -5302,19 +5675,19 @@ Chief Executive Officer | HynaStudio`;
         <!-- Project Cards Grid -->
         <div style="display:grid;grid-template-columns:repeat(auto-fill, minmax(320px, 1fr));gap:18px">
           ${projects.length ? projects.map(p => {
-            const key = p.key || "PROJ";
-            const tasks = p.tasks || [];
-            const completedCount = tasks.filter(t => t.status === "Completed").length;
-            const totalCount = tasks.length || 9;
-            const doneTasks = tasks.length ? completedCount : (p.completed_modules || 2);
-            const allTasks = tasks.length ? totalCount : (p.total_modules || 9);
-            const pct = allTasks > 0 ? Math.round((doneTasks / allTasks) * 100) : 0;
-            const leadName = p.lead_name || "Vignesh";
-            const allocated = p.allocated_count || (p.members ? p.members.length : 9);
-            const health = p.health || "ON TRACK";
-            const healthClass = health === "AT RISK" ? "at-risk" : (health === "DELAYED" ? "delayed" : "");
+        const key = p.key || "PROJ";
+        const tasks = p.tasks || [];
+        const completedCount = tasks.filter(t => t.status === "Completed").length;
+        const totalCount = tasks.length || 9;
+        const doneTasks = tasks.length ? completedCount : (p.completed_modules || 2);
+        const allTasks = tasks.length ? totalCount : (p.total_modules || 9);
+        const pct = allTasks > 0 ? Math.round((doneTasks / allTasks) * 100) : 0;
+        const leadName = p.lead_name || "Vignesh";
+        const allocated = p.allocated_count || (p.members ? p.members.length : 9);
+        const health = p.health || "ON TRACK";
+        const healthClass = health === "AT RISK" ? "at-risk" : (health === "DELAYED" ? "delayed" : "");
 
-            return `
+        return `
               <div class="proj-hub-card">
                 <div>
                   <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px">
@@ -5355,7 +5728,7 @@ Chief Executive Officer | HynaStudio`;
                 </div>
               </div>
             `;
-          }).join("") : `
+      }).join("") : `
             <div class="card" style="grid-column:1/-1;text-align:center;padding:40px 20px">
               <b style="font-size:16px">No operational projects found</b>
               <div class="sub" style="margin-top:6px">Try resetting your filters or create a new project above.</div>
@@ -5610,9 +5983,9 @@ Chief Executive Officer | HynaStudio`;
               </thead>
               <tbody>
                 ${displayTasks.map(t => {
-                  const priColor = t.priority === "High" ? "#ea580c" : (t.priority === "Medium" ? "#0284c7" : "#64748b");
-                  const priBg = t.priority === "High" ? "rgba(234, 88, 12, 0.1)" : (t.priority === "Medium" ? "rgba(2, 132, 199, 0.1)" : "rgba(100, 116, 139, 0.1)");
-                  return `
+          const priColor = t.priority === "High" ? "#ea580c" : (t.priority === "Medium" ? "#0284c7" : "#64748b");
+          const priBg = t.priority === "High" ? "rgba(234, 88, 12, 0.1)" : (t.priority === "Medium" ? "rgba(2, 132, 199, 0.1)" : "rgba(100, 116, 139, 0.1)");
+          return `
                     <tr style="border-bottom:1px solid var(--border);transition:background .12s" onmouseover="this.style.background='#f9fafb'" onmouseout="this.style.background='#fff'">
                       <td style="padding:12px 16px;text-align:center"><input type="checkbox"></td>
                       <td style="padding:12px 16px;font-weight:800;color:#7c3aed;font-size:12px;cursor:pointer" onclick="openProjectWorkspace('${p.id}'); switchWorkspaceTab('board');">${esc(t.id)}</td>
@@ -5622,7 +5995,7 @@ Chief Executive Officer | HynaStudio`;
                       <td style="padding:12px 16px;font-size:12px;font-weight:600;color:var(--tx)">${esc(t.assignee || "Unassigned")}</td>
                     </tr>
                   `;
-                }).join("")}
+        }).join("")}
               </tbody>
             </table>
           </div>
@@ -5633,10 +6006,10 @@ Chief Executive Officer | HynaStudio`;
           const priBg = t.priority === "High" ? "rgba(234, 88, 12, 0.1)" : (t.priority === "Medium" ? "rgba(2, 132, 199, 0.1)" : "rgba(100, 116, 139, 0.1)");
           const isDone = t.status === "Completed";
           const nextBtn = t.status === "To Do" ? `<button class="pill" style="padding:4px 9px;font-size:11px" onclick="onKanbanStatusChange('${p.id}', '${t.id}', 'In Progress')">Start →</button>`
-                        : (t.status === "In Progress" ? `<button class="pill" style="padding:4px 9px;font-size:11px" onclick="onKanbanStatusChange('${p.id}', '${t.id}', 'In Review')">Review →</button>`
-                        : (t.status === "In Review" ? `<button class="pill" style="padding:4px 9px;font-size:11px" onclick="onKanbanStatusChange('${p.id}', '${t.id}', 'Testing')">Test →</button>`
-                        : (t.status === "Testing" ? `<button class="pill ok" style="padding:4px 9px;font-size:11px" onclick="onKanbanStatusChange('${p.id}', '${t.id}', 'Completed')">Done ✓</button>`
-                        : `<button class="pill" style="padding:4px 9px;font-size:11px" onclick="onKanbanStatusChange('${p.id}', '${t.id}', 'To Do')">Reopen</button>`)));
+            : (t.status === "In Progress" ? `<button class="pill" style="padding:4px 9px;font-size:11px" onclick="onKanbanStatusChange('${p.id}', '${t.id}', 'In Review')">Review →</button>`
+              : (t.status === "In Review" ? `<button class="pill" style="padding:4px 9px;font-size:11px" onclick="onKanbanStatusChange('${p.id}', '${t.id}', 'Testing')">Test →</button>`
+                : (t.status === "Testing" ? `<button class="pill ok" style="padding:4px 9px;font-size:11px" onclick="onKanbanStatusChange('${p.id}', '${t.id}', 'Completed')">Done ✓</button>`
+                  : `<button class="pill" style="padding:4px 9px;font-size:11px" onclick="onKanbanStatusChange('${p.id}', '${t.id}', 'To Do')">Reopen</button>`)));
 
           return `
             <div class="ws-issue-card">
@@ -5866,7 +6239,7 @@ Chief Executive Officer | HynaStudio`;
     }
 
 
-    
+
     function renderModalMemberPicker(selectedLeadId, selectedMemberIds) {
       const db = HynaDB.load();
       const leadBox = $("#np-lead-picker");
