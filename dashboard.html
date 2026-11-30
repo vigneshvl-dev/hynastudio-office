@@ -2578,18 +2578,6 @@
 
     const DEFAULT_COMPANY_EMPLOYEES = [];
 
-    const DEFAULT_AGENTA_TEAM = [
-      { id: "emp_vignesh", name: "Vignesh V.L (Software Engineering)", initials: "V", roleBadge: "Lead", capacity: "40 hrs/wk", availability: "100%", avatarBg: "rgba(124, 58, 237, 0.12)", avatarColor: "#7c3aed", designation: "Software Engineering" },
-      { id: "emp_abishake", name: "Abishake M (Intern)", initials: "A", roleBadge: "INTERN", capacity: "40 hrs/wk", availability: "100%", avatarBg: "rgba(124, 58, 237, 0.12)", avatarColor: "#7c3aed", designation: "Intern" },
-      { id: "emp_deepshika", name: "Deepshika Regi F G (Intern)", initials: "D", roleBadge: "INTERN", capacity: "40 hrs/wk", availability: "100%", avatarBg: "rgba(124, 58, 237, 0.12)", avatarColor: "#7c3aed", designation: "Intern" },
-      { id: "emp_algin", name: "Algin Jerfiya (Intern)", initials: "A", roleBadge: "INTERN", capacity: "40 hrs/wk", availability: "100%", avatarBg: "rgba(124, 58, 237, 0.12)", avatarColor: "#7c3aed", designation: "Intern" },
-      { id: "emp_muneer", name: "Muneer (Intern)", initials: "M", roleBadge: "INTERN", capacity: "40 hrs/wk", availability: "100%", avatarBg: "rgba(124, 58, 237, 0.12)", avatarColor: "#7c3aed", designation: "Intern" },
-      { id: "emp_dhanush", name: "Dhanush M (Intern)", initials: "D", roleBadge: "INTERN", capacity: "40 hrs/wk", availability: "100%", avatarBg: "rgba(124, 58, 237, 0.12)", avatarColor: "#7c3aed", designation: "Intern" },
-      { id: "emp_francis", name: "Francis Sahaya Kenilan", initials: "F", roleBadge: "Engineer", capacity: "40 hrs/wk", availability: "100%", avatarBg: "rgba(124, 58, 237, 0.12)", avatarColor: "#7c3aed", designation: "Engineer" },
-      { id: "emp_sesh", name: "Sesh Hari (Intern)", initials: "S", roleBadge: "INTERN", capacity: "40 hrs/wk", availability: "100%", avatarBg: "rgba(124, 58, 237, 0.12)", avatarColor: "#7c3aed", designation: "Intern" },
-      { id: "emp_kirutheka", name: "Kirutheka Sri J V (Intern)", initials: "K", roleBadge: "INTERN", capacity: "40 hrs/wk", availability: "100%", avatarBg: "rgba(124, 58, 237, 0.12)", avatarColor: "#7c3aed", designation: "Intern" }
-    ];
-
     const AGENTA_PROJECT_SEED = {
       id: "proj_agenta",
       key: "AGENTA",
@@ -2603,7 +2591,7 @@
       priority: "High",
       lead_id: "emp_vignesh",
       lead_name: "Vignesh V.L (Software Engineering)",
-      allocated_count: 9,
+      allocated_count: 0,
       milestones: [],
       risks: [],
       audit_trail: [
@@ -2617,17 +2605,17 @@
         { id: "at_8", user: "Vignesh V.L", action: "Completed issue: Intelligent Workflow Automation", timestamp: "29/11/2026 19:45" },
         { id: "at_9", user: "Vignesh V.L", action: "Completed issue: Project Team Member Allocation & Onboarding", timestamp: "29/11/2026 19:42" }
       ],
-      docs: "### Company OS: Agentic AI & Automation\n\nHigh-performance AI agent operating hub and execution pipeline.\n\n- Sprints: S1 Fundamental LLM Agents, S2 Tool Calling & Memory, S3 Autonomous Multi-Agent Swarms.\n- Operating Lead: Vignesh V.L (Software Engineering)\n- Team Allocation: 9 Engineers & Interns.\n- Review Cadence: Daily standup, automated test gating, sprint reviews.",
+      docs: "### Company OS: Agentic AI & Automation\n\nHigh-performance AI agent operating hub and execution pipeline.\n\n- Sprints: S1 Fundamental LLM Agents, S2 Tool Calling & Memory, S3 Autonomous Multi-Agent Swarms.\n- Operating Lead: Vignesh V.L (Software Engineering)\n- Review Cadence: Daily standup, automated test gating, sprint reviews.",
       tasks: [
-        { id: "AGENTA-101", summary: "Project Team Member Allocation & Onboarding", type: "Task", priority: "Medium", assignee: "Vignesh V.L", assigneeRole: "Lead", reviewer: "Francis Sahaya Kenilan", status: "Completed" },
-        { id: "AGENTA-102", summary: "Intelligent Workflow Automation", type: "Task", priority: "Medium", assignee: "Francis Sahaya Kenilan", assigneeRole: "Engineer", reviewer: "Vignesh V.L (Software Engineering)", tester: "Abishake M (Intern)", status: "Completed" },
-        { id: "AGENTA-103", summary: "Fundamentals of AI Agents", type: "Task", priority: "High", assignee: "Abishake M (Intern)", status: "To Do" },
-        { id: "AGENTA-104", summary: "Large Language Models (LLMs)", type: "Task", priority: "High", assignee: "Algin Jerfiya (Intern)", status: "To Do" },
-        { id: "AGENTA-105", summary: "AI Agent Frameworks", type: "Task", priority: "High", assignee: "Deepshika Regi F G (Intern)", status: "To Do" },
-        { id: "AGENTA-106", summary: "Multi-Agent Systems", type: "Task", priority: "High", assignee: "Muneer (Intern)", status: "To Do" },
-        { id: "AGENTA-107", summary: "AI Tools & Function Calling", type: "Task", priority: "Medium", assignee: "Dhanush M (Intern)", status: "To Do" },
-        { id: "AGENTA-108", summary: "AI Agent Security & Testing", type: "Task", priority: "Medium", assignee: "Sesh Hari (Intern)", status: "To Do" },
-        { id: "AGENTA-109", summary: "Real-World Applications & Future Trends", type: "Task", priority: "Medium", assignee: "Kirutheka Sri J V (Intern)", status: "To Do" }
+        { id: "AGENTA-101", summary: "Project Team Member Allocation & Onboarding", type: "Task", priority: "Medium", assignee: "Unassigned", status: "Completed" },
+        { id: "AGENTA-102", summary: "Intelligent Workflow Automation", type: "Task", priority: "Medium", assignee: "Unassigned", status: "Completed" },
+        { id: "AGENTA-103", summary: "Fundamentals of AI Agents", type: "Task", priority: "High", assignee: "Unassigned", status: "To Do" },
+        { id: "AGENTA-104", summary: "Large Language Models (LLMs)", type: "Task", priority: "High", assignee: "Unassigned", status: "To Do" },
+        { id: "AGENTA-105", summary: "AI Agent Frameworks", type: "Task", priority: "High", assignee: "Unassigned", status: "To Do" },
+        { id: "AGENTA-106", summary: "Multi-Agent Systems", type: "Task", priority: "High", assignee: "Unassigned", status: "To Do" },
+        { id: "AGENTA-107", summary: "AI Tools & Function Calling", type: "Task", priority: "Medium", assignee: "Unassigned", status: "To Do" },
+        { id: "AGENTA-108", summary: "AI Agent Security & Testing", type: "Task", priority: "Medium", assignee: "Unassigned", status: "To Do" },
+        { id: "AGENTA-109", summary: "Real-World Applications & Future Trends", type: "Task", priority: "Medium", assignee: "Unassigned", status: "To Do" }
       ]
     };
 
