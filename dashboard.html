@@ -107,12 +107,12 @@
       font-size: 16px;
       font-weight: 900;
       letter-spacing: .08em;
-      color: #2b2b30;
+      color: #000000;
       font-family: Inter, system-ui, sans-serif;
     }
 
     .brand-text span {
-      color: #6842ff;
+      color: #000000;
     }
 
     .nav-container {
@@ -2633,21 +2633,32 @@
               parsed.attendance = parsed.attendance || [];
               parsed.shift_policy = parsed.shift_policy || "09:00 AM";
               parsed.leave_requests = parsed.leave_requests || [];
-              if (!parsed.seed_purged_v2) {
-                parsed.projects = parsed.projects.filter(p => {
-                  const isOldSeed = /^p([1-9]|10)$/.test(p.id);
-                  if (!isOldSeed) return true;
-                  const hasData = parsed.project_modules.some(m => m.project_id === p.id) ||
-                    parsed.project_members.some(pm => pm.project_id === p.id);
-                  return hasData;
-                });
-                parsed.employees = parsed.employees.filter(e => {
-                  if (e.id !== "emp_plywood") return true;
-                  const hasData = parsed.project_members.some(pm => pm.employee_id === e.id) ||
-                    parsed.module_assignments.some(ma => ma.employee_id === e.id);
-                  return hasData;
-                });
-                parsed.seed_purged_v2 = true;
+              if (!parsed.seed_purged_v5) {
+                const dummyEmpIds = new Set([
+                  "emp_abishake", "emp_deepshika", "emp_algin", "emp_muneer",
+                  "emp_dhanush", "emp_francis", "emp_sesh", "emp_kirutheka", "emp_plywood"
+                ]);
+                parsed.employees = (parsed.employees || []).filter(e => !dummyEmpIds.has(e.id));
+                parsed.attendance = (parsed.attendance || []).filter(a => !dummyEmpIds.has(a.employee_id));
+                parsed.project_members = (parsed.project_members || []).filter(pm => !dummyEmpIds.has(pm.employee_id));
+                if (Array.isArray(parsed.projects)) {
+                  parsed.projects.forEach(p => {
+                    if (Array.isArray(p.tasks)) {
+                      p.tasks.forEach(t => {
+                        if (t.assignee && (dummyEmpIds.has(t.assignee) || /abishake|deepshika|algin|muneer|dhanush|francis|sesh|kirutheka/i.test(t.assignee))) {
+                          t.assignee = "Unassigned";
+                        }
+                        if (t.reviewer && /abishake|deepshika|algin|muneer|dhanush|francis|sesh|kirutheka/i.test(t.reviewer)) {
+                          delete t.reviewer;
+                        }
+                        if (t.tester && /abishake|deepshika|algin|muneer|dhanush|francis|sesh|kirutheka/i.test(t.tester)) {
+                          delete t.tester;
+                        }
+                      });
+                    }
+                  });
+                }
+                parsed.seed_purged_v5 = true;
                 this.save(parsed);
               }
               this.seedDefaultCompanyData(parsed);
@@ -2668,7 +2679,7 @@
           attendance: [],
           shift_policy: "09:00 AM",
           leave_requests: [],
-          seed_purged_v2: true
+          seed_purged_v5: true
         };
         this.seedDefaultCompanyData(emptyDb);
         this.save(emptyDb);
@@ -2717,38 +2728,6 @@
                 role: "member",
                 assigned_by: "vigneshvelappan73051@gmail.com",
                 assigned_at: new Date().toISOString()
-              });
-              changed = true;
-            }
-          });
-        }
-
-        const todayStr = new Date().toISOString().slice(0, 10);
-        const hasTodayAttendance = db.attendance.some(a => a.date === todayStr);
-        if (!hasTodayAttendance) {
-          const sampleArrivals = [
-            { empId: "emp_abishake", email: "abishake@hynastudio.com", time: "08:42 AM", isLate: false },
-            { empId: "emp_deepshika", email: "deepshika@hynastudio.com", time: "08:51 AM", isLate: false },
-            { empId: "emp_algin", email: "algin@hynastudio.com", time: "08:48 AM", isLate: false },
-            { empId: "emp_muneer", email: "muneer@hynastudio.com", time: "08:55 AM", isLate: false },
-            { empId: "emp_dhanush", email: "dhanush@hynastudio.com", time: "08:58 AM", isLate: false },
-            { empId: "emp_francis", email: "francis@hynastudio.com", time: "08:35 AM", isLate: false },
-            { empId: "emp_sesh", email: "sesh@hynastudio.com", time: "09:18 AM", isLate: true }
-          ];
-          sampleArrivals.forEach(arr => {
-            const emp = db.employees.find(e => e.id === arr.empId || e.email === arr.email);
-            if (emp) {
-              db.attendance.push({
-                id: uid("att"),
-                employee_id: emp.id,
-                employee_name: emp.name,
-                employee_email: emp.email,
-                date: todayStr,
-                time: arr.time,
-                iso: todayStr + "T09:00:00.000Z",
-                is_late: arr.isLate,
-                status: "Present",
-                verified: true
               });
               changed = true;
             }
